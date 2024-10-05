@@ -5,6 +5,8 @@
 
 class Lift {
 public:
+    double target = 0;
+
     pros::Motor LFTLMotor;
     pros::Motor LFTRMotor;
     pros::Rotation LFTLRotation;
@@ -21,9 +23,12 @@ public:
     }
 
     // telemetry
-
-    double getTemperature() {
+    double getAvgTemp() {
         return (LFTLMotor.get_temperature()+LFTRMotor.get_temperature())/2;
+    }
+
+    int getMaxTemp() {
+        return fmax(LFTLMotor.get_temperature(), LFTRMotor.get_temperature());
     }
 
     int getVelocity() {
@@ -40,6 +45,20 @@ public:
 
         LFTLMotor.move_velocity(velocity);
         LFTRMotor.move_velocity(velocity);
+    }
+
+    void stop() {
+        moveVelocity(0);
+    }
+
+    void hold() {
+        LFTLMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+        LFTRMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+    }
+    
+    void coast() {
+        LFTLMotor.set_brake_mode(MOTOR_BRAKE_COAST);
+        LFTRMotor.set_brake_mode(MOTOR_BRAKE_COAST);
     }
     
 };

@@ -37,8 +37,7 @@ const int IMU_PORT = 20; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
-const char CLP1_PORT = 'H'; // clamp
-const char CLP2_PORT = 'F';
+const char CLP_PORT = 'H'; // clamp
 
 
 // controller
@@ -48,7 +47,7 @@ pros::Controller controller(CONTROLLER_MASTER);
 Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT);
 Intake intake(INT_PORT);
 Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT, LFTRRot_PORT);
-Clamp clamp(EXP_PORT, CLP1_PORT, CLP2_PORT);
+Clamp clamp(EXP_PORT, CLP_PORT);
 
 // pid
 Pid movePID(0, 30, 0.001, 15, 2000, 600, 0);

@@ -12,8 +12,9 @@ public:
     pros::Motor MRMotor;
     pros::Motor BRMotor;
 
-    // double lastVOdom = 0;
-    // double lastHOdom = 0;
+    double lastLPosition = 0;
+    double lastRPosition = 0;
+    double lastHeading = 0;
 
     pros::IMU imu;
 
@@ -47,7 +48,7 @@ public:
     }
 
     // telemetry
-    double getAvgTemps() {
+    double getAvgTemp() {
         return (FLMotor.get_temperature() + MLMotor.get_temperature() + BLMotor.get_temperature() 
         + FRMotor.get_temperature() + MRMotor.get_temperature() + BRMotor.get_temperature()) / 6;
     }
@@ -56,26 +57,13 @@ public:
         return fmax(FLMotor.get_temperature(), fmax(MLMotor.get_temperature(), fmax(BLMotor.get_temperature(), 
         fmax(FRMotor.get_temperature(), fmax(MRMotor.get_temperature(), BRMotor.get_temperature())))));
     }
-
-    // returns in degrees
-    // double getPositionV() {
-    //     double pos = vOdom.get_position() - lastVOdom;
-    //     lastVOdom = vOdom.get_position();
-    //     return pos / 100;
-    // }
-
-    // double getPositionH() {
-    //     double pos = hOdom.get_position() - lastHOdom;
-    //     lastHOdom = hOdom.get_position();
-    //     return pos / 100;
-    // }
     
     double getPositionLeft() {
-        return -(FLMotor.get_position() + MLMotor.get_position() + BLMotor.get_position()) / 3;
+        return (FLMotor.get_position() + MLMotor.get_position() + BLMotor.get_position()) / 3;
     }
 
     double getPositionRight() {
-        return -(FRMotor.get_position() + MRMotor.get_position() + BRMotor.get_position()) / 3;
+        return (FRMotor.get_position() + MRMotor.get_position() + BRMotor.get_position()) / 3;
     }
 
     int getVelocityLeft() {
