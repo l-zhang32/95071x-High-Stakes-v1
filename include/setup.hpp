@@ -37,7 +37,7 @@ const int IMU_PORT = 17; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
-const char CLP_PORT = 'H'; // clamp
+const char CLP_PORT = 'A'; // clamp
 
 
 // controller
