@@ -19,21 +19,21 @@ double yPos = 0;
 int selectedAuton;
 
 // ports
-const int FL_PORT = 18; // drive
-const int ML_PORT = 10;
-const int BL_PORT = 19;
+const int FL_PORT = 8; // drive
+const int ML_PORT = 9;
+const int BL_PORT = 10;
 const int FR_PORT = 12;
-const int MR_PORT = 1;
-const int BR_PORT = 11;
+const int MR_PORT = 13;
+const int BR_PORT = 14;
 
-const int INT_PORT = 17; // intake
+const int INT_PORT = 19; // intake
 
-const int LFTL_PORT = 9; // lift
-const int LFTR_PORT = 4;
-const int LFTLRot_PORT = 9;
-const int LFTRRot_PORT = 4;
+const int LFTL_PORT = 20; // lift
+const int LFTR_PORT = 7;
+const int LFTLRot_PORT = 18;
+const int LFTRRot_PORT = 6;
 
-const int IMU_PORT = 20; // imu
+const int IMU_PORT = 17; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
