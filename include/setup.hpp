@@ -14,9 +14,11 @@
 // TICKS_INCH = 300ticks/motorRotation * 4motorRotations/3wheelRotation * 1wheelRotation/(3.25*M_PI)inches
 #define TICKS_INCH 39.1766013765 // ticks/inch
 #define RADIANS_DEGREE 0.01744444444 // radians/degree
+#define DRIVE_WIDTH 12
 double xPos = 0;
 double yPos = 0;
-int selectedAuton;
+int selectedAlliance = 0;
+int selectedAuton = 0;
 
 // ports
 const int FL_PORT = 8; // drive
@@ -37,7 +39,7 @@ const int IMU_PORT = 17; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
-const char CLP_PORT = 'A'; // clamp
+const char CLP_PORT = 'H'; // clamp
 
 
 // controller
@@ -51,7 +53,9 @@ Clamp clamp(EXP_PORT, CLP_PORT);
 
 // pid
 Pid movePID(0, 30, 0.001, 15, 2000, 600, 0);
-Pid turnPID(0, 10, 0.05, 100, 1500, 600, 0);
+Pid movePID2(0, 30, 0.001, 15, 2000, 600, 0);; // with mogo
+Pid turnPID(0, 10, 0.2, 150, 1500, 600, 0);
+Pid turnPID2(0, 10, 0.1, 150, 1000, 600, 0); // with mogo
 Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0);
 
 #endif

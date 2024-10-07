@@ -20,26 +20,26 @@ public:
 
     // constructor
     Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU_PORT) : 
-    FLMotor(-FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    MLMotor(-ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    BLMotor(-BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    FRMotor(FR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    MRMotor(MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    BRMotor(BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    FLMotor(FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    MLMotor(ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    BLMotor(BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    FRMotor(-FR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    MRMotor(-MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    BRMotor(-BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     imu(IMU_PORT)
     {
-        // FLMotor.set_voltage_limit(12000);
-        // FLMotor.set_current_limit(2500);
-        // MLMotor.set_voltage_limit(12000);
-        // MLMotor.set_current_limit(2500);
-        // BLMotor.set_voltage_limit(12000);
-        // BLMotor.set_current_limit(2500);
-        // FRMotor.set_voltage_limit(12000);
-        // FRMotor.set_current_limit(2500);
-        // MRMotor.set_voltage_limit(12000);
-        // MRMotor.set_current_limit(2500);
-        // BRMotor.set_voltage_limit(12000);
-        // BRMotor.set_current_limit(2500);
+        FLMotor.set_voltage_limit(12000);
+        FLMotor.set_current_limit(2500);
+        MLMotor.set_voltage_limit(12000);
+        MLMotor.set_current_limit(2500);
+        BLMotor.set_voltage_limit(12000);
+        BLMotor.set_current_limit(2500);
+        FRMotor.set_voltage_limit(12000);
+        FRMotor.set_current_limit(2500);
+        MRMotor.set_voltage_limit(12000);
+        MRMotor.set_current_limit(2500);
+        BRMotor.set_voltage_limit(12000);
+        BRMotor.set_current_limit(2500);
     }
 
     double sign(double input) {

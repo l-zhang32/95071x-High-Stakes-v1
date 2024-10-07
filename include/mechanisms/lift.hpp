@@ -14,8 +14,8 @@ public:
 
     // constructor
     Lift (int LFTL_PORT, int LFTR_PORT, int LFTLRot_PORT, int LFTRRot_PORT) : 
-    LFTLMotor(LFTL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    LFTRMotor(-LFTR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    LFTLMotor(LFTL_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
+    LFTRMotor(-LFTR_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
     LFTLRotation(LFTLRot_PORT), 
     LFTRRotation(LFTRRot_PORT)
     {
@@ -36,12 +36,12 @@ public:
     }
 
     int getPosition() {
-        return (LFTLRotation.get_angle()-LFTRRotation.get_position())/2;
+        return (LFTLRotation.get_position()-LFTRRotation.get_position())/2;
     }
 
     // control
     void moveVelocity(double velocity) {
-        velocity = fmin(fmax(velocity, -600), 600);
+        velocity = fmin(fmax(velocity, -200), 200);
 
         LFTLMotor.move_velocity(velocity);
         LFTRMotor.move_velocity(velocity);

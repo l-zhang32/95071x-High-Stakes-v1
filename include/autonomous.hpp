@@ -7,7 +7,6 @@
 
 void testAuton() {
     double start = pros::millis();
-    driveDisabled = false;
     drive.stop();
     drive.hold();
     drive.imu.set_heading(0);
@@ -17,6 +16,7 @@ void testAuton() {
     driveMode = 1;
     maxTurnSpeed = 600;
 
+    // move(24, movePID, turnPID);
     // auto code goes here
 
     driveDisabled = true;
@@ -34,13 +34,83 @@ void testAuton() {
 
 void noAuton() {}
 
-void closeSafeAuton() {
+void positiveRedPreauton() {
+    drive.hold();
+    drive.imu.set_heading(180);
+    driveDisabled = false;
+    setPos(2*24+7, 1*24-7.5);
+    
+    driveMode = 1;
+    setTargetPos(1*24, 2*24-12);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    drive.stop();
+}
+
+void positiveRedAuton() {
     double start = pros::millis();
     driveDisabled = false;
     drive.stop();
     drive.hold();
 
-    // code
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(1*24, 2*24, 0);
+    maxMoveSpeed = 300;
+    untilTargetPos(15, 2000);
+    intake.moveVelocity(50);
+    untilTargetPos(3, 2000);
+
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(2*24, 2*24);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    boomerAng = false;
+    setTargetPos(2*24, 2*24, 90);
+    maxMoveSpeed = 300;
+    // untilTargetPos(10, 2000, 1000);
+    untilTargetPos(5, 2000);
+    pros::delay(100);
+    clamp.clampDown();
+    untilTargetPos(3, 2000);
+    intake.moveVelocity(600);
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(1*24, 3*24);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000, 1000);
+    boomerAng = true;
+    setTargetPos(1*24-3, 2*24+16, -90);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
+
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(2*24, 1*24, 0);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(12, 1*24, -135);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    setTargetPos(6, 6, -135);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
+
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(2*24+12, 2*24+12, -135);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
     
     driveDisabled = true;
     driveMode = 0;
@@ -69,7 +139,7 @@ void closePreauton() {
     drive.stop();
 }
 
-void preautonomous(int curSelected) {
+void preautonomous(int alliance, int auton) {
 	odom_task.resume();
 	lift_task.resume();
 	print_task.resume();
@@ -77,39 +147,19 @@ void preautonomous(int curSelected) {
     drive_auto_task.resume();
 
     // bryan has a skill issue
-	switch (curSelected) {
-        // case 1:
-        // closePreauton();
-        // break;
-
-        // case 2:
-        // closePreauton();
-        // break;
-
-        // case 3:
-        // closePreauton();
-        // break;
-
-        // case 4:
-        // closeElimsPreauton();
-        // break;
-
-        // case 5:
-        // farPreauton();
-        // break;
-
-        // case 6:
-        // farPreauton();
-        // break;
-
-        // case 7:
-        // farElim6Preauton();
-        // break;
-
-        // case 8:
-        // skillsPreauton();
-        // break;
-	}
+    if (alliance == 0) { // red
+        switch (auton) {
+            case 1:
+            positiveRedPreauton();
+            break;
+        }
+    } else { // blue
+        switch (auton) {
+            // case 1:
+            // closePreauton();
+            // break;
+        }
+    }
 }
 
 #endif

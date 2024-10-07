@@ -11,7 +11,8 @@ public:
     Intake (int INT_PORT) : 
     INTMotor(-INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts)
     {
-        // INTMotor.set_voltage_limit(600);
+        INTMotor.set_voltage_limit(12000);
+        INTMotor.set_current_limit(2500);
     }
 
     // telemetry

@@ -20,14 +20,13 @@ void initialize() {
 	if (!controller.get_digital(DIGITAL_A)) {
 		controller.print(1, 7, "Reseting");
 		drive.imu.reset(true);
-		drive.imu.set_heading(0);
-		setPos(0, 0);
+		setPos(0, 0, 0);
 	}
 	odom_task.resume();
 	lift_task.resume();
 	print_task.resume();
 	drive_auto_task.resume();
-	// preautonomous(curSelected); // ***uncomment this***
+	preautonomous(selectedAlliance, selectedAuton);
 	// autoHeading = drive.imu.get_heading();
 	odom_task.suspend();
 	lift_task.suspend();
@@ -87,43 +86,19 @@ void autonomous() {
 	// drive.odomPiston.set_value(false);
 
 	// drive.imu.set_heading(autoHeading);
-	switch (curSelected) {
-		// case 0:
-		// noAuton();
-		// break;
-
-		// case 1:
-		// closeSafeAuton();
-		// break;
-
-		// case 2:
-		// closeAuton();
-		// break;
-
-		// case 3:
-		// closeStealAuton();
-		// break;
-
-		// case 4:
-		// closeElimAuton2();
-		// break;
-
-		// case 5:
-		// farSafeAuton();
-		// break;
-
-		// case 6:
-		// farSafe6Auton();
-		// break;
-
-		// case 7:
-		// farElim6Auton();
-		// break;
-
-		// case 8:
-		// skillsAuton();
-		// break;
-	}
+    if (selectedAlliance == 0) { // red
+        switch (selectedAuton) {
+			case 1:
+			positiveRedAuton();
+			break;
+        }
+    } else { // blue
+        switch (selectedAuton) {
+            // case 1:
+            // closePreauton();
+            // break;
+        }
+    }
 }
 
 /**
@@ -152,65 +127,34 @@ void opcontrol() {
 		moveIntake();
 		moveLift();
 		moveClamp();
-		// updateDisplay();
 		updateButtons();
 
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton
-			if (controller.get_digital(DIGITAL_LEFT) && controller.get_digital(DIGITAL_RIGHT) && curSelected == 8) {
+			pros::delay(500);
+			if (controller.get_digital(DIGITAL_UP) && !controller.get_digital_new_press(DIGITAL_UP)) {
+				controller.rumble(". . .");
+				pros::delay(1500);
 				drive_auto_task.resume();
 				// drive.odomPiston.set_value(false);
-				// skillsSegA();
-				drive_auto_task.suspend();
-			} else {
-				pros::delay(500);
-
-				if (controller.get_digital(DIGITAL_UP) && !controller.get_digital_new_press(DIGITAL_UP)) {
-					controller.rumble(". . .");
-					pros::delay(1500);
-					drive_auto_task.resume();
-					// drive.odomPiston.set_value(false);
-					// drive.imu.set_heading(autoHeading);
-					switch (curSelected) {
-						// case 0:
-						// testAuton();
-						// break;
-
-						// case 1:
-						// closeSafeAuton();
-						// break;
-
-						// case 2:
-						// closeAuton();
-						// break;
-
-						// case 3:
-						// closeStealAuton();
-						// break;
-
-						// case 4:
-						// closeElimAuton2();
-						// break;
-
-						// case 5:
-						// farSafeAuton();
-						// break;
-
-						// case 6:
-						// farSafe6Auton();
-						// break;
-
-						// case 7:
-						// farElim6Auton();
-						// break;
-
-						// case 8:
-						// skillsAuton();
-						// break;
+				// drive.imu.set_heading(autoHeading);
+				if (selectedAlliance == 0) { // red
+					switch (selectedAuton) {
+						case 0:
+						testAuton();
+						break;
+						case 1:
+						positiveRedAuton();
+						break;
 					}
-					pros::delay(50);
-					drive_auto_task.suspend();
-					// suspendAutoTasks();
+				} else { // blue
+					switch (selectedAuton) {
+						case 0:
+						testAuton();
+						break;
+					}
 				}
+				pros::delay(50);
+				drive_auto_task.suspend();
 			}
 		}
 		

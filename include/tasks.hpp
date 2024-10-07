@@ -3,6 +3,7 @@
 
 #include "main.h"
 #include "setup.hpp"
+#include <iomanip>
 double sign(double input) {
 	if (input == 0) return 1;
 	return fabs(input) / input;
@@ -12,19 +13,39 @@ double modabs(double value, double mod) {
   return fmod(fmod(value, mod) + mod, mod);
 }
 
-std::vector<std::string> autons{"None", "Close Safe (1+2+Pole)", "Close (1+4+Pole)", "Close Steal", "Close Elim", "Far Safe", "Far Safe 6", "Far Elim 6", "Skills"};
-int curSelected = 0;
+std::vector<std::string> alliance{"Red", "Blue"};
+std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner"};
 void autonSelector() {
 	while (true) {
-		intake.moveVelocity(0);
-		controller.print(0, 0, "%s                             ", autons[curSelected].c_str());
+		controller.print(0, 0, "%s                             ", alliance[selectedAlliance].c_str());
 
 		if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
-			curSelected = (curSelected + 1) % autons.size();
+			selectedAlliance = (selectedAlliance + 1) % alliance.size();
 		} else if (controller.get_digital_new_press(DIGITAL_LEFT)) {
-			curSelected = (curSelected - 1 + autons.size()) % autons.size();
+			selectedAlliance = (selectedAlliance - 1 + alliance.size()) % alliance.size();
 		} else if (controller.get_digital(DIGITAL_A)) {
-			// if (curSelected == 0) break;
+			pros::delay(500);
+			if (!controller.get_digital_new_press(DIGITAL_A) && controller.get_digital(DIGITAL_A)) {
+				break;
+			}
+		}
+
+		pros::delay(100);
+	}
+
+	controller.rumble("-");
+	pros::delay(500);
+	controller.clear();
+	pros::delay(500);
+
+	while (true) {
+		controller.print(0, 0, "%s                             ", autons[selectedAuton].c_str());
+
+		if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
+			selectedAuton = (selectedAuton + 1) % autons.size();
+		} else if (controller.get_digital_new_press(DIGITAL_LEFT)) {
+			selectedAuton = (selectedAuton - 1 + autons.size()) % autons.size();
+		} else if (controller.get_digital(DIGITAL_A)) {
 			pros::delay(500);
 			if (!controller.get_digital_new_press(DIGITAL_A) && controller.get_digital(DIGITAL_A)) {
 				break;
@@ -62,11 +83,11 @@ void getMaxTemperature() {
 }
 
 void getAuton() {
-	controller.print(2, 0, "%s                             ", autons[curSelected].c_str());
+	controller.print(2, 0, "%s %s                           ", alliance[selectedAlliance].c_str(), autons[selectedAuton].c_str());
 }
 
 void getPosition() {
-  controller.print(2, 0, "X%.1f Y%.1f H%.1f                 ", xPos, yPos, drive.imu.get_heading());
+  controller.print(2, 0, "%.1f/%.1f/%.1f                 ", xPos, yPos, drive.imu.get_heading());
 }
 
 void printTask() {
@@ -90,9 +111,8 @@ void printTask() {
 
 void liftTask() {
 	while (true) {
-
-        // kicker.updateVelocity();
-        // kicker.moveVelocity(kicker.velocity);
+    // if ((lift.getPosition() - lift.target) < -15) lift.moveVelocity(200);
+    // else if ((lift.getPosition() - lift.target) > 15) lift.moveVelocity(-100);
 
 		pros::delay(10);
 	}
@@ -127,35 +147,45 @@ double deltaX = 0;
 double deltaY = 0;
 double deltaH = 0;
 void odometryTask() {
-
+  std::cout << "hi" << std::endl;
+  int count = 0;
   drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
   drive.lastRPosition = drive.getPositionRight();
   drive.lastHeading = (90-drive.imu.get_heading()) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
   while (true) {
-
+    count++;
     pros::delay(10);
 
     double heading = (90-drive.imu.get_heading()) * RADIANS_DEGREE; // new inputs
     double LChange = drive.getPositionLeft() - drive.lastLPosition;
     double RChange = drive.getPositionRight() - drive.lastRPosition;
     if ((RChange == 0 && LChange == 0) || (RChange / LChange > 0.995 && RChange / LChange < 1.005) || fabs(drive.lastHeading - heading) <= 0.005) { // if the change in left and right is close enough, assume the robot traveled in a straight line
-      xPos += (LChange + RChange) / 2 * cos((heading + drive.lastHeading) / 2) / TICKS_INCH;
-      yPos += (LChange + RChange) / 2 * sin((heading + drive.lastHeading) / 2) / TICKS_INCH;
+      xPos -= (LChange + RChange) / 2 * cos((heading + drive.lastHeading) / 2) / TICKS_INCH;
+      yPos -= (LChange + RChange) / 2 * sin((heading + drive.lastHeading) / 2) / TICKS_INCH;
 
-      deltaX = (LChange + RChange) / 2 * cos((heading + drive.lastHeading) / 2) / TICKS_INCH;
-      deltaY = (LChange + RChange) / 2 * sin((heading + drive.lastHeading) / 2) / TICKS_INCH;
+      deltaX = -(LChange + RChange) / 2 * cos((heading + drive.lastHeading) / 2) / TICKS_INCH;
+      deltaY = -(LChange + RChange) / 2 * sin((heading + drive.lastHeading) / 2) / TICKS_INCH;
+      // if (count % 10 == 0) std::cout << std::fixed << std::setprecision(4) << count << " X" << xPos << " Y"  <<  " " << yPos << std::endl;
     } else { // imagines the movement as an arc
-      double radius = ((LChange + RChange) / (LChange - RChange) * 10 / 2 * TICKS_INCH
-       + LChange / (drive.lastHeading - heading)
-       + RChange / (drive.lastHeading - heading))/3;
-      double relativeX = radius * sin(drive.lastHeading - heading);
-      double relativeY = radius * (1 - cos(drive.lastHeading - heading)); // calculates the change in x if the last position was (0, 0) and the last heading was 0 degrees
+      double radius = ((LChange + RChange) / (LChange - RChange) * DRIVE_WIDTH / 2 * TICKS_INCH);
+      //  + LChange / (drive.lastHeading - heading)
+      //  + RChange / (drive.lastHeading - heading))/3;
+      // double relativeX = radius * sin(drive.lastHeading - heading);
+      // double relativeY = radius * (1 - cos(drive.lastHeading - heading)); // calculates the change in x if the last position was (0, 0) and the last heading was 0 degrees
+      double relativeY = radius * sin(drive.lastHeading - heading);
+      double relativeX = radius * (1 - cos(drive.lastHeading - heading)); // calculates the change in x if the last position was (0, 0) and the last heading was 0 degrees
 
-      xPos += (relativeX * cos(drive.lastHeading) + relativeY * cos(drive.lastHeading - M_PI / 2)) / TICKS_INCH; // adds the relative changes to the actual positions
-      yPos += (relativeX * sin(drive.lastHeading) + relativeY * sin(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
+      // xPos += (relativeX * cos(drive.lastHeading) + relativeY * cos(drive.lastHeading - M_PI / 2)) / TICKS_INCH; // adds the relative changes to the actual positions
+      // yPos += (relativeX * sin(drive.lastHeading) + relativeY * sin(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
+
+      xPos += (relativeX * sin(drive.lastHeading) + relativeY * cos(drive.lastHeading)) / TICKS_INCH; // adds the relative changes to the actual positions
+      yPos += (-relativeX * cos(drive.lastHeading) + relativeY * sin(drive.lastHeading)) / TICKS_INCH;
 
       deltaX = (relativeX * cos(drive.lastHeading) + relativeY * cos(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
       deltaY = (relativeX * sin(drive.lastHeading) + relativeY * sin(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
+      // if (count % 10 == 0) std::cout << std::fixed << std::setprecision(4) << count << " X" << xPos << " Y" << yPos <<  " " << relativeX << " " << relativeY << " R" << radius/TICKS_INCH << std::endl;
+      // if (count % 10 == 0) std::cout << std::fixed << std::setprecision(4) << drive.lastHeading << " " << heading << " " << drive.lastHeading - heading << " " << sin(drive.lastHeading - heading) << " " 
+      // << radius/TICKS_INCH << " " << relativeX/TICKS_INCH << " " << relativeY/TICKS_INCH << std::endl;
     }
     deltaH = heading-drive.lastHeading;
 
@@ -198,6 +228,7 @@ void setChainPos(double x, double y) {
 
 void driveAutoTask() {
   double close = false;
+  int count = 0;
   while (true) {
     double power, turn;
     odomMPID.maxLim = maxMoveSpeed;
@@ -241,10 +272,11 @@ void driveAutoTask() {
       power = odomMPID.calculateOut();
     }
 
-    double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
-    double maxSlipSpeed = (sqrt(0.19778781931 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
-    // double maxSlipSpeed = (sqrt(4000 * radius));
-    power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
+    // make sure robot does not skid
+    // double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
+    // double maxSlipSpeed = (sqrt(0.19778781931 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
+    // power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
+
     // prioritize angular movement over lateral movement
     // double overturn = fabs(turn) + fabs(power) - maxMotorSpeed;
     // if (overturn > 0) power -= (power > 0 ? overturn : -overturn);
@@ -262,13 +294,10 @@ void driveAutoTask() {
     }
 
     pros::delay(10);
+    count++;
 
     // controller.print(0, 0, "%.1f %.1f %.1f", xPos, yPos, drive.imu.get_heading());
-    // std::cout << xPosition << " "
-    //  << yPosition << " "
-    //  << -headingError(0) << " "
-    //  << moveVelocity << " " 
-    //  << turnVelocity << std::endl;
+    if (count % 20 == 0) std::cout << xPos << " " << yPos << std::endl;
   }
 }
 
@@ -300,11 +329,12 @@ void untilKeyPress() {
 	// drive_auto_task.resume();
 }
 
+// BROKEN
 bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0, double extraTime = 0, double tolerance = 0.5) {
   driveDisabled = true;
   print_task.suspend();
 
-  target += (double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH;
+  target -= (double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH;
   double initialT = drive.imu.get_heading();
 
   mPID.resetID();
@@ -312,8 +342,8 @@ bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0
   mPID.maxLim = maxMoveSpeed;
   tPID.maxLim = maxTurnSpeed;
   if (timeout <= 0) timeout = 9999999;
-  while (fabs(target+(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH) > tolerance && timeout > 0) {
-    mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
+  while (fabs(target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH) > tolerance && timeout > 0) {
+    mPID.update(target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
     tPID.update(headingError(initialT));
     // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
     // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
@@ -324,7 +354,7 @@ bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0
     controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH, target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
   }
   while (extraTime > 0) {
-    mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
+    mPID.update(target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
     tPID.update(headingError(initialT));
     // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
     // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
@@ -518,16 +548,5 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
   if (timeout > 0) return true;
   return false;
 }
-
-// void setPos(double x, double y) {
-//   odom_task.suspend();
-//   pros::delay(20);
-//   xPos = x;
-//   yPos = y;
-//   pros::delay(20);
-//   drive.lastHOdom = drive.hOdom.get_position();
-//   drive.lastVOdom = drive.vOdom.get_position();
-//   odom_task.resume();
-// }
 
 #endif

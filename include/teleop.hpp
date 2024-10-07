@@ -127,7 +127,7 @@ void moveTankDrive() {
  * intakeMode:
  * 0 - stop
  * 1 - intake 600rpm
- * 2 - outake/shoot -450rpm
+ * 2 - outake 600rpm
 */
 
 int intakeMode = 0;
@@ -155,7 +155,26 @@ void moveIntake() {
 
 int liftMode = 0;
 void moveLift() {
-    if (controller.get_digital(DIGITAL_R2) && !R2Mode) {
+    // if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
+	// 	if (liftMode == 1) liftMode = 2;
+	// 	else if (liftMode == 2) liftMode = 0;
+	// 	else liftMode = 1;
+	// }
+
+	// switch (liftMode) {
+	// 	case 0:
+	// 		lift.moveVelocity(0);
+	// 		break;
+	// 	case 1:
+	// 		lift.moveVelocity(200);
+	// 		lift.hold();
+	// 		break;
+	// 	case 2:
+	// 		lift.moveVelocity(-100);
+	// 		lift.coast();
+	// 		break;
+	// }
+    if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
 		if (liftMode == 1) liftMode = 2;
 		else if (liftMode == 2) liftMode = 0;
 		else liftMode = 1;
@@ -164,16 +183,16 @@ void moveLift() {
 	switch (liftMode) {
 		case 0:
 			lift.target = 0;
+			lift.coast();
 			break;
 		case 1:
 			lift.target = 15;
+			lift.hold();
 			break;
 		case 2:
 			lift.target = 135;
+			lift.coast();
 			break;
-		// case 2:
-		// 	kicker.target = 100;
-		// 	break;
 	}
 }
 
