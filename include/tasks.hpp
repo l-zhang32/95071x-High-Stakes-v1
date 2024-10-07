@@ -62,7 +62,7 @@ void autonSelector() {
 }
 
 void getAverageTemperature() {
-	controller.print(0, 0, "Dr %.0f In %.0f Li %.0f                            ", drive.getAvgTemp(), intake.getTemperature(), lift.getAvgTemp());
+	controller.print(0, 0, "Dr%.0f In%.0f Li%.0f                            ", drive.getAvgTemp(), intake.getTemperature(), lift.getAvgTemp());
 }
 
 void getMaxTemperature() {
@@ -90,6 +90,10 @@ void getPosition() {
   controller.print(2, 0, "%.1f/%.1f/%.1f                 ", xPos, yPos, drive.imu.get_heading());
 }
 
+void getLiftPosition() {
+  controller.print(2, 0, "%d                           ", lift.getPosition());
+}
+
 void printTask() {
 	int printNum = 0;
 	while (true) {
@@ -100,7 +104,7 @@ void printTask() {
 			getMaxTemperature();
 		}
 		if (printNum == 2) {
-			getPosition();
+			getLiftPosition();
 		}
 		
 		pros::delay(100);
@@ -111,8 +115,9 @@ void printTask() {
 
 void liftTask() {
 	while (true) {
-    // if ((lift.getPosition() - lift.target) < -15) lift.moveVelocity(200);
-    // else if ((lift.getPosition() - lift.target) > 15) lift.moveVelocity(-100);
+    if ((lift.getPosition() - lift.target) < -100) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
+    else if ((lift.getPosition() - lift.target) > 100) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
+    else lift.moveVelocity(0);
 
 		pros::delay(10);
 	}

@@ -182,15 +182,15 @@ void moveLift() {
 
 	switch (liftMode) {
 		case 0:
-			lift.target = 0;
+			lift.target = 30;
 			lift.coast();
 			break;
 		case 1:
-			lift.target = 15;
+			lift.target = 17500;
 			lift.hold();
 			break;
 		case 2:
-			lift.target = 135;
+			lift.target = 80000;
 			lift.coast();
 			break;
 	}

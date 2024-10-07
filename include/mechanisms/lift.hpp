@@ -19,6 +19,9 @@ public:
     LFTLRotation(LFTLRot_PORT), 
     LFTRRotation(LFTRRot_PORT)
     {
+        LFTLRotation.set_position(0);
+        LFTRRotation.set_position(0);
+        LFTLRotation.set_reversed(true);
         // INTMotor.set_voltage_limit(600);
     }
 
@@ -36,7 +39,7 @@ public:
     }
 
     int getPosition() {
-        return (LFTLRotation.get_position()-LFTRRotation.get_position())/2;
+        return (LFTLRotation.get_position()+LFTRRotation.get_position())/2;
     }
 
     // control
