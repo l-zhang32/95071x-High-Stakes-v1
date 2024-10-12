@@ -124,13 +124,13 @@ void liftTask() {
 	}
 }
 
-void intakeTask() {
-	while (true) {
-    intake.moveVelocity(intake.target);
+// void intakeTask() {
+// 	while (true) {
+//     intake.moveVelocity(intake.target);
 
-		pros::delay(10);
-	}
-}
+// 		pros::delay(10);
+// 	}
+// }
 
 // returns target - current
 double headingError(double targetHeading) {
@@ -209,12 +209,12 @@ void odometryTask() {
     // if (fabs(heading-lastHeading) > 10*RADIANS_DEGREE || sqrt(localLength*sin(global_polar_angle) + localLength*cos(global_polar_angle))) controller.rumble("----------");
 
 
-    count++;
-    if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
-    " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
-    " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
-    " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
-    " " << drive.hOdom.get_position() << std::endl;
+    // count++;
+    // if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
+    // " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
+    // " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
+    // " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
+    // " " << drive.hOdom.get_position() << std::endl;
 
     drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
     drive.lastRPosition = drive.getPositionRight();
@@ -304,7 +304,7 @@ void setChainPos(double x, double y) {
 }
 
 void driveAutoTask() {
-  double close = false;
+  bool close = false;
   int count = 0;
   while (true) {
     double power, turn;
@@ -337,7 +337,7 @@ void driveAutoTask() {
       // calculate error
       if (close) {
         if ((fabs(headingError(targetX, targetY)) <= 90 && !(driveMode == 2)) || (driveMode == 1)) odomTPID.update(headingError((M_PI/2-targetH)/RADIANS_DEGREE));
-        else odomTPID.update(headingError((M_PI/2-targetH)/RADIANS_DEGREE) + 180);
+        else odomTPID.update(headingError((M_PI/2-targetH)/RADIANS_DEGREE + 180));
       } else {
         if ((fabs(headingError(chainX, chainY)) <= 90 && !(driveMode == 2)) || (driveMode == 1)) odomTPID.update(headingError(chainX, chainY));
         else odomTPID.update(headingError(heading(chainX, chainY) + 180));
@@ -374,7 +374,12 @@ void driveAutoTask() {
     count++;
 
     // controller.print(0, 0, "%.1f %.1f %.1f", xPos, yPos, drive.imu.get_heading());
-    if (count % 20 == 0) std::cout << xPos << " " << yPos << std::endl;
+    // if (count % 20 == 0) std::cout << xPos << " " << yPos << std::endl;
+    if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
+    " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
+    " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
+    " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
+    " " << drive.hOdom.get_position() << std::endl;
   }
 }
 

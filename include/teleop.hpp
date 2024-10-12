@@ -19,6 +19,8 @@ bool L1Mode = false;
 bool L2Mode = false;
 bool XMode = false;
 bool BMode = false;
+int intakeMode = 0;
+int liftMode = 0;
 bool updateButtons() {
     R1Mode = controller.get_digital(DIGITAL_R1);
     R2Mode = controller.get_digital(DIGITAL_R2);
@@ -130,7 +132,6 @@ void moveTankDrive() {
  * 2 - outake 600rpm
 */
 
-int intakeMode = 0;
 void moveIntake() {
 	if (controller.get_digital(DIGITAL_R1) && !R1Mode) {
 		if (intakeMode == 1) intakeMode = 0;
@@ -145,7 +146,8 @@ void moveIntake() {
 			intake.moveVelocity(0);
 			break;
 		case 1:
-			intake.moveVelocity(600);
+			if (liftMode == 2) intake.moveVelocity(0);
+			else intake.moveVelocity(600);
 			break;
 		case 2:
 			intake.moveVelocity(-600);
@@ -153,7 +155,6 @@ void moveIntake() {
 	}
 }
 
-int liftMode = 0;
 void moveLift() {
     // if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
 	// 	if (liftMode == 1) liftMode = 2;
@@ -182,11 +183,11 @@ void moveLift() {
 
 	switch (liftMode) {
 		case 0:
-			lift.target = 30;
+			lift.target = 250;
 			lift.coast();
 			break;
 		case 1:
-			lift.target = 15000;
+			lift.target = 13750;
 			lift.hold();
 			break;
 		case 2:
