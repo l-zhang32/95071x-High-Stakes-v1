@@ -88,15 +88,15 @@ void autonomous() {
 	// drive.imu.set_heading(autoHeading);
     if (selectedAlliance == 0) { // red
         switch (selectedAuton) {
-			case 1:
-			positiveRedAuton();
+			case 2:
+			negativeRedAuton();
 			break;
         }
     } else { // blue
         switch (selectedAuton) {
-            // case 1:
-            // closePreauton();
-            // break;
+            case 1:
+            positiveBlueAuton();
+            break;
         }
     }
 }
@@ -142,14 +142,17 @@ void opcontrol() {
 						case 0:
 						testAuton();
 						break;
-						case 1:
-						positiveRedAuton();
+						case 2:
+						negativeRedAuton();
 						break;
 					}
 				} else { // blue
 					switch (selectedAuton) {
 						case 0:
 						testAuton();
+						break;
+						case 1:
+						positiveBlueAuton();
 						break;
 					}
 				}

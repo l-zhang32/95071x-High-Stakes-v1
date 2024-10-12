@@ -104,7 +104,8 @@ void printTask() {
 			getMaxTemperature();
 		}
 		if (printNum == 2) {
-			getLiftPosition();
+			// getLiftPosition();
+      getPosition();
 		}
 		
 		pros::delay(100);
@@ -115,9 +116,17 @@ void printTask() {
 
 void liftTask() {
 	while (true) {
-    if ((lift.getPosition() - lift.target) < -100) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
-    else if ((lift.getPosition() - lift.target) > 100) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
+    if ((lift.getPosition() - lift.target) < -500) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
+    else if ((lift.getPosition() - lift.target) > 500) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
     else lift.moveVelocity(0);
+
+		pros::delay(10);
+	}
+}
+
+void intakeTask() {
+	while (true) {
+    intake.moveVelocity(intake.target);
 
 		pros::delay(10);
 	}
@@ -151,6 +160,68 @@ double positionError(double x, double y) {
 double deltaX = 0;
 double deltaY = 0;
 double deltaH = 0;
+void odometryTask() {
+  int count = 0;
+  drive.resetPosition();
+  drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
+  drive.lastRPosition = drive.getPositionRight();
+	drive.lastHeading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
+	while (true) {
+
+		pros::delay(10);
+
+		double heading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // new inputs
+		double VChange = (drive.getPositionLeft() + drive.getPositionRight() - drive.lastLPosition - drive.lastRPosition)/2 /TICKS_INCH;
+		double HChange = drive.getPositionH()/360 * 2*M_PI;
+
+		double localXPos;
+		double localYPos;
+		if (fabs(heading-drive.lastHeading) <= 0.0000001) { // if the change in heading is small enough, assume the robot traveled in a straight line
+			localXPos = HChange;
+			localYPos = VChange;
+		} else { // imagines the movement as an arc
+			localXPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-2.25); 
+			localYPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-0);
+		}
+
+		float localHeading;
+		float localLength;
+
+		if (localXPos == 0 && localYPos == 0){
+			localHeading = 0;
+			localLength = 0;
+		} else {
+			localHeading = atan2(localYPos, localXPos); 
+			localLength = sqrt(pow(localXPos, 2) + pow(localYPos, 2)); 
+		}
+
+		float global_polar_angle = localHeading - (heading + drive.lastHeading)/2;
+
+		// xPos+=localLength*cos(global_polar_angle); // adds the relative changes to the actual positions
+		// yPos-=localLength*sin(global_polar_angle);
+		xPos+=fmax(-1, fmin(1, localLength*cos(global_polar_angle))); // adds the relative changes to the actual positions
+		yPos-=fmax(-1, fmin(1, localLength*sin(global_polar_angle)));
+		deltaX=localLength*cos(global_polar_angle); // adds the relative changes to the actual positions
+		deltaY=-localLength*sin(global_polar_angle);
+    deltaH = heading - drive.lastHeading;
+
+
+    // if (fabs(heading-lastHeading) > 10*RADIANS_DEGREE || sqrt(localLength*sin(global_polar_angle) + localLength*cos(global_polar_angle))) controller.rumble("----------");
+
+
+    count++;
+    if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
+    " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
+    " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
+    " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
+    " " << drive.hOdom.get_position() << std::endl;
+
+    drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
+    drive.lastRPosition = drive.getPositionRight();
+		drive.lastHeading = heading;
+	}
+}
+/*
 void odometryTask() {
   std::cout << "hi" << std::endl;
   int count = 0;
@@ -199,6 +270,7 @@ void odometryTask() {
     drive.lastHeading = heading; // all angles are in radians, with 0 degrees being the wall closest to the drive team
   }
 }
+*/
 
 double maxMoveSpeed = 600;
 double minMoveSpeed = 0;

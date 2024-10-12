@@ -27,13 +27,14 @@ const int BL_PORT = 10;
 const int FR_PORT = 12;
 const int MR_PORT = 13;
 const int BR_PORT = 14;
+const int HODOM_PORT = 16;
 
 const int INT_PORT = 19; // intake
 
 const int LFTL_PORT = 20; // lift
 const int LFTR_PORT = 7;
-const int LFTLRot_PORT = 18;
-const int LFTRRot_PORT = 6;
+const int LFTLRot_PORT = 6;
+// const int LFTRRot_PORT = 6;
 
 const int IMU_PORT = 17; // imu
 
@@ -46,9 +47,9 @@ const char CLP_PORT = 'H'; // clamp
 pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
-Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT);
+Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, HODOM_PORT);
 Intake intake(INT_PORT);
-Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT, LFTRRot_PORT);
+Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 
 // pid

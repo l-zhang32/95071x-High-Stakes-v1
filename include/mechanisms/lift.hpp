@@ -10,18 +10,17 @@ public:
     pros::Motor LFTLMotor;
     pros::Motor LFTRMotor;
     pros::Rotation LFTLRotation;
-    pros::Rotation LFTRRotation;
+    // pros::Rotation LFTRRotation;
 
     // constructor
-    Lift (int LFTL_PORT, int LFTR_PORT, int LFTLRot_PORT, int LFTRRot_PORT) : 
+    Lift (int LFTL_PORT, int LFTR_PORT, int LFTLRot_PORT) : 
     LFTLMotor(LFTL_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
     LFTRMotor(-LFTR_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
-    LFTLRotation(LFTLRot_PORT), 
-    LFTRRotation(LFTRRot_PORT)
+    LFTLRotation(LFTLRot_PORT)
     {
         LFTLRotation.set_position(0);
-        LFTRRotation.set_position(0);
-        LFTLRotation.set_reversed(true);
+        // LFTRRotation.set_position(0);
+        // LFTLRotation.set_reverseds(true);
         // INTMotor.set_voltage_limit(600);
     }
 
@@ -39,7 +38,7 @@ public:
     }
 
     int getPosition() {
-        return (LFTLRotation.get_position()+LFTRRotation.get_position())/2;
+        return LFTLRotation.get_position();
     }
 
     // control

@@ -7,6 +7,8 @@ class Intake {
 public:
     pros::Motor INTMotor;
 
+    double target = 0;
+
     // constructor
     Intake (int INT_PORT) : 
     INTMotor(-INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts)
@@ -24,6 +26,10 @@ public:
     int getVelocity() {
         return INTMotor.get_actual_velocity();
     }
+
+    // bool stalled() {
+    //     return fabs(INTMotor.get_actual_velocity()) < 20;
+    // }
 
     // control
     void moveVelocity(double velocity) {

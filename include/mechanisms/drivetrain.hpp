@@ -15,18 +15,22 @@ public:
     double lastLPosition = 0;
     double lastRPosition = 0;
     double lastHeading = 0;
+    double lastHOdom = 0;
 
     pros::IMU imu;
 
+    pros::Rotation hOdom;
+
     // constructor
-    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU_PORT) : 
+    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU_PORT, int HODOM_PORT) : 
     FLMotor(FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MLMotor(ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BLMotor(BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     FRMotor(-FR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MRMotor(-MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BRMotor(-BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    imu(IMU_PORT)
+    imu(IMU_PORT),
+    hOdom(-HODOM_PORT)
     {
         FLMotor.set_voltage_limit(12000);
         FLMotor.set_current_limit(2500);
@@ -40,6 +44,7 @@ public:
         MRMotor.set_current_limit(2500);
         BRMotor.set_voltage_limit(12000);
         BRMotor.set_current_limit(2500);
+        hOdom.reset_position();
     }
 
     double sign(double input) {
@@ -74,6 +79,12 @@ public:
         return (FRMotor.get_actual_velocity() + MRMotor.get_actual_velocity() + BRMotor.get_actual_velocity()) / 3;
     }
 
+    double getPositionH() {
+        double pos = hOdom.get_position() - lastHOdom;
+        lastHOdom = hOdom.get_position();
+        return pos / 100;
+    }
+
     void resetPosition() {
         FLMotor.tare_position();
         MLMotor.tare_position();
@@ -81,6 +92,7 @@ public:
         FRMotor.tare_position();
         MRMotor.tare_position();
         BRMotor.tare_position();
+        hOdom.reset_position();
     }
 
     // control
@@ -103,6 +115,7 @@ public:
     }
 
     void moveVoltageLeft(int voltage) {
+        // voltage = fmin(fmax(voltage, -6000), 6000); // limits voltage to max/min
         voltage = fmin(fmax(voltage, -12000), 12000); // limits voltage to max/min
         // voltage += 1200*sign(voltage);
 
@@ -112,6 +125,7 @@ public:
     }
 
     void moveVoltageRight(int voltage) {
+        // voltage = fmin(fmax(voltage, -6000), 6000); // limits voltage to max/min
         voltage = fmin(fmax(voltage, -12000), 12000); // limits voltage to max/min
         // voltage += 1200*sign(voltage);
 
