@@ -94,6 +94,9 @@ void autonomous() {
 			case 2:
 			negativeRedAuton();
 			break;
+			case 3:
+			positiveRedElimsAuton();
+			break;
         }
     } else { // blue
         switch (selectedAuton) {
@@ -102,6 +105,9 @@ void autonomous() {
             break;
             case 2:
             negativeBlueAuton();
+            break;
+            case 3:
+            positiveBlueElimsAuton();
             break;
         }
     }
@@ -133,6 +139,7 @@ void opcontrol() {
 		moveIntake();
 		moveLift();
 		moveClamp();
+		moveDoinker();
 		updateButtons();
 
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton
@@ -154,6 +161,9 @@ void opcontrol() {
 						case 2:
 						negativeRedAuton();
 						break;
+						case 3:
+						positiveRedElimsAuton();
+						break;
 					}
 				} else { // blue
 					switch (selectedAuton) {
@@ -165,6 +175,9 @@ void opcontrol() {
 						break;
 						case 2:
 						negativeBlueAuton();
+						break;
+						case 3:
+						positiveBlueElimsAuton();
 						break;
 					}
 				}

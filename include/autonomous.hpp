@@ -283,6 +283,7 @@ void negativeRedAuton() {
     clamp.clampDown();
     pros::delay(500);
     intake.moveVelocity(600);
+    pros::delay(500);
 
     driveMode = 1;
     boomerAng = false;
@@ -290,11 +291,11 @@ void negativeRedAuton() {
     maxMoveSpeed = 0;
     untilTargetH(15, 2000, 1000);
     boomerAng = true;
-    setTargetPos(1*24+6, 2*24+14, -90);
+    setTargetPos(1*24+6, 2*24+15, -90);
     maxMoveSpeed = 300;
-    untilTargetPos(5, 2000);
+    untilTargetPos(3, 2000);
     pros::delay(500);
-    setTargetPos(1*24-3, 2*24+14, -90);
+    setTargetPos(1*24-3, 2*24+15, -90);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
 
@@ -309,7 +310,7 @@ void negativeRedAuton() {
     setTargetPos(1*24, 2*24, -90);
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);
-    pros::delay(500);
+    pros::delay(1000);
 
     driveMode = 1;
     boomerAng = true;
@@ -429,6 +430,7 @@ void negativeBlueAuton() {
     clamp.clampDown();
     pros::delay(500);
     intake.moveVelocity(600);
+    pros::delay(500);
 
     driveMode = 1;
     boomerAng = false;
@@ -436,11 +438,11 @@ void negativeBlueAuton() {
     maxMoveSpeed = 0;
     untilTargetH(15, 2000, 1000);
     boomerAng = true;
-    setTargetPos(5*24-6, 2*24+14, 90);
+    setTargetPos(5*24-6, 2*24+15, 90);
     maxMoveSpeed = 300;
-    untilTargetPos(5, 2000);
+    untilTargetPos(3, 2000);
     pros::delay(500);
-    setTargetPos(5*24+3, 2*24+14, 90);
+    setTargetPos(5*24+3, 2*24+15, 90);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
 
@@ -455,7 +457,7 @@ void negativeBlueAuton() {
     setTargetPos(5*24, 2*24, 90);
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);
-    pros::delay(500);
+    pros::delay(1000);
 
     driveMode = 1;
     boomerAng = true;
@@ -463,6 +465,232 @@ void negativeBlueAuton() {
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
     pros::delay(2000);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    print_task.suspend();
+    drive.stop();
+    pros::delay(500);
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    pros::delay(500);
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    pros::delay(4000);
+    print_task.resume();
+}
+
+void positiveRedElimsPreauton() {
+    drive.hold();
+    drive.imu.set_heading(180);
+    driveDisabled = false;
+    setPos(4*24-7, 1*24-7);
+
+    setTargetPos(6*24-16, 16);
+    boomerAng = false;
+    maxMoveSpeed = 0;
+    untilTargetH(3, 2000, 2000);
+    maxMoveSpeed = 3000;
+    untilTargetPos(3, 2000);
+    
+    driveMode = 1;
+    setTargetPos(xPos, yPos+200);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 2500);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    drive.stop();
+}
+
+void positiveRedElimsAuton() {
+    double start = pros::millis();
+    driveDisabled = false;
+    drive.stop();
+    drive.hold();
+
+    driveMode = 1;
+    doinker.doinkerDown();
+    setTargetPos(5*24+3, 3*24-10.39, -30);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(4*24, 3*24-12);
+    boomerAng = false;
+    maxMoveSpeed = 0;
+    untilTargetH(5, 1000);
+    doinker.doinkerUp();
+
+    // boomerAng = true;
+    // setTargetPos(3*24, 12, 90);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(3, 2000);
+    // boomerAng = false;
+    // setTargetPos(xPos-200, yPos);
+    // maxMoveSpeed = 0;
+    // untilTargetH(5, 2000);
+    // lift.target = 75000;
+    // pros::delay(750);
+    // lift.target = 0;
+
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(4*24+10, 2*24+14.39, 0);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(4*24-4, 2*24-7.20, -120);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(8, 2000);
+    clamp.clampDown();
+    pros::delay(500);
+    intake.moveVelocity(600);
+    
+    driveMode = 1;
+    setTargetPos(5*24, 2*24, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    pros::delay(500);
+
+    // doinker.doinkerDown();
+    driveMode = 1;
+    // setTargetPos(4*24-12, 1*24, -90);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(5, 2000);
+    // setTargetPos(3*24-4, 1*24+8, -90);
+    // maxMoveSpeed = 0;
+    // maxTurnSpeed = 300;
+    // untilTargetH(15, 2000);
+    // doinker.doinkerUp();
+    // maxTurnSpeed = 600;
+    // maxMoveSpeed = 600;
+    // untilTargetPos(5, 2000);
+
+    // driveMode = 2;
+    boomerAng = true;
+    setTargetPos(4*24, 2*24, 45);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    print_task.suspend();
+    drive.stop();
+    pros::delay(500);
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    pros::delay(500);
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    pros::delay(4000);
+    print_task.resume();
+}
+
+void positiveBlueElimsPreauton() {
+    drive.hold();
+    drive.imu.set_heading(180);
+    driveDisabled = false;
+    setPos(2*24+7, 1*24-7);
+
+    setTargetPos(16, 16);
+    boomerAng = false;
+    maxMoveSpeed = 0;
+    untilTargetH(3, 2000, 2000);
+    maxMoveSpeed = 3000;
+    untilTargetPos(3, 2000);
+    
+    driveMode = 1;
+    setTargetPos(xPos, yPos+200);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 2500);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    drive.stop();
+}
+
+void positiveBlueElimsAuton() {
+    double start = pros::millis();
+    driveDisabled = false;
+    drive.stop();
+    drive.hold();
+
+    driveMode = 1;
+    doinker.doinkerDown();
+    setTargetPos(1*24-3, 3*24-10.39, 30);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(2*24, 3*24-12);
+    boomerAng = false;
+    maxMoveSpeed = 0;
+    untilTargetH(5, 1000);
+    doinker.doinkerUp();
+
+    // boomerAng = true;
+    // setTargetPos(3*24, 12, 90);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(3, 2000);
+    // boomerAng = false;
+    // setTargetPos(xPos-200, yPos);
+    // maxMoveSpeed = 0;
+    // untilTargetH(5, 2000);
+    // lift.target = 75000;
+    // pros::delay(750);
+    // lift.target = 0;
+
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(2*24-10, 2*24+14.39, 0);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(2*24+4, 2*24-7.20, 120);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(8, 2000);
+    clamp.clampDown();
+    pros::delay(500);
+    intake.moveVelocity(600);
+    
+    driveMode = 1;
+    setTargetPos(2*24, 2*24, -90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    pros::delay(500);
+
+    // doinker.doinkerDown();
+    driveMode = 1;
+    // setTargetPos(4*24-12, 1*24, -90);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(5, 2000);
+    // setTargetPos(3*24-4, 1*24+8, -90);
+    // maxMoveSpeed = 0;
+    // maxTurnSpeed = 300;
+    // untilTargetH(15, 2000);
+    // doinker.doinkerUp();
+    // maxTurnSpeed = 600;
+    // maxMoveSpeed = 600;
+    // untilTargetPos(5, 2000);
+
+    // driveMode = 2;
+    boomerAng = true;
+    setTargetPos(2*24, 2*24, -45);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
     
     driveDisabled = true;
     driveMode = 0;
@@ -493,6 +721,9 @@ void preautonomous(int alliance, int auton) {
             case 2:
             negativeRedPreauton();
             break;
+            case 3:
+            positiveRedElimsPreauton();
+            break;
         }
     } else { // blue
         switch (auton) {
@@ -501,6 +732,9 @@ void preautonomous(int alliance, int auton) {
             break;
             case 2:
             negativeBluePreauton();
+            break;
+            case 3:
+            positiveBlueElimsPreauton();
             break;
         }
     }

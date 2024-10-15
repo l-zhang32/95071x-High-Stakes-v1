@@ -17,8 +17,10 @@ bool R1Mode = false;
 bool R2Mode = false;
 bool L1Mode = false;
 bool L2Mode = false;
-bool XMode = false;
+bool AMode = false;
 bool BMode = false;
+bool XMode = false;
+bool YMode = false;
 int intakeMode = 0;
 int liftMode = 0;
 bool updateButtons() {
@@ -26,8 +28,10 @@ bool updateButtons() {
     R2Mode = controller.get_digital(DIGITAL_R2);
     L1Mode = controller.get_digital(DIGITAL_L1);
     L2Mode = controller.get_digital(DIGITAL_L2);
-    XMode = controller.get_digital(DIGITAL_X);
+    AMode = controller.get_digital(DIGITAL_A);
     BMode = controller.get_digital(DIGITAL_B);
+    XMode = controller.get_digital(DIGITAL_X);
+	YMode = controller.get_digital(DIGITAL_Y);
 
 	// if (R1Mode || R2Mode || L1Mode || L2Mode || XMode || BMode || fabs(controller.get_analog(ANALOG_LEFT_Y)) > 20 || fabs(controller.get_analog(ANALOG_RIGHT_X)) > 20) {
 	// 	drive.odomPiston.set_value(true);
@@ -45,6 +49,19 @@ void moveClamp() {
             clamp.clampUp();
         } else {
             clamp.clampDown();
+        }
+    }
+}
+
+bool doinkerUp = true;
+void moveDoinker() {
+    if ((controller.get_digital(DIGITAL_B) && !BMode) || (controller.get_digital(DIGITAL_Y) && !YMode)) {
+        
+        doinkerUp = !doinkerUp;
+        if (doinkerUp) {
+            doinker.doinkerUp();
+        } else {
+            doinker.doinkerDown();
         }
     }
 }
@@ -99,7 +116,7 @@ void moveDrive() {
 	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
   
-	if (controller.get_digital(DIGITAL_X) && !XMode) holdDrive = !holdDrive;
+	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A)) holdDrive = !holdDrive;
 	if (holdDrive) drive.hold();
 	else drive.coast();
 
@@ -187,7 +204,7 @@ void moveLift() {
 			lift.coast();
 			break;
 		case 1:
-			lift.target = 14000;
+			lift.target = 14750;
 			lift.hold();
 			break;
 		case 2:

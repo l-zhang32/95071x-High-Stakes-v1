@@ -14,7 +14,7 @@ double modabs(double value, double mod) {
 }
 
 std::vector<std::string> alliance{"Red", "Blue"};
-std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner"};
+std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "Pos Elim"};
 void autonSelector() {
 	while (true) {
 		controller.print(0, 0, "%s                             ", alliance[selectedAlliance].c_str());
@@ -116,8 +116,8 @@ void printTask() {
 
 void liftTask() {
 	while (true) {
-    if ((lift.getPosition() - lift.target) < -500) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
-    else if ((lift.getPosition() - lift.target) > 500) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
+    if ((lift.getPosition() - lift.target) < -250) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
+    else if ((lift.getPosition() - lift.target) > 250) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
     else lift.moveVelocity(0);
 
 		pros::delay(10);
@@ -375,11 +375,11 @@ void driveAutoTask() {
 
     // controller.print(0, 0, "%.1f %.1f %.1f", xPos, yPos, drive.imu.get_heading());
     // if (count % 20 == 0) std::cout << xPos << " " << yPos << std::endl;
-    if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
-    " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
-    " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
-    " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
-    " " << drive.hOdom.get_position() << std::endl;
+    // if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
+    // " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
+    // " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
+    // " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
+    // " " << drive.hOdom.get_position() << std::endl;
   }
 }
 
