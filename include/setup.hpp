@@ -22,22 +22,22 @@ int selectedAlliance = 0;
 int selectedAuton = 0;
 
 // ports
-const int FL_PORT = 8; // drive
-const int ML_PORT = 9;
-const int BL_PORT = 10;
-const int FR_PORT = 12;
-const int MR_PORT = 13;
-const int BR_PORT = 14;
-const int HODOM_PORT = 16;
+const int FL_PORT = 15; // drive
+const int ML_PORT = 12;
+const int BL_PORT = 16;
+const int FR_PORT = 14;
+const int MR_PORT = 19;
+const int BR_PORT = 13;
+const int HODOM_PORT = 3;
 
-const int INT_PORT = 19; // intake
+const int INT_PORT = 2; // intake
 
-const int LFTL_PORT = 20; // lift
-const int LFTR_PORT = 7;
-const int LFTLRot_PORT = 6;
+const int LFTL_PORT = 18; // lift
+const int LFTR_PORT = 9;
+const int LFTLRot_PORT = 17;
 // const int LFTRRot_PORT = 6;
 
-const int IMU_PORT = 17; // imu
+const int IMU_PORT = 10; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
