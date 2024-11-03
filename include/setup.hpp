@@ -41,7 +41,7 @@ const int IMU_PORT = 10; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
-const char CLP_PORT = 'H'; // clamp
+const char CLP_PORT = 'A'; // clamp
 
 const char DNK_PORT = 'G'; // clamp
 
