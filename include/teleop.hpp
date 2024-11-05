@@ -163,8 +163,9 @@ void moveIntake() {
 			intake.moveVelocity(0);
 			break;
 		case 1:
-			if (liftMode == 2) intake.moveVelocity(0);
-			else intake.moveVelocity(600);
+			// if (liftMode == 2) intake.moveVelocity(0);
+			// else intake.moveVelocity(600);
+			intake.moveVelocity(600);
 			break;
 		case 2:
 			intake.moveVelocity(-600);
@@ -193,9 +194,12 @@ void moveLift() {
 	// 		break;
 	// }
     if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
-		if (liftMode == 1) liftMode = 2;
-		else if (liftMode == 2) liftMode = 0;
-		else liftMode = 1;
+		liftMode = (liftMode + 1) % 3;
+		if (liftMode == 2) intakeMode = 0;
+		// if (liftMode == 1) liftMode = 2;
+		// else if (liftMode == 2) liftMode = 0;
+		// // else if (liftMode == 3) liftMode = 0;
+		// else liftMode = 1;
 	}
 
 	switch (liftMode) {
@@ -208,9 +212,14 @@ void moveLift() {
 			lift.hold();
 			break;
 		case 2:
+			// lift.target = 67000;
 			lift.target = 75000;
 			lift.coast();
 			break;
+		// case 3:
+		// 	lift.target = 75000;
+		// 	lift.coast();
+		// 	break;
 	}
 }
 
