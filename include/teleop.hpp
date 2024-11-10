@@ -165,7 +165,7 @@ void moveIntake() {
 		case 1:
 			// if (liftMode == 2) intake.moveVelocity(0);
 			// else intake.moveVelocity(600);
-			intake.moveVelocity(600);
+			intake.moveVelocity(500);
 			break;
 		case 2:
 			intake.moveVelocity(-600);

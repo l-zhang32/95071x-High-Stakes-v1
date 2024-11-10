@@ -33,7 +33,7 @@ public:
 
     // control
     void moveVelocity(double velocity) {
-        velocity = fmin(fmax(velocity, -600), 500);
+        velocity = fmin(fmax(velocity, -600), 600);
 
         INTMotor.move_velocity(velocity);
     }
