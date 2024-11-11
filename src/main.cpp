@@ -16,6 +16,7 @@ void initialize() {
 	odom_task.suspend();
 	print_task.suspend();
 	drive_auto_task.suspend();
+	intake.INTOpt.set_led_pwm(50);
 	autonSelector();
 	if (!controller.get_digital(DIGITAL_A)) {
 		controller.print(1, 7, "Reseting");

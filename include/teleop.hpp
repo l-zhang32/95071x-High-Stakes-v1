@@ -22,6 +22,7 @@ bool BMode = false;
 bool XMode = false;
 bool YMode = false;
 int intakeMode = 0;
+bool intakeSort = true;
 int liftMode = 0;
 bool updateButtons() {
     R1Mode = controller.get_digital(DIGITAL_R1);
@@ -55,7 +56,7 @@ void moveClamp() {
 
 bool doinkerUp = true;
 void moveDoinker() {
-    if ((controller.get_digital(DIGITAL_B) && !BMode) || (controller.get_digital(DIGITAL_Y) && !YMode)) {
+    if (controller.get_digital(DIGITAL_B) && !BMode) {
         
         doinkerUp = !doinkerUp;
         if (doinkerUp) {
@@ -116,7 +117,7 @@ void moveDrive() {
 	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
   
-	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A)) holdDrive = !holdDrive;
+	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (holdDrive) drive.hold();
 	else drive.coast();
 
@@ -158,16 +159,32 @@ void moveIntake() {
 		else intakeMode = 2;
 	}
 
+	if (controller.get_digital(DIGITAL_Y) && !YMode) intakeSort = !intakeSort;
+
 	switch (intakeMode) {
 		case 0:
 			intake.moveVelocity(0);
 			break;
 		case 1:
-			// if (liftMode == 2) intake.moveVelocity(0);
-			// else intake.moveVelocity(600);
+			if (intakeSort && liftMode == 0) {
+				// if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);
+				// else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
+
+				if (selectedAlliance == 0) {
+					if (intake.getColor() > 210 && intake.getColor() < 240) intake.eject();
+					else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
+				}
+				if (selectedAlliance == 1) {
+					if (intake.getColor() > 0 && intake.getColor() < 30) intake.eject();
+					else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
+				}
+			} else {
+				intake.notEject();
+			}
 			intake.moveVelocity(500);
 			break;
 		case 2:
+			intake.notEject();
 			intake.moveVelocity(-600);
 			break;
 	}

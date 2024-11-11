@@ -94,6 +94,10 @@ void getLiftPosition() {
   controller.print(2, 0, "%d                           ", lift.getPosition());
 }
 
+void getIntakeColor() {
+  controller.print(2, 0, "%2f                           ", intake.getColor());
+}
+
 void printTask() {
 	int printNum = 0;
 	while (true) {
@@ -105,7 +109,8 @@ void printTask() {
 		}
 		if (printNum == 2) {
 			// getLiftPosition();
-      getPosition();
+      // getPosition();
+      getIntakeColor();
 		}
 		
 		pros::delay(100);

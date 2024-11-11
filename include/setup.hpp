@@ -31,6 +31,8 @@ const int BR_PORT = 13;
 const int HODOM_PORT = 3;
 
 const int INT_PORT = 2; // intake
+const int INTO_PORT = 11;
+const char INTE_PORT = 'H'; // clamp
 
 const int LFTL_PORT = 18; // lift
 const int LFTR_PORT = 9;
@@ -51,7 +53,7 @@ pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
 Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, HODOM_PORT);
-Intake intake(INT_PORT);
+Intake intake(INT_PORT, INTO_PORT, INTE_PORT);
 Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);

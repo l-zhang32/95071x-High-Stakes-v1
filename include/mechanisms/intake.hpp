@@ -6,15 +6,19 @@
 class Intake {
 public:
     pros::Motor INTMotor;
+    pros::Optical INTOpt;
+    pros::ADIDigitalOut INTEPiston;
 
     double target = 0;
 
     // constructor
-    Intake (int INT_PORT) : 
-    INTMotor(INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts)
+    Intake (int INT_PORT, int INTO_PORT, int INTE_PORT) : 
+    INTMotor(INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), INTOpt(INTO_PORT), INTEPiston(INTE_PORT, false)
     {
+        INTOpt.set_led_pwm(100);
         INTMotor.set_voltage_limit(12000);
         INTMotor.set_current_limit(2500);
+        // INTMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
     }
 
     // telemetry
@@ -26,6 +30,9 @@ public:
     int getVelocity() {
         return INTMotor.get_actual_velocity();
     }
+    double getColor() {
+        return INTOpt.get_hue();
+    }
 
     // bool stalled() {
     //     return fabs(INTMotor.get_actual_velocity()) < 20;
@@ -36,6 +43,12 @@ public:
         velocity = fmin(fmax(velocity, -600), 600);
 
         INTMotor.move_velocity(velocity);
+    }
+    void eject() {
+        INTEPiston.set_value(true);
+    }
+    void notEject() {
+        INTEPiston.set_value(false);
     }
 
     // void updateVelocity() {
