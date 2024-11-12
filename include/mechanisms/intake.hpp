@@ -8,12 +8,14 @@ public:
     pros::Motor INTMotor;
     pros::Optical INTOpt;
     pros::ADIDigitalOut INTEPiston;
+    pros::ADIDigitalOut INTPiston;
 
     double target = 0;
 
     // constructor
-    Intake (int INT_PORT, int INTO_PORT, int INTE_PORT) : 
-    INTMotor(INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), INTOpt(INTO_PORT), INTEPiston(INTE_PORT, false)
+    Intake (int INT_PORT, int INTO_PORT, int INTP_PORT, int INTE_PORT) : 
+    INTMotor(INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), INTOpt(INTO_PORT), 
+    INTPiston(INTP_PORT, false), INTEPiston(INTE_PORT, false)
     {
         INTOpt.set_led_pwm(100);
         INTMotor.set_voltage_limit(12000);
@@ -49,6 +51,12 @@ public:
     }
     void notEject() {
         INTEPiston.set_value(false);
+    }
+    void intakeUp() {
+        INTPiston.set_value(true);
+    }
+    void intakeDown() {
+        INTPiston.set_value(false);
     }
 
     // void updateVelocity() {

@@ -32,7 +32,8 @@ const int HODOM_PORT = 3;
 
 const int INT_PORT = 2; // intake
 const int INTO_PORT = 11;
-const char INTE_PORT = 'H'; // clamp
+const char INTP_PORT = 'F';
+const char INTE_PORT = 'H';
 
 const int LFTL_PORT = 18; // lift
 const int LFTR_PORT = 9;
@@ -53,7 +54,7 @@ pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
 Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, HODOM_PORT);
-Intake intake(INT_PORT, INTO_PORT, INTE_PORT);
+Intake intake(INT_PORT, INTO_PORT, INTP_PORT, INTE_PORT);
 Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
@@ -61,7 +62,7 @@ Doinker doinker(EXP_PORT, DNK_PORT);
 // pid
 Pid movePID(0, 30, 0.001, 15, 2000, 600, 0);
 Pid movePID2(0, 30, 0.001, 15, 2000, 600, 0);; // with mogo
-Pid turnPID(0, 10, 0.2, 150, 1500, 600, 0);
+Pid turnPID(0, 20, 0.1, 200, 1500, 600, 0);
 Pid turnPID2(0, 10, 0.1, 200, 750, 600, 0); // with mogo
 Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0);
 

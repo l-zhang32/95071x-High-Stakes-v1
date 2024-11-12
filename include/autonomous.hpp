@@ -16,12 +16,13 @@ void testAuton() {
     driveMode = 1;
     maxTurnSpeed = 600;
 
-    driveMode = 2;
-    setTargetPos(-12, -12, -90);
-    boomerAng = true;
-    maxMoveSpeed = 300;
-    untilTargetPos(3, 500000);
-    pros::delay(5000);
+    turn(45, turnPID, 0, 1000);
+    // driveMode = 2;
+    // setTargetPos(-12, -12, -90);
+    // boomerAng = true;
+    // maxMoveSpeed = 300;
+    // untilTargetPos(3, 500000);
+    // pros::delay(5000);
     // move(24, movePID, turnPID);
     // auto code goes here
 
@@ -242,10 +243,17 @@ void negativeRedPreauton() {
     driveDisabled = false;
     setPos(2*24+7, 1*24-7);
     
-    // driveMode = 2;
-    // setTargetPos(2*24, 1*24+8);
-    // maxMoveSpeed = 0;
-    // untilTargetH(5, 2000, 1000);
+    driveMode = 2;
+    setTargetPos(2*24, 1*24-3);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    maxMoveSpeed = 300;
+    untilTargetPos(1, 2000);
+
+    driveMode = 2;
+    setTargetPos(2*24, 2*24);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
     
     driveDisabled = true;
     driveMode = 0;
@@ -259,43 +267,51 @@ void negativeRedAuton() {
     drive.stop();
     drive.hold();
 
-    driveMode = 2;
-    boomerAng = true;
-    setTargetPos(2*24+10.39, 2*24-6, 0);
-    maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
-    boomerAng = false;
-    setTargetPos(2*24-5.20, 2*24+3, -60);
-    maxMoveSpeed = 0;
-    untilTargetH(5, 2000);
     // driveMode = 2;
     // boomerAng = true;
-    // setTargetPos(2*24+6, 2*24-10.39, 0);
+    // setTargetPos(2*24+10.39, 2*24-6, 0);
     // maxMoveSpeed = 600;
     // untilTargetPos(5, 2000);
     // boomerAng = false;
-    // setTargetPos(2*24-3, 2*24+5.20, -30);
+    // setTargetPos(2*24-5.20, 2*24+3, -60);
     // maxMoveSpeed = 0;
     // untilTargetH(5, 2000);
-    // boomerAng = true;
+    // // driveMode = 2;
+    // // boomerAng = true;
+    // // setTargetPos(2*24+6, 2*24-10.39, 0);
+    // // maxMoveSpeed = 600;
+    // // untilTargetPos(5, 2000);
+    // // boomerAng = false;
+    // // setTargetPos(2*24-3, 2*24+5.20, -30);
+    // // maxMoveSpeed = 0;
+    // // untilTargetH(5, 2000);
+    // // boomerAng = true;
+    // maxMoveSpeed = 150;
+
+    driveMode = 2;
+    setTargetPos(2*24, 2*24+6, 0);
+    maxMoveSpeed = 450;
+    untilTargetPos(12, 2000);
     maxMoveSpeed = 150;
-    untilTargetPos(8, 2000);
+    maxTurnSpeed = 0;
+    untilTargetPos(4, 2000);
     clamp.clampDown();
     pros::delay(500);
     intake.moveVelocity(600);
     pros::delay(500);
+    maxTurnSpeed = 600;
 
     driveMode = 1;
     boomerAng = false;
-    setTargetPos(1*24, 3*24);
+    setTargetPos(1*24+6, 3*24);
     maxMoveSpeed = 0;
     untilTargetH(15, 2000, 1000);
     boomerAng = true;
-    setTargetPos(1*24+6, 2*24+15, -90);
+    setTargetPos(1*24+6, 3*24-8, -45);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
     pros::delay(500);
-    setTargetPos(1*24-3, 2*24+15, -90);
+    setTargetPos(1*24-6, 3*24-8, -90);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
 

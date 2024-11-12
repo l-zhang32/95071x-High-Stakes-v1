@@ -109,8 +109,8 @@ void printTask() {
 		}
 		if (printNum == 2) {
 			// getLiftPosition();
-      // getPosition();
-      getIntakeColor();
+      getPosition();
+      // getIntakeColor();
 		}
 		
 		pros::delay(100);
