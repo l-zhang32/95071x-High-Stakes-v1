@@ -13,6 +13,7 @@
 void initialize() {
 	lift_task.suspend();
 	lift.moveVelocity(0);
+	intake_task.suspend();
 	odom_task.suspend();
 	print_task.suspend();
 	drive_auto_task.suspend();
@@ -25,12 +26,14 @@ void initialize() {
 	}
 	odom_task.resume();
 	lift_task.resume();
+	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.resume();
 	preautonomous(selectedAlliance, selectedAuton);
 	// autoHeading = drive.imu.get_heading();
 	odom_task.suspend();
 	lift_task.suspend();
+	intake_task.suspend();
 	print_task.suspend();
 	drive_auto_task.suspend();
 	controller.clear();
@@ -44,6 +47,7 @@ void initialize() {
 void disabled() {
 	odom_task.suspend();
 	lift_task.suspend();
+	intake_task.suspend();
 	print_task.suspend();
 	drive_auto_task.suspend();
 	pros::delay(300);
@@ -64,6 +68,7 @@ void disabled() {
 void competition_initialize() {
 	odom_task.suspend();
 	lift_task.suspend();
+	intake_task.suspend();
 	print_task.suspend();
 	drive_auto_task.suspend();
 }
@@ -82,6 +87,7 @@ void competition_initialize() {
 void autonomous() {
 	odom_task.resume();
 	lift_task.resume();
+	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.resume();
 	// drive.odomPiston.set_value(false);
@@ -130,6 +136,7 @@ void autonomous() {
 void opcontrol() {
 	odom_task.resume();
 	lift_task.resume();
+	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.suspend();
 

@@ -21,9 +21,6 @@ bool AMode = false;
 bool BMode = false;
 bool XMode = false;
 bool YMode = false;
-int intakeMode = 0;
-bool intakeSort = true;
-int liftMode = 0;
 bool updateButtons() {
     R1Mode = controller.get_digital(DIGITAL_R1);
     R2Mode = controller.get_digital(DIGITAL_R2);
@@ -159,33 +156,36 @@ void moveIntake() {
 		else intakeMode = 2;
 	}
 
-	if (controller.get_digital(DIGITAL_Y) && !YMode) intakeSort = !intakeSort;
+	if (controller.get_digital(DIGITAL_Y) && !YMode) intake.intakeSort = !intake.intakeSort;
 
 	switch (intakeMode) {
 		case 0:
-			intake.moveVelocity(0);
+			intake.target = 0;
+			// intake.moveVelocity(0);
 			break;
 		case 1:
-			if (intakeSort && liftMode == 0) {
-				// if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);
-				// else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
+			// if (intakeSort && (liftMode == 0 || liftMode == 2)) {
+			// 	// if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);
+			// 	// else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
 
-				if (selectedAlliance == 0) {
-					if (intake.getColor() > 210 && intake.getColor() < 240) intake.eject();
-					else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
-				}
-				if (selectedAlliance == 1) {
-					if (intake.getColor() > 0 && intake.getColor() < 30) intake.eject();
-					else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
-				}
-			} else {
-				intake.notEject();
-			}
-			intake.moveVelocity(500);
+			// 	if (selectedAlliance == 0) {
+			// 		if (intake.getColor() > 210 && intake.getColor() < 240) intake.eject();
+			// 		else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
+			// 	}
+			// 	if (selectedAlliance == 1) {
+			// 		if (intake.getColor() > 0 && intake.getColor() < 30) intake.eject();
+			// 		else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
+			// 	}
+			// } else {
+			// 	intake.notEject();
+			// }
+			intake.target = 500;
+			// intake.moveVelocity(500);
 			break;
 		case 2:
-			intake.notEject();
-			intake.moveVelocity(-600);
+			intake.target = -600;
+			// intake.notEject();
+			// intake.moveVelocity(-600);
 			break;
 	}
 }

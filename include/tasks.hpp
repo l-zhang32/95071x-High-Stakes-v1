@@ -129,13 +129,32 @@ void liftTask() {
 	}
 }
 
-// void intakeTask() {
-// 	while (true) {
-//     intake.moveVelocity(intake.target);
+void intakeTask() {
+  while (true) {
+    intake.moveVelocity(intake.target);
+    if (intake.target > 0) {
+      if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
+        // if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);
+        // else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
 
-// 		pros::delay(10);
-// 	}
-// }
+        if (selectedAlliance == 0) {
+          if (intake.getColor() > 210 && intake.getColor() < 240) intake.eject();
+          else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
+        }
+        if (selectedAlliance == 1) {
+          if (intake.getColor() > 0 && intake.getColor() < 30) intake.eject();
+          else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
+        }
+      } else {
+        intake.notEject();
+      }
+    } else if (intake.target < 0) {
+      intake.notEject();
+    }
+
+    pros::delay(10);
+  }
+}
 
 // returns target - current
 double headingError(double targetHeading) {
@@ -391,6 +410,7 @@ void driveAutoTask() {
 // pros::Task kicker_task(kickerTask);
 pros::Task odom_task(odometryTask);
 pros::Task lift_task(liftTask);
+pros::Task intake_task(intakeTask);
 pros::Task drive_auto_task(driveAutoTask);
 pros::Task print_task(printTask);
 

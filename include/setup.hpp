@@ -21,6 +21,9 @@ double yPos = 0;
 int selectedAlliance = 0;
 int selectedAuton = 0;
 
+int intakeMode = 0;
+int liftMode = 0;
+
 // ports
 const int FL_PORT = 15; // drive
 const int ML_PORT = 12;

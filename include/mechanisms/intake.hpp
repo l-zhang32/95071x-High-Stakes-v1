@@ -11,6 +11,7 @@ public:
     pros::ADIDigitalOut INTPiston;
 
     double target = 0;
+    bool intakeSort = true;
 
     // constructor
     Intake (int INT_PORT, int INTO_PORT, int INTP_PORT, int INTE_PORT) : 
