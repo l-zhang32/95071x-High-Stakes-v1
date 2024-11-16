@@ -30,6 +30,7 @@ void initialize() {
 	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.resume();
+	intake.antiStall = true;
 	preautonomous(selectedAlliance, selectedAuton);
 	// autoHeading = drive.imu.get_heading();
 	odom_task.suspend();
@@ -91,6 +92,7 @@ void autonomous() {
 	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.resume();
+	intake.antiStall = true;
 	// drive.odomPiston.set_value(false);
 
 	// drive.imu.set_heading(autoHeading);
@@ -140,6 +142,7 @@ void opcontrol() {
 	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.suspend();
+	intake.antiStall = false;
 
 	while (true) {
 		moveDrive();
@@ -157,6 +160,7 @@ void opcontrol() {
 				controller.rumble(". . .");
 				pros::delay(1500);
 				drive_auto_task.resume();
+				intake.antiStall = true;
 				// drive.odomPiston.set_value(false);
 				// drive.imu.set_heading(autoHeading);
 				if (selectedAlliance == 0) { // red
@@ -192,6 +196,7 @@ void opcontrol() {
 				}
 				pros::delay(50);
 				drive_auto_task.suspend();
+				intake.antiStall = false;
 			}
 		}
 		

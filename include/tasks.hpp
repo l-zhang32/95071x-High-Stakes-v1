@@ -131,7 +131,7 @@ void liftTask() {
 
 void intakeTask() {
   while (true) {
-    if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1) {
+    if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1 && intake.antiStall) {
       intake.moveVelocity(intake.target);
       pros::delay(250);
       if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1) {
