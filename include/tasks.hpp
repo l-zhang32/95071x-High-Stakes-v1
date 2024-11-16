@@ -131,7 +131,17 @@ void liftTask() {
 
 void intakeTask() {
   while (true) {
-    intake.moveVelocity(intake.target);
+    if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1) {
+      intake.moveVelocity(intake.target);
+      pros::delay(250);
+      if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1) {
+        intake.moveVelocity(-intake.target);
+        pros::delay(250);
+        intake.moveVelocity(intake.target);
+        pros::delay(250);
+      }
+    } else intake.moveVelocity(intake.target);
+    
     if (intake.target > 0) {
       if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
         // if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);

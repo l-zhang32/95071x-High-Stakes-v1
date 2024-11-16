@@ -1,0 +1,375 @@
+#ifndef SKILLS_HPP
+#define SKILLS_HPP
+
+#include "setup.hpp"
+#include "tasks.hpp"
+#include "teleop.hpp"
+
+void skillsPreauton() {
+    drive.hold();
+    drive.imu.set_heading(180);
+    driveDisabled = false;
+    setPos(4*24-7, 1*24-7);
+    
+    driveMode = 2;
+    setTargetPos(2*24, 1*24-3);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 2000);
+
+    driveMode = 1;
+    setTargetPos(2*24, 2*24);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    drive.stop();
+}
+
+void skillsAuton() {
+    double start = pros::millis();
+    driveDisabled = false;
+    drive.stop();
+    drive.hold();
+    lift.hold();
+
+    // score close alliance stake
+    driveDisabled = true;
+    intake.target = 500;
+    pros::delay(1000);
+    driveDisabled = false;
+
+    // clamp goal 1
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(3*24-3, 1*24, -45);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    driveMode = 2;
+    setTargetPos(4*24+8, 1*24, 90);
+    maxMoveSpeed = 450;
+    untilTargetPos(16, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(4, 2000);
+    clamp.clampDown();
+    pros::delay(500);
+    
+    driveMode = 1;
+    setTargetPos(4*24, 2*24, 90); // intake ring 1-1
+    maxMoveSpeed = 450;
+    untilTargetPos(5, 2000);
+    setTargetPos(5*24, 2*24, 90); // intake ring 1-2
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(5*24, 4*24, 0); // intake ring 1-3
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(4*24, 4*24, -90); // intake ring w1-1
+    maxMoveSpeed = 450;
+    untilTargetPos(15, 2000);
+    lift.target = 10250;
+    untilTargetPos(5, 2000);
+    intake.target = 0;
+
+    // line up for wall stakes
+    driveMode = 1;
+    setTargetPos(5*24+12, 3*24, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    intake.target = 500;
+    botMove(10, 600);
+    driveDisabled = true;
+    intake.target = 0;
+    lift.target = 75000;
+    while (lift.getPosition() < 74000) {
+        pros::delay(10);
+    }
+    pros::delay(100);
+    lift.target = 10250;
+    while (lift.getPosition() > 12500) {
+        pros::delay(10);
+    }
+    intake.target = 500;   // intake ring w1-2
+    pros::delay(500);
+    intake.target = 0;
+    lift.target = 75000;
+    while (lift.getPosition() < 74000) {
+        pros::delay(10);
+    }
+    pros::delay(100);
+    driveDisabled = false;
+    intake.target = 500;
+    botMove(-12, 600);
+    lift.target = 0;
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(5*24, 1*24, 180); // intake ring 1-4
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(5*24, 12, 180); // intake ring 1-5
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(5*24+12, 1*24, 45); // intake ring 1-6
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    // set goal 1 in corner
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(5*24+12, 12, 135);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    clamp.clampUp();
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(3*24, 3*24, -45); // intake ring 2-1
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    intake.target = 0;
+
+    // intake ring 2-2
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(2*24, 2*24, -135);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    // clamp goal 2
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(2*24, 1*24-8, 180);
+    maxMoveSpeed = 0;
+    untilTargetH(15);
+    boomerAng = true;
+    maxMoveSpeed = 450;
+    untilTargetPos(16, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(4, 2000);
+    clamp.clampDown();
+    pros::delay(500);
+    intake.target = 500;
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(1*24, 2*24, -90); // intake ring 2-3
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(1*24, 1*24, 180); // intake ring 2-4
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(1*24, 12, 180); // intake ring 2-5
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(12, 1*24, -45); // intake ring 2-6
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    // set goal 2 in corner
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(12, 12, -135);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    clamp.clampUp();
+
+    driveMode = 1;
+    boomerAng = true;
+    lift.target = 10250;
+    setTargetPos(1*24, 4*24, 30); // intake ring w2-1
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    intake.target = 0;
+    driveMode = 2;
+    setTargetPos(1*24+3, 3*24, 135);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    // line up for wall stakes
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(0, yPos, -90);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(0, yPos, -90);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    intake.target = 500;
+    botMove(10, 600);
+    driveDisabled = true;
+    intake.target = 0;
+    lift.target = 75000;
+    while (lift.getPosition() < 74000) {
+        pros::delay(10);
+    }
+    pros::delay(100);
+    lift.target = 10250;
+    while (lift.getPosition() > 12500) {
+        pros::delay(10);
+    }
+    intake.target = 500;   // intake ring w2-2
+    pros::delay(500);
+    intake.target = 0;
+    lift.target = 75000;
+    while (lift.getPosition() < 74000) {
+        pros::delay(10);
+    }
+    pros::delay(100);
+    driveDisabled = false;
+    intake.target = 500;
+    lift.target = 0;
+
+    // clamp goal 3
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(3*24+8, 5*24, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(25, 2000);
+    maxMoveSpeed = 450;
+    untilTargetPos(16, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(4, 2000);
+    clamp.clampDown();
+    pros::delay(500);
+
+    driveMode = 1;
+    setTargetPos(2*24, 4*24, -135); //intake ring 3-1
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(1*24, 5*24, 0); //intake ring 3-2
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(1*24, 5*24+12, 0);  //intake ring 3-3
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    botMove(-12, 600);
+    setTargetPos(12, 5*24, -90);  //intake ring 3-4
+    boomerAng = false;
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(4*24, 4*24, 135);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(5*24, 5*24, 90); //intake ring 3-5
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    setTargetPos(5*24+12, 5*24, 90);  //intake ring 3-6
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    // set goal 3 in corner
+    driveMode = 2;
+    boomerAng = false;
+    setTargetPos(5*24+12, 5*24+12, 45);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    clamp.clampUp();
+
+    driveMode = 1;
+    boomerAng = false;
+    setTargetPos(5*24, 5*24+12, -90); // intake ring for far alliance stake
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    boomerAng = true;
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    intake.target = 0;
+
+    // align for far alliance stake
+    driveMode = 1;
+    setTargetPos(4*24, 4*24, 180);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    driveMode = 2;
+    setTargetPos(3*24, 5*24+12, 0);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    botMove(-10, 500);
+    driveDisabled = true;
+    intake.target = 500;
+    pros::delay(1000);
+    driveDisabled = false;
+    intake.target = -100;
+    lift.target = 75000;
+    
+    // set goal 4 in corner
+    driveMode = 1;
+    setTargetPos(12, 5*24+16, -75);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    // climb
+    driveMode = 2;
+    setTargetPos(3*24-12, 3*24+12, 135);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    print_task.suspend();
+    drive.stop();
+    pros::delay(500);
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    pros::delay(500);
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    pros::delay(4000);
+    print_task.resume();
+}
+
+#endif

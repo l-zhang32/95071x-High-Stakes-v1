@@ -3,6 +3,7 @@
 #include "tasks.hpp"
 #include "teleop.hpp"
 #include "autonomous.hpp"
+#include "skills.hpp"
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
