@@ -12,14 +12,14 @@ void skillsPreauton() {
     setPos(4*24-7, 1*24-7);
     
     driveMode = 2;
-    setTargetPos(2*24, 1*24-3);
+    setTargetPos(3*24, 1*24-3);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
 
     driveMode = 1;
-    setTargetPos(2*24, 2*24);
+    setTargetPos(3*24, 2*24);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     

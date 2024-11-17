@@ -107,8 +107,11 @@ void autonomous() {
 			case 3:
 			positiveRedElimsAuton();
 			break;
+			case 4:
+			negativeRedElimsAuton();
+			break;
         }
-    } else { // blue
+    } else if (selectedAlliance == 1) { // blue
         switch (selectedAuton) {
             case 1:
             positiveBlueAuton();
@@ -119,8 +122,13 @@ void autonomous() {
             case 3:
             positiveBlueElimsAuton();
             break;
+			case 4:
+			negativeBlueElimsAuton();
+			break;
         }
-    }
+    } else {
+		skillsAuton();
+	}
 }
 
 /**
@@ -177,8 +185,11 @@ void opcontrol() {
 						case 3:
 						positiveRedElimsAuton();
 						break;
+						case 4:
+						negativeRedElimsAuton();
+						break;
 					}
-				} else { // blue
+				} else if (selectedAlliance == 1) { // blue
 					switch (selectedAuton) {
 						case 0:
 						testAuton();
@@ -192,7 +203,12 @@ void opcontrol() {
 						case 3:
 						positiveBlueElimsAuton();
 						break;
+						case 4:
+						negativeBlueElimsAuton();
+						break;
 					}
+				} else {
+					skillsAuton();
 				}
 				pros::delay(50);
 				drive_auto_task.suspend();

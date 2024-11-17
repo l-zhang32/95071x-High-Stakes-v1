@@ -13,8 +13,8 @@ double modabs(double value, double mod) {
   return fmod(fmod(value, mod) + mod, mod);
 }
 
-std::vector<std::string> alliance{"Red", "Blue"};
-std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "Pos Elim"};
+std::vector<std::string> alliance{"Red", "Blue", "Skills"};
+std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "Pos Elim", "Neg Elim"};
 void autonSelector() {
 	while (true) {
 		controller.print(0, 0, "%s                             ", alliance[selectedAlliance].c_str());
@@ -37,6 +37,8 @@ void autonSelector() {
 	pros::delay(500);
 	controller.clear();
 	pros::delay(500);
+
+  if (selectedAlliance == 2) return;
 
 	while (true) {
 		controller.print(0, 0, "%s                             ", autons[selectedAuton].c_str());
@@ -98,6 +100,11 @@ void getIntakeColor() {
   controller.print(2, 0, "%2f                           ", intake.getColor());
 }
 
+void getMotorEncoders() {
+  controller.print(2, 0, "L%.1f R%.1f                 ", (double)drive.getPositionLeft()/TICKS_INCH, (double)drive.getPositionRight()/TICKS_INCH);
+}
+
+
 void printTask() {
 	int printNum = 0;
 	while (true) {
@@ -109,8 +116,9 @@ void printTask() {
 		}
 		if (printNum == 2) {
 			// getLiftPosition();
-      getPosition();
+      // getPosition();
       // getIntakeColor();
+      getMotorEncoders();
 		}
 		
 		pros::delay(100);
@@ -451,7 +459,7 @@ bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0
   driveDisabled = true;
   print_task.suspend();
 
-  target -= (double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH;
+  target -= (double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH;
   double initialT = drive.imu.get_heading();
 
   mPID.resetID();
@@ -459,8 +467,8 @@ bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0
   mPID.maxLim = maxMoveSpeed;
   tPID.maxLim = maxTurnSpeed;
   if (timeout <= 0) timeout = 9999999;
-  while (fabs(target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH) > tolerance && timeout > 0) {
-    mPID.update(target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
+  while (fabs(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH) > tolerance && timeout > 0) {
+    mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
     tPID.update(headingError(initialT));
     // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
     // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
@@ -468,10 +476,10 @@ bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0
     drive.moveVoltageRight((mPID.calculateOut() - tPID.calculateOut())*20);
     pros::delay(10);
     timeout -= 10;
-    controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH, target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
+    controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, -(double)((drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH), target+(double)((drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH));
   }
   while (extraTime > 0) {
-    mPID.update(target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
+    mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
     tPID.update(headingError(initialT));
     // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
     // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
@@ -479,7 +487,7 @@ bool move(double target, Pid mPID = movePID, Pid tPID = turnPID, int timeout = 0
     drive.moveVoltageRight((mPID.calculateOut() - tPID.calculateOut())*20);
     pros::delay(10);
     extraTime -= 10;
-    controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH, target-(double)(drive.getPositionLeft()+drive.getPositionLeft())/TICKS_INCH);
+    controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, -(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH, target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
   }
   drive.stop();
 	untilKeyPress();
