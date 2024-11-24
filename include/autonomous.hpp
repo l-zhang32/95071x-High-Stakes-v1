@@ -18,7 +18,8 @@ void testAuton() {
     maxTurnSpeed = 600;
 
     // turn(45, turnPID, 0, 1000);
-    move(12, movePID, turnPID);
+    move(-12, movePID, turnPID, 2000, 2000, 0.1);
+    // move(24, movePID, turnPID);
     // driveMode = 2;
     // setTargetPos(-12, -12, -90);
     // boomerAng = true;
@@ -781,13 +782,11 @@ void negativeRedElimsAuton() {
     maxTurnSpeed = 600;
 
     driveMode = 1;
-    boomerAng = false;
-    setTargetPos(1*24, 3*24-6);
+    boomerAng = true;
+    setTargetPos(1*24+6, 3*24-8, -15);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
     intake.target = 500;
-    boomerAng = true;
-    setTargetPos(1*24+6, 3*24-8, -15);
     maxMoveSpeed = 300;
     untilTargetPos(4, 2000);
     pros::delay(500);
@@ -809,7 +808,38 @@ void negativeRedElimsAuton() {
     setTargetPos(1*24, 2*24, -90);
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);
+
+    driveMode = 1;
+    boomerAng = true;
+    doinker.doinkerDown();
+    setTargetPos(8, 10, -150);
+    maxMoveSpeed = 600;
+    untilTargetPos(0, 2000, true);
+    setTargetPos(3*24-12, 24, 90);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    doinker.doinkerUp();
+    maxMoveSpeed = 450;
+    untilTargetPos(5, 2000);
+
+    driveMode = 1;
+    intake.intakeUp();
+    setTargetPos(3*24, 24, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    intake.intakeDown();
+    boomerAng = false;
+    setTargetPos(3*24, 0, 180);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    botMove(20, 450);
+    lift.target = 75000;
+    driveDisabled = true;
     pros::delay(1000);
+    botMove(-5, 450);
+    lift.target = 0;
+    driveDisabled = false;
+    intake.target = -600;
 
     driveMode = 2;
     boomerAng = true;
@@ -817,13 +847,6 @@ void negativeRedElimsAuton() {
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);
     pros::delay(2000);
-
-    // driveMode = 1;
-    // boomerAng = true;
-    // setTargetPos(2*24+10, 2*24+10, 45);
-    // maxMoveSpeed = 300;
-    // untilTargetPos(3, 2000);
-    // pros::delay(2000);
     
     driveDisabled = true;
     driveMode = 0;
