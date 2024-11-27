@@ -8,8 +8,8 @@ public:
     pros::ADIDigitalOut DoinkerPiston;
 
     // constructor
-    Doinker (int EXP_PORT, char CLP_PORT) : 
-    DoinkerPiston(CLP_PORT, false)
+    Doinker (int EXP_PORT, char DNK_PORT) : 
+    DoinkerPiston(DNK_PORT, false)
     {}
 
     // control

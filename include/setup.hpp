@@ -7,6 +7,7 @@
 #include "mechanisms/lift.hpp"
 #include "mechanisms/clamp.hpp"
 #include "mechanisms/doinker.hpp"
+#include "mechanisms/tipper.hpp"
 #include "utilClasses/pid.hpp"
 #include "utilClasses/pose.hpp"
 
@@ -49,7 +50,9 @@ const int EXP_PORT = 30; // 3 wire expander
 
 const char CLP_PORT = 'A'; // clamp
 
-const char DNK_PORT = 'G'; // clamp
+const char DNK_PORT = 'G'; // doinker
+
+const char TIP_PORT = 'Z'; // tipper
 
 
 // controller
@@ -61,6 +64,7 @@ Intake intake(INT_PORT, INTO_PORT, INTP_PORT, INTE_PORT);
 Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
+Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
 Pid movePID(0, 30, 0.001, 15, 2000, 600, 0);

@@ -40,7 +40,7 @@ bool updateButtons() {
 
 bool clampUp = true;
 void moveClamp() {
-    if (controller.get_digital(DIGITAL_L1) && !L1Mode) {
+    if (!controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_L1) && !L1Mode) {
         
         clampUp = !clampUp;
         if (clampUp) {
@@ -53,7 +53,20 @@ void moveClamp() {
 
 bool doinkerUp = true;
 void moveDoinker() {
-    if (controller.get_digital(DIGITAL_B) && !BMode) {
+    if (controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_R2) && !R2Mode) {
+        
+        doinkerUp = !doinkerUp;
+        if (doinkerUp) {
+            doinker.doinkerUp();
+        } else {
+            doinker.doinkerDown();
+        }
+    }
+}
+
+bool tipperDown = true;
+void moveTipper() {
+    if (controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_L1) && !L1Mode) {
         
         doinkerUp = !doinkerUp;
         if (doinkerUp) {
@@ -132,26 +145,11 @@ void moveTankDrive() {
 	drive.moveVelocityRight(powerRight * 600/127);
 }
 
-/**
- * Intake Function
- * 
- * Controls intake and kicker. Kicker only moves when intake moves backward
- * 
- * More basic controls for now, due to there being no sensors to detect things
- * 
- * Uses modes to determine acceleration
- * 
- * intakeMode:
- * 0 - stop
- * 1 - intake 600rpm
- * 2 - outake 600rpm
-*/
-
 void moveIntake() {
-	if (controller.get_digital(DIGITAL_R1) && !R1Mode) {
+	if (!controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_R1) && !R1Mode) {
 		if (intakeMode == 1) intakeMode = 0;
 		else intakeMode = 1;
-	} else if (controller.get_digital(DIGITAL_R2) && !R2Mode) {
+	} else if (!controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_R2) && !R2Mode) {
 		if (intakeMode == 2) intakeMode = 0;
 		else intakeMode = 2;
 	}
@@ -161,62 +159,20 @@ void moveIntake() {
 	switch (intakeMode) {
 		case 0:
 			intake.target = 0;
-			// intake.moveVelocity(0);
 			break;
 		case 1:
-			// if (intakeSort && (liftMode == 0 || liftMode == 2)) {
-			// 	// if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);
-			// 	// else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
-
-			// 	if (selectedAlliance == 0) {
-			// 		if (intake.getColor() > 210 && intake.getColor() < 240) intake.eject();
-			// 		else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
-			// 	}
-			// 	if (selectedAlliance == 1) {
-			// 		if (intake.getColor() > 0 && intake.getColor() < 30) intake.eject();
-			// 		else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
-			// 	}
-			// } else {
-			// 	intake.notEject();
-			// }
 			intake.target = 500;
-			// intake.moveVelocity(500);
 			break;
 		case 2:
 			intake.target = -600;
-			// intake.notEject();
-			// intake.moveVelocity(-600);
 			break;
 	}
 }
 
 void moveLift() {
-    // if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
-	// 	if (liftMode == 1) liftMode = 2;
-	// 	else if (liftMode == 2) liftMode = 0;
-	// 	else liftMode = 1;
-	// }
-
-	// switch (liftMode) {
-	// 	case 0:
-	// 		lift.moveVelocity(0);
-	// 		break;
-	// 	case 1:
-	// 		lift.moveVelocity(200);
-	// 		lift.hold();
-	// 		break;
-	// 	case 2:
-	// 		lift.moveVelocity(-100);
-	// 		lift.coast();
-	// 		break;
-	// }
-    if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
+    if (controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_R1) && !R1Mode) {
 		liftMode = (liftMode + 1) % 3;
 		if (liftMode == 2) intakeMode = 0;
-		// if (liftMode == 1) liftMode = 2;
-		// else if (liftMode == 2) liftMode = 0;
-		// // else if (liftMode == 3) liftMode = 0;
-		// else liftMode = 1;
 	}
 
 	switch (liftMode) {
@@ -229,14 +185,9 @@ void moveLift() {
 			lift.hold();
 			break;
 		case 2:
-			// lift.target = 67000;
 			lift.target = 75000;
 			lift.coast();
 			break;
-		// case 3:
-		// 	lift.target = 75000;
-		// 	lift.coast();
-		// 	break;
 	}
 }
 
