@@ -318,37 +318,28 @@ void negativeRedAuton() {
     drive.stop();
     drive.hold();
 
+    // driveMode = 2;
+    // setTargetPos(2*24, 2*24+8, 0);
+    // maxMoveSpeed = 450;
+    // untilTargetPos(16, 2000);
+    // maxMoveSpeed = 150;
+    // untilTargetPos(4, 2000);
+    // clamp.clampDown();
+    // pros::delay(500);
+    // botMove(3, 600);
+    // maxTurnSpeed = 600;
+
     driveMode = 2;
-    setTargetPos(2*24, 2*24+8, 0);
+    setTargetPos(2*24, 2*24, 5);
     maxMoveSpeed = 450;
     untilTargetPos(16, 2000);
     maxMoveSpeed = 150;
-    untilTargetPos(4, 2000);
+    untilTargetPos(3, 2000);
+    maxTurnSpeed = 0;
+    pros::delay(500);
     clamp.clampDown();
     pros::delay(500);
-    botMove(3, 600);
     maxTurnSpeed = 600;
-
-    // driveMode = 1;
-    // boomerAng = false;
-    // setTargetPos(1*24, 3*24-6);
-    // maxMoveSpeed = 0;
-    // untilTargetH(5, 2000);
-    // boomerAng = true;
-    // setTargetPos(1*24+6, 3*24-8, 0);
-    // maxMoveSpeed = 300;
-    // untilTargetPos(3, 2000);
-    // botMove(-5, 200);
-    // driveMode = 1;
-    // setTargetPos(1*24-2, 3*24-8, 0);
-    // maxMoveSpeed = 300;
-    // untilTargetPos(3, 2000);
-
-    // driveMode = 2;
-    // boomerAng = true;
-    // setTargetPos(2*24+6, 2*24, 135);
-    // maxMoveSpeed = 600;
-    // untilTargetPos(3, 2000);
 
     driveMode = 1;
     boomerAng = false;

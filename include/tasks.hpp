@@ -116,9 +116,9 @@ void printTask() {
 		}
 		if (printNum == 2) {
 			// getLiftPosition();
-      // getPosition();
+      getPosition();
       // getIntakeColor();
-      getMotorEncoders();
+      // getMotorEncoders();
 		}
 		
 		pros::delay(100);
@@ -251,12 +251,12 @@ void odometryTask() {
     // if (fabs(heading-lastHeading) > 10*RADIANS_DEGREE || sqrt(localLength*sin(global_polar_angle) + localLength*cos(global_polar_angle))) controller.rumble("----------");
 
 
-    // count++;
-    // if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
-    // " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
-    // " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
-    // " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
-    // " " << drive.hOdom.get_position() << std::endl;
+    count++;
+    if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
+    " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
+    " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
+    " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
+    " " << drive.hOdom.get_position() << std::endl;
 
     drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
     drive.lastRPosition = drive.getPositionRight();
@@ -671,6 +671,35 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
   pros::delay(extraTime);
   untilKeyPress();
   if (timeout > 0) return true;
+  return false;
+}
+
+bool untilINTHopper(int timeout = 0) {
+  if (timeout <= 0) timeout = 9999999;
+  int time = 0;
+  while (!(intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && time < timeout) {
+    time += 10;
+    pros::delay(10);
+  }
+	untilKeyPress();
+  if (time < timeout) return true;
+  // botMove((driveMode*2-3)*5, 300);
+  return false;
+}
+bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool antiStall = false, int stallStates = 10, double t = lift.target) {
+  if (timeout <= 0) timeout = 9999999;
+  int time = 0;
+  int stalledStates = 0;
+  while (fabs(lift.getPosition() - lift.target) > tolerance && time < timeout) {
+    if ((lift.getVelocity() < 5) && time > 500) stalledStates++;
+    else stalledStates = 0;
+    if (stalledStates > stallStates && antiStall) return false;
+    time += 10;
+    pros::delay(10);
+  }
+	untilKeyPress();
+  if (time < timeout) return true;
+  // botMove((driveMode*2-3)*5, 300);
   return false;
 }
 

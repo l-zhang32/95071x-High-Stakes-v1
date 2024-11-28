@@ -38,8 +38,8 @@ void skillsAuton() {
 
     // score close alliance stake
     driveDisabled = true;
-    intake.target = 500;
-    pros::delay(1000);
+    intake.target = 600;
+    pros::delay(750);
     driveDisabled = false;
 
     // clamp goal 1
@@ -49,11 +49,12 @@ void skillsAuton() {
     maxMoveSpeed = 600;
     untilTargetPos(5, 2000);
     driveMode = 2;
-    setTargetPos(4*24+8, 1*24, 90);
+    setTargetPos(4*24+12, 1*24, 90);
     maxMoveSpeed = 450;
     untilTargetPos(16, 2000);
     maxMoveSpeed = 150;
     untilTargetPos(4, 2000);
+    pros::delay(500);
     clamp.clampDown();
     pros::delay(500);
     
@@ -75,41 +76,49 @@ void skillsAuton() {
     untilTargetPos(5, 2000);
     setTargetPos(4*24, 4*24, -90); // intake ring w1-1
     maxMoveSpeed = 450;
-    untilTargetPos(15, 2000);
-    lift.target = 10250;
     untilTargetPos(5, 2000);
+    intake.target = 300;
+    untilINTHopper(1000);
     intake.target = 0;
 
     // line up for wall stakes
     driveMode = 1;
-    setTargetPos(5*24+12, 3*24, 90);
-    maxMoveSpeed = 600;
+    lift.target = 10250;
+    setTargetPos(5*24, 3*24, 90);
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
-    intake.target = 500;
+    boomerAng = false;
+    setTargetPos(6*24, 3*24, 90);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    intake.target = 600;
     botMove(10, 600);
     driveDisabled = true;
     intake.target = 0;
     lift.target = 75000;
-    while (lift.getPosition() < 74000) {
-        pros::delay(10);
-    }
-    pros::delay(100);
+    untilLFTPos(100, 1500, 0, true);
+    // while (lift.getPosition() < 74000) {
+    //     pros::delay(10);
+    // }
+    // pros::delay(100);
     lift.target = 10250;
-    while (lift.getPosition() > 12500) {
-        pros::delay(10);
-    }
-    intake.target = 500;   // intake ring w1-2
+    untilLFTPos(100, 1500, 0, true);
+    // while (lift.getPosition() > 12500) {
+    //     pros::delay(10);
+    // }
+    intake.target = 600;   // intake ring w1-2
     pros::delay(500);
     intake.target = 0;
     lift.target = 75000;
-    while (lift.getPosition() < 74000) {
-        pros::delay(10);
-    }
+    untilLFTPos(100, 1500, 0, true);
+    // while (lift.getPosition() < 74000) {
+    //     pros::delay(10);
+    // }
     pros::delay(100);
     driveDisabled = false;
-    intake.target = 500;
+    intake.target = 600;
     botMove(-12, 600);
-    lift.target = 0;
+    // lift.target = 0;
 
     driveMode = 1;
     boomerAng = false;
@@ -121,7 +130,7 @@ void skillsAuton() {
     untilTargetPos(5, 2000);
     setTargetPos(5*24, 12, 180); // intake ring 1-5
     maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
+    untilTargetPos(3, 2000);
 
     driveMode = 1;
     boomerAng = false;
@@ -142,6 +151,7 @@ void skillsAuton() {
     maxMoveSpeed = 600;
     untilTargetPos(5, 2000);
     clamp.clampUp();
+    lift.target = 0;
 
     driveMode = 1;
     boomerAng = false;

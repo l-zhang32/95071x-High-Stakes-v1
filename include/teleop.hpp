@@ -161,7 +161,7 @@ void moveIntake() {
 			intake.target = 0;
 			break;
 		case 1:
-			intake.target = 500;
+			intake.target = 600;
 			break;
 		case 2:
 			intake.target = -600;
@@ -181,7 +181,7 @@ void moveLift() {
 			lift.coast();
 			break;
 		case 1:
-			lift.target = 10250;
+			lift.target = 9750;
 			lift.hold();
 			break;
 		case 2:
