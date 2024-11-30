@@ -215,6 +215,7 @@ void odometryTask() {
 		double heading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // new inputs
 		double VChange = (drive.getPositionLeft() + drive.getPositionRight() - drive.lastLPosition - drive.lastRPosition)/2 /TICKS_INCH;
 		double HChange = drive.getPositionH()/360 * 2*M_PI;
+    if (fabs(HChange) < 2/360*2*M_PI) HChange = 0;
 
 		double localXPos;
 		double localYPos;
@@ -252,11 +253,11 @@ void odometryTask() {
 
 
     count++;
-    if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
-    " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
-    " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
-    " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
-    " " << drive.hOdom.get_position() << std::endl;
+    if (count % 10 == 0) std::cout << xPos << "," << yPos << "," << drive.imu.get_heading() << 
+    "," << drive.FLMotor.get_position() << ","  << drive.MLMotor.get_position() << 
+    ","  << drive.BLMotor.get_position() << "," << drive.FRMotor.get_position() << 
+    ","  << drive.MRMotor.get_position() << ","  << drive.BRMotor.get_position() << 
+    "," << HChange << std::endl;
 
     drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
     drive.lastRPosition = drive.getPositionRight();
@@ -348,6 +349,7 @@ void setChainPos(double x, double y) {
 void driveAutoTask() {
   bool close = false;
   int count = 0;
+  std::cout << "x,y,heading,fl,ml,bl,fr,mr,br,horizontal_odom" << std::endl;
   while (true) {
     double power, turn;
     odomMPID.maxLim = maxMoveSpeed;
@@ -417,11 +419,11 @@ void driveAutoTask() {
 
     // controller.print(0, 0, "%.1f %.1f %.1f", xPos, yPos, drive.imu.get_heading());
     // if (count % 20 == 0) std::cout << xPos << " " << yPos << std::endl;
-    // if (count % 10 == 0) std::cout << " " << xPos << " " << yPos << " " << drive.imu.get_heading() << 
-    // " " << drive.FLMotor.get_position() << " "  << drive.MLMotor.get_position() << 
-    // " "  << drive.BLMotor.get_position() << " " << drive.FRMotor.get_position() << 
-    // " "  << drive.MRMotor.get_position() << " "  << drive.BRMotor.get_position() << 
-    // " " << drive.hOdom.get_position() << std::endl;
+    // if (count % 10 == 0) std::cout << xPos << "," << yPos << "," << drive.imu.get_heading() << 
+    // "," << drive.FLMotor.get_position() << ","  << drive.MLMotor.get_position() << 
+    // ","  << drive.BLMotor.get_position() << "," << drive.FRMotor.get_position() << 
+    // ","  << drive.MRMotor.get_position() << ","  << drive.BRMotor.get_position() << 
+    // "," << drive.hOdom.get_position() << std::endl;
   }
 }
 

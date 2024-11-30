@@ -17,8 +17,12 @@ void testAuton() {
     driveMode = 1;
     maxTurnSpeed = 600;
 
-    // turn(45, turnPID, 0, 1000);
-    move(-12, movePID, turnPID, 2000, 2000, 0.1);
+    turn(90, turnPID2, 0, 1000);
+    turn(270, turnPID2, 0, 1000);
+    turn(315, turnPID2, 0, 1000);
+    turn(345, turnPID2, 0, 1000);
+    turn(0, turnPID2, 0, 1000);
+    // move(-12, movePID, turnPID, 2000, 2000, 0.1);
     // move(24, movePID, turnPID);
     // driveMode = 2;
     // setTargetPos(-12, -12, -90);

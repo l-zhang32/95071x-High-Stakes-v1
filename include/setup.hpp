@@ -70,7 +70,8 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 Pid movePID(0, 30, 0.001, 15, 2000, 600, 0);
 Pid movePID2(0, 30, 0.001, 15, 2000, 600, 0);; // with mogo
 Pid turnPID(0, 20, 0.1, 200, 1500, 600, 0);
-Pid turnPID2(0, 10, 0.1, 200, 750, 600, 0); // with mogo
+// Pid turnPID2(0, 20, 0.1, 600, 2000, 600, 0);
+Pid turnPID2(0, 30, 0.2, 375, 2000, 600, 0); // with mogo
 Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0);
 
 #endif

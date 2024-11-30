@@ -46,10 +46,10 @@ void skillsAuton() {
     driveMode = 1;
     boomerAng = true;
     setTargetPos(3*24-3, 1*24, -45);
-    maxMoveSpeed = 600;
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
     driveMode = 2;
-    setTargetPos(4*24+12, 1*24, 90);
+    setTargetPos(4*24+6, 1*24, 90);
     maxMoveSpeed = 450;
     untilTargetPos(16, 2000);
     maxMoveSpeed = 150;
@@ -57,101 +57,106 @@ void skillsAuton() {
     pros::delay(500);
     clamp.clampDown();
     pros::delay(500);
+    odomTPID.setTo(turnPID2);
     
     driveMode = 1;
+    boomerAng = false;
     setTargetPos(4*24, 2*24, 90); // intake ring 1-1
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
     maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
+    untilTargetPos(3, 2000);
     setTargetPos(5*24, 2*24, 90); // intake ring 1-2
-    maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 450;
+    untilTargetPos(3, 2000);
 
     driveMode = 1;
-    boomerAng = false;
-    setTargetPos(5*24, 4*24, 0); // intake ring 1-3
+    setTargetPos(5*24+3, 4*24, 0); // intake ring 1-3
     maxMoveSpeed = 0;
-    untilTargetH(15, 2000);
-    boomerAng = true;
-    maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
-    setTargetPos(4*24, 4*24, -90); // intake ring w1-1
+    untilTargetH(5, 2000);
+    // boomerAng = true;
     maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
+    untilTargetPos(3, 2000);
+    setTargetPos(4*24, 4*24, -90); // intake ring w1-1
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    maxMoveSpeed = 450;
+    untilTargetPos(3, 2000);
     intake.target = 300;
     untilINTHopper(1000);
     intake.target = 0;
 
     // line up for wall stakes
     driveMode = 1;
-    lift.target = 10250;
+    lift.target = 9750;
     setTargetPos(5*24, 3*24, 90);
-    maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
-    boomerAng = false;
-    setTargetPos(6*24, 3*24, 90);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
-    intake.target = 600;
-    botMove(10, 600);
+    maxMoveSpeed = 450;
+    untilTargetPos(3, 2000);
+    // turn(heading(6*24, 3*24-2), turnPID, 2000, 500);
+    turn(90, turnPID, 2000, 500);
+    // boomerAng = false;
+    // setTargetPos(xPos+200, yPos, 90);
+    // maxMoveSpeed = 0;
+    // untilTargetH(5, 2000);
+    intake.target = 450;
+    botMove((6*24-xPos), 450);
     driveDisabled = true;
+    setPos(6*24-12.5, 3*24);
     intake.target = 0;
     lift.target = 75000;
     untilLFTPos(100, 1500, 0, true);
-    // while (lift.getPosition() < 74000) {
-    //     pros::delay(10);
-    // }
-    // pros::delay(100);
-    lift.target = 10250;
+    lift.target = 9750;
     untilLFTPos(100, 1500, 0, true);
-    // while (lift.getPosition() > 12500) {
-    //     pros::delay(10);
-    // }
     intake.target = 600;   // intake ring w1-2
-    pros::delay(500);
+    pros::delay(1000);
     intake.target = 0;
     lift.target = 75000;
     untilLFTPos(100, 1500, 0, true);
-    // while (lift.getPosition() < 74000) {
-    //     pros::delay(10);
-    // }
     pros::delay(100);
     driveDisabled = false;
     intake.target = 600;
-    botMove(-12, 600);
+    maxMoveSpeed = 450;
+    move((5*24-xPos), movePID, turnPID, 2000);
     // lift.target = 0;
 
     driveMode = 1;
     boomerAng = false;
     setTargetPos(5*24, 1*24, 180); // intake ring 1-4
     maxMoveSpeed = 0;
-    untilTargetH(15, 2000);
-    boomerAng = true;
-    maxMoveSpeed = 600;
+    untilTargetH(5, 2000);
+    // boomerAng = true;
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
     setTargetPos(5*24, 12, 180); // intake ring 1-5
-    maxMoveSpeed = 600;
+    maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
 
     driveMode = 1;
     boomerAng = false;
-    setTargetPos(5*24+12, 1*24, 45); // intake ring 1-6
+    setTargetPos(5*24+12, 1*24, 0); // intake ring 1-6
     maxMoveSpeed = 0;
-    untilTargetH(15, 2000);
+    untilTargetH(5, 2000);
     boomerAng = true;
-    maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
+    // setTargetPos(5*24+12, 1*24+12, 0);
+    maxMoveSpeed = 450;
+    untilTargetPos(3, 2000);
 
     // set goal 1 in corner
     driveMode = 2;
     boomerAng = false;
     setTargetPos(5*24+12, 12, 135);
     maxMoveSpeed = 0;
-    untilTargetH(15, 2000);
-    boomerAng = true;
-    maxMoveSpeed = 600;
+    untilTargetH(5, 2000);
+    // boomerAng = true;
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
     clamp.clampUp();
     lift.target = 0;
+    odomTPID.setTo(turnPID);
 
     driveMode = 1;
     boomerAng = false;
@@ -159,7 +164,7 @@ void skillsAuton() {
     maxMoveSpeed = 0;
     untilTargetH(15, 2000);
     boomerAng = true;
-    maxMoveSpeed = 600;
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
     intake.target = 0;
 
@@ -170,7 +175,7 @@ void skillsAuton() {
     maxMoveSpeed = 0;
     untilTargetH(15, 2000);
     boomerAng = true;
-    maxMoveSpeed = 600;
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
 
     // clamp goal 2
@@ -186,12 +191,13 @@ void skillsAuton() {
     untilTargetPos(4, 2000);
     clamp.clampDown();
     pros::delay(500);
+    odomTPID.setTo(turnPID2);
     intake.target = 500;
 
     driveMode = 1;
     boomerAng = true;
     setTargetPos(1*24, 2*24, -90); // intake ring 2-3
-    maxMoveSpeed = 600;
+    maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
 
     driveMode = 1;
