@@ -17,11 +17,16 @@ void testAuton() {
     driveMode = 1;
     maxTurnSpeed = 600;
 
-    turn(90, turnPID2, 0, 1000);
-    turn(270, turnPID2, 0, 1000);
-    turn(315, turnPID2, 0, 1000);
-    turn(345, turnPID2, 0, 1000);
-    turn(0, turnPID2, 0, 1000);
+    // turn(5, turnPID2, 0, 1000, 0.1);
+    // turn(9, turnPID2, 0, 1000, 0.1);
+    // turn(12, turnPID2, 0, 1000, 0.1);
+    // turn(14, turnPID2, 0, 1000, 0.1);
+    // turn(15, turnPID2, 0, 1000, 0.1);
+    turn(180, turnPID, 0, 1000, 0.1);
+    turn(270, turnPID, 0, 1000, 0.1);
+    turn(315, turnPID, 0, 1000, 0.1);
+    turn(345, turnPID, 0, 1000, 0.1);
+    turn(0, turnPID, 0, 1000, 0.1);
     // move(-12, movePID, turnPID, 2000, 2000, 0.1);
     // move(24, movePID, turnPID);
     // driveMode = 2;

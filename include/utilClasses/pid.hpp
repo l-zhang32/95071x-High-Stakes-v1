@@ -17,6 +17,7 @@ public:
   double maxLim = 600;
   double minLim = 0;
   double iLim;
+  double iInterval = 999999;
 
   double error = 0;
   double integral = 0;
@@ -34,13 +35,14 @@ public:
     iLim = maxLim; /// 2;
   }
   Pid(double targetValue, double pGain, double iGain, double dGain,
-                double integralLimit, double maxLimit, double minLimit)
+                double integralLimit, double iInterval, double maxLimit, double minLimit)
       : tVal(targetValue), kP(pGain), kI(iGain), kD(dGain), iLim(integralLimit),
-        maxLim(maxLimit), minLim(minLimit) {}
+        maxLim(maxLimit), minLim(minLimit), iInterval(iInterval) {}
   // Update pid error
   void update(double inVal) {
     error = tVal + inVal;
-    integral += error;
+    if (fabs(error) < iInterval) integral += error;
+    else integral = 0;
     derivative = error - lasterror;
     lasterror = error;
   }

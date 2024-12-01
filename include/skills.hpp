@@ -66,9 +66,11 @@ void skillsAuton() {
     untilTargetH(5, 2000);
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
+    intake.target = 0;
     setTargetPos(5*24, 2*24, 90); // intake ring 1-2
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
+    intake.target = 600;
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
 
@@ -91,13 +93,14 @@ void skillsAuton() {
     // line up for wall stakes
     driveMode = 1;
     lift.target = 9750;
-    setTargetPos(5*24, 3*24, 90);
+    setTargetPos(5*24, 3*24-5, 90);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
     // turn(heading(6*24, 3*24-2), turnPID, 2000, 500);
-    turn(90, turnPID, 2000, 500);
+    turn(93, turnPID2, 1000, 250, 0.5);
+    turn(90, turnPID2, 1000, 0.1);
     // boomerAng = false;
     // setTargetPos(xPos+200, yPos, 90);
     // maxMoveSpeed = 0;
@@ -130,10 +133,12 @@ void skillsAuton() {
     untilTargetH(5, 2000);
     // boomerAng = true;
     maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
+    untilTargetPos(3, 2000);
+    untilDelay(250);
     setTargetPos(5*24, 12, 180); // intake ring 1-5
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
+    untilDelay(250);
 
     driveMode = 1;
     boomerAng = false;
@@ -143,7 +148,7 @@ void skillsAuton() {
     boomerAng = true;
     // setTargetPos(5*24+12, 1*24+12, 0);
     maxMoveSpeed = 450;
-    untilTargetPos(3, 2000);
+    untilTargetPos(3, 2000, true);
 
     // set goal 1 in corner
     driveMode = 2;
@@ -151,10 +156,9 @@ void skillsAuton() {
     setTargetPos(5*24+12, 12, 135);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
-    // boomerAng = true;
-    maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
     clamp.clampUp();
+    // boomerAng = true;
+    botMove(-positionError(5*24+12, 12), 450);
     lift.target = 0;
     odomTPID.setTo(turnPID);
 
