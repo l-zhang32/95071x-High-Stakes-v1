@@ -16,13 +16,15 @@ public:
     double lastRPosition = 0;
     double lastHeading = 0;
     double lastHOdom = 0;
+    double lastVOdom = 0;
 
     pros::IMU imu;
 
     pros::Rotation hOdom;
+    pros::Rotation vOdom;
 
     // constructor
-    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU_PORT, int HODOM_PORT) : 
+    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU_PORT, int HODOM_PORT, int VODOM_PORT) : 
     FLMotor(FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MLMotor(ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BLMotor(BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
@@ -30,7 +32,7 @@ public:
     MRMotor(-MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BRMotor(-BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     imu(IMU_PORT),
-    hOdom(-HODOM_PORT)
+    hOdom(HODOM_PORT), vOdom(VODOM_PORT)
     {
         FLMotor.set_voltage_limit(12000);
         FLMotor.set_current_limit(2500);
@@ -45,6 +47,8 @@ public:
         BRMotor.set_voltage_limit(12000);
         BRMotor.set_current_limit(2500);
         hOdom.reset_position();
+        vOdom.reset_position();
+        vOdom.reverse();
     }
 
     double sign(double input) {
@@ -82,6 +86,12 @@ public:
     double getPositionH() {
         double pos = hOdom.get_position() - lastHOdom;
         lastHOdom = hOdom.get_position();
+        return pos / 100;
+    }
+
+    double getPositionV() {
+        double pos = vOdom.get_position() - lastVOdom;
+        lastVOdom = vOdom.get_position();
         return pos / 100;
     }
 

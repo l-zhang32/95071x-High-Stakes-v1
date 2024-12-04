@@ -53,7 +53,7 @@ void moveClamp() {
 
 bool doinkerUp = true;
 void moveDoinker() {
-    if (controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_R2) && !R2Mode) {
+    if (controller.get_digital(DIGITAL_Y) && !YMode) {
         
         doinkerUp = !doinkerUp;
         if (doinkerUp) {
@@ -66,13 +66,13 @@ void moveDoinker() {
 
 bool tipperDown = true;
 void moveTipper() {
-    if (controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_L1) && !L1Mode) {
+    if (controller.get_digital(DIGITAL_B) && !BMode) {
         
-        doinkerUp = !doinkerUp;
-        if (doinkerUp) {
-            doinker.doinkerUp();
+        tipperDown = !tipperDown;
+        if (tipperDown) {
+            tipper.tipperDown();
         } else {
-            doinker.doinkerDown();
+            tipper.tipperUp();
         }
     }
 }
@@ -127,7 +127,7 @@ void moveDrive() {
 	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
   
-	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
+	if (controller.get_digital(DIGITAL_X) && !XMode) holdDrive = !holdDrive;
 	if (holdDrive) drive.hold();
 	else drive.coast();
 
@@ -154,7 +154,7 @@ void moveIntake() {
 		else intakeMode = 2;
 	}
 
-	if (controller.get_digital(DIGITAL_Y) && !YMode) intake.intakeSort = !intake.intakeSort;
+	if (controller.get_digital(DIGITAL_A) && !AMode) intake.intakeSort = !intake.intakeSort;
 
 	switch (intakeMode) {
 		case 0:
@@ -170,7 +170,7 @@ void moveIntake() {
 }
 
 void moveLift() {
-    if (controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_R1) && !R1Mode) {
+    if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
 		liftMode = (liftMode + 1) % 3;
 		if (liftMode == 2) intakeMode = 0;
 	}

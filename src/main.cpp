@@ -160,6 +160,7 @@ void opcontrol() {
 		moveLift();
 		moveClamp();
 		moveDoinker();
+		moveTipper();
 		updateButtons();
 
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton

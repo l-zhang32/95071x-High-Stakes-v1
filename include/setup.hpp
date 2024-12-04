@@ -32,6 +32,7 @@ const int BL_PORT = 16;
 const int FR_PORT = 14;
 const int MR_PORT = 19;
 const int BR_PORT = 13;
+const int VODOM_PORT = 8;
 const int HODOM_PORT = 3;
 
 const int INT_PORT = 2; // intake
@@ -52,14 +53,14 @@ const char CLP_PORT = 'A'; // clamp
 
 const char DNK_PORT = 'G'; // doinker
 
-const char TIP_PORT = 'Z'; // tipper
+const char TIP_PORT = 'E'; // tipper
 
 
 // controller
 pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
-Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, HODOM_PORT);
+Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, VODOM_PORT, HODOM_PORT);
 Intake intake(INT_PORT, INTO_PORT, INTP_PORT, INTE_PORT);
 Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);

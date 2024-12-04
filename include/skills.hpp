@@ -45,11 +45,11 @@ void skillsAuton() {
     // clamp goal 1
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(3*24-3, 1*24, -45);
+    setTargetPos(3*24-3, 1*24-2, -45);
     maxMoveSpeed = 450;
     untilTargetPos(5, 2000);
     driveMode = 2;
-    setTargetPos(4*24+6, 1*24, 90);
+    setTargetPos(4*24+6, 1*24-2, 90);
     maxMoveSpeed = 450;
     untilTargetPos(16, 2000);
     maxMoveSpeed = 150;
@@ -93,7 +93,7 @@ void skillsAuton() {
     // line up for wall stakes
     driveMode = 1;
     lift.target = 9750;
-    setTargetPos(5*24, 3*24-5, 90);
+    setTargetPos(5*24, 3*24, 90);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
     maxMoveSpeed = 450;
