@@ -21,6 +21,7 @@ bool AMode = false;
 bool BMode = false;
 bool XMode = false;
 bool YMode = false;
+bool DOWNMode = false;
 bool updateButtons() {
     R1Mode = controller.get_digital(DIGITAL_R1);
     R2Mode = controller.get_digital(DIGITAL_R2);
@@ -30,6 +31,7 @@ bool updateButtons() {
     BMode = controller.get_digital(DIGITAL_B);
     XMode = controller.get_digital(DIGITAL_X);
 	YMode = controller.get_digital(DIGITAL_Y);
+	DOWNMode = controller.get_digital(DIGITAL_DOWN);
 
 	// if (R1Mode || R2Mode || L1Mode || L2Mode || XMode || BMode || fabs(controller.get_analog(ANALOG_LEFT_Y)) > 20 || fabs(controller.get_analog(ANALOG_RIGHT_X)) > 20) {
 	// 	drive.odomPiston.set_value(true);
@@ -53,7 +55,7 @@ void moveClamp() {
 
 bool doinkerUp = true;
 void moveDoinker() {
-    if (controller.get_digital(DIGITAL_Y) && !YMode) {
+    if (controller.get_digital(DIGITAL_B) && !BMode) {
         
         doinkerUp = !doinkerUp;
         if (doinkerUp) {
@@ -66,7 +68,7 @@ void moveDoinker() {
 
 bool tipperDown = true;
 void moveTipper() {
-    if (controller.get_digital(DIGITAL_B) && !BMode) {
+    if (controller.get_digital(DIGITAL_Y) && !YMode) {
         
         tipperDown = !tipperDown;
         if (tipperDown) {
@@ -127,7 +129,7 @@ void moveDrive() {
 	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
   
-	if (controller.get_digital(DIGITAL_X) && !XMode) holdDrive = !holdDrive;
+	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (holdDrive) drive.hold();
 	else drive.coast();
 
@@ -154,7 +156,7 @@ void moveIntake() {
 		else intakeMode = 2;
 	}
 
-	if (controller.get_digital(DIGITAL_A) && !AMode) intake.intakeSort = !intake.intakeSort;
+	if (controller.get_digital(DIGITAL_DOWN) && !DOWNMode) intake.intakeSort = !intake.intakeSort;
 
 	switch (intakeMode) {
 		case 0:

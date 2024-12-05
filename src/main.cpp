@@ -150,7 +150,7 @@ void opcontrol() {
 	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.suspend();
-	intake.antiStall = false;
+	// intake.antiStall = false;
 
 	while (true) {
 		moveDrive();
@@ -213,7 +213,7 @@ void opcontrol() {
 				}
 				pros::delay(50);
 				drive_auto_task.suspend();
-				intake.antiStall = false;
+				// intake.antiStall = false;
 			}
 		}
 		
