@@ -12,6 +12,7 @@ public:
 
     double target = 0;
     bool intakeSort = true;
+    int intakeSortMode = 0;
     bool antiStall = true;
 
     // constructor

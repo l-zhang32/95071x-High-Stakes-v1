@@ -156,12 +156,16 @@ void intakeTask() {
         // else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
 
         if (selectedAlliance == 0) {
-          if (intake.getColor() > 210 && intake.getColor() < 240) intake.eject();
-          else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
+          if (intake.getColor() > 210 && intake.getColor() < 240) {
+            if (intake.intakeSortMode == 0) intake.eject();
+            else intake.moveVelocity(-600);
+          } else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
         }
         if (selectedAlliance == 1) {
-          if (intake.getColor() > 0 && intake.getColor() < 30) intake.eject();
-          else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
+          if (intake.getColor() > 0 && intake.getColor() < 30) {
+            if (intake.intakeSortMode == 0) intake.eject();
+            else intake.moveVelocity(-600);
+          } else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
         }
       } else {
         intake.notEject();
@@ -369,8 +373,8 @@ double maxMotorSpeed = 600;
 bool driveDisabled = true;
 bool boomerAng = false;
 int driveMode = 0; // 0-both, 1-forwards, 2-backwards
-Pid odomMPID = movePID;
-Pid odomTPID = turnPID;
+Pid odomMPID(0, 30, 0.001, 15, 2000, 6, 0, 0);
+Pid odomTPID(0, 20, 1, 200, 200, 5, 0, 0);
 double targetX = 0;
 double targetY = 0;
 double targetH = 0;

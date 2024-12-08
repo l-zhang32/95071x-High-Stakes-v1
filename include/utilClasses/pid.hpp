@@ -7,9 +7,9 @@ class Pid {
 public:
   // Variables
 
-  const double kP = 0;
-  const double kI = 0;
-  const double kD = 0;
+  double kP = 0;
+  double kI = 0;
+  double kD = 0;
 
   double tVal = 0;
 
@@ -74,8 +74,12 @@ public:
   }
   void setTo(Pid pid) {
     tVal = pid.tVal;
+    kP = pid.kP;
+    kI = pid.kI;
+    kD = pid.kD;
     maxLim = pid.maxLim;
     minLim = pid.minLim;
+    iInterval = pid.iInterval;
     iLim = pid.iLim;
     error = pid.error;
     integral = pid.integral;

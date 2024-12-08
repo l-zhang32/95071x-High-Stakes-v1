@@ -68,11 +68,11 @@ Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
-Pid movePID(0, 30, 0.001, 15, 2000, 600, 0, 99999999);
-Pid movePID2(0, 30, 0.001, 15, 2000, 600, 0, 99999999);; // with mogo
-Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);
-// Pid turnPID2(0, 20, 0.1, 600, 2000, 600, 0);
-Pid turnPID2(0, 15, 0.8, 400, 200, 600, 0, 10); // with mogo
+Pid movePID(0, 30, 0.001, 15, 2000, 6, 0, 0);
+Pid movePID2(0, 30, 0.001, 15, 2000, 6, 0, 0);; // with mogo
+// Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);
+Pid turnPID(0, 20, 1, 200, 200, 5, 0, 0);
+Pid turnPID2(0, 15, 0.75, 150, 300,7.5, 0, 0); // with mogo
 Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0, 99999999);
 
 #endif
