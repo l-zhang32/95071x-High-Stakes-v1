@@ -727,7 +727,19 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
   return false;
 }
 
-bool untilINTHopper(int timeout = 0) {
+// bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
+//   if (timeout <= 0) timeout = 9999999;
+//   int time = 0;
+//   while (!(intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && ((color == 0 && intake.getColor() > 0 && intake.getColor() < 30) || (color == 1 && intake.getColor() > 210 && intake.getColor() < 240)) && time < timeout) {
+//     time += 10;
+//     pros::delay(10);
+//   }
+// 	untilKeyPress();
+//   if (time < timeout) return true;
+//   // botMove((driveMode*2-3)*5, 300);
+//   return false;
+// }
+bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
   while (!(intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && time < timeout) {
