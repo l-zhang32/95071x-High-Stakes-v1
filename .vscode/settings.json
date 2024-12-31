@@ -52,5 +52,6 @@
         "typeinfo": "cpp",
         "iomanip": "cpp",
         "sstream": "cpp"
-    }
+    },
+    "makefile.configureOnOpen": false
 }

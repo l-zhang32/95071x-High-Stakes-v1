@@ -157,14 +157,24 @@ void intakeTask() {
 
         if (selectedAlliance == 0) {
           if (intake.getColor() > 210 && intake.getColor() < 240) {
-            if (intake.intakeSortMode == 0) intake.eject();
-            else intake.moveVelocity(-600);
+            // if (intake.intakeSortMode == 0) intake.eject();
+            // else intake.moveVelocity(-600);
+            if (intake.intakeSortMode == 0) {
+              pros::delay(110);
+              intake.moveVelocity(0);
+              pros::delay(150);
+            } else intake.moveVelocity(-600);
           } else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 30) {
-            if (intake.intakeSortMode == 0) intake.eject();
-            else intake.moveVelocity(-600);
+            // if (intake.intakeSortMode == 0) intake.eject();
+            // else intake.moveVelocity(-600);
+            if (intake.intakeSortMode == 0) {
+              pros::delay(110);
+              intake.moveVelocity(0);
+              pros::delay(150);
+            } else intake.moveVelocity(-600);
           } else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
         }
       } else {

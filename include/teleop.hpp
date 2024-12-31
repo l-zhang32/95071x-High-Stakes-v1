@@ -84,6 +84,13 @@ double rightVelocity = 0;
 double powerVelocity = 0;
 double turnVelocity = 0;
 bool holdDrive = false;
+// https://www.desmos.com/calculator/8dizsra4fi
+double driveCurve(double input, double k1 = 1, double k2 = 1) {
+	if (fabs(input < 3)) return 0;
+	else if (fabs(input < 80)) return input/k1;
+	else return (pow(M_E, -k2/10) + pow(M_E, (fabs(input)-127)/5) * (1-pow(M_E, -k2/10))) * input;
+}
+
 // void weightedDrive() {
 // 	if (controller.get_digital_new_press(DIGITAL_DOWN)) holdDrive = !holdDrive;
 // 	double powerMult = 1;
@@ -116,15 +123,17 @@ void moveDrive() {
 	double power1 = controller.get_analog(ANALOG_LEFT_Y);
 	double turn2 = controller.get_analog(ANALOG_RIGHT_X);
 
-	power1 = fmax(fabs(power1) - 10, 0) * sign(power1);
-	turn2 = fmax(fabs(turn2) - 5, 0) * sign(turn2);
-	double p = 1; // constants
-	double t = 7;
-	power1 = (pow(M_E, -p/10) + pow(M_E, (fabs(power1)-127)/10) * (1-pow(M_E, -p/10))) * power1; // just the pilons drive curves
-	turn2 = (pow(M_E, -t/10) + pow(M_E, (fabs(turn2)-127)/10) * (1-pow(M_E, -t/10))) * turn2; 
+	double power = driveCurve(power1, 4, 7);
+	double turn = driveCurve(turn2, 4, 7);
+	// if (fabs(power1) < 5) power1 = 0;
+	// if (fabs(turn2) < 5) turn2 = 0;
+	// double p = 1; // constants
+	// double t = 7;
+	// power1 = (pow(M_E, -p/10) + pow(M_E, (fabs(power1)-127)/10) * (1-pow(M_E, -p/10))) * power1; // just the pilons drive curves
+	// turn2 = (pow(M_E, -t/10) + pow(M_E, (fabs(turn2)-127)/10) * (1-pow(M_E, -t/10))) * turn2; 
 
-	double turn = turn2;
-	double power = power1;
+	// double turn = turn2;
+	// double power = power1;
 
 	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
