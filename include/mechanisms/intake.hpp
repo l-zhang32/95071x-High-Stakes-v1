@@ -6,6 +6,7 @@
 class Intake {
 public:
     pros::Motor INTMotor;
+    pros::Motor INTFMotor;
     pros::Optical INTOpt;
     pros::ADIDigitalOut INTEPiston;
     pros::ADIDigitalOut INTPiston;
@@ -16,9 +17,10 @@ public:
     bool antiStall = true;
 
     // constructor
-    Intake (int INT_PORT, int INTO_PORT, int INTP_PORT, int INTE_PORT) : 
-    INTMotor(INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), INTOpt(INTO_PORT), 
-    INTPiston(INTP_PORT, false), INTEPiston(INTE_PORT, false)
+    Intake (int INT_PORT, int INTF_PORT, int INTO_PORT, int INTP_PORT, int INTE_PORT) : 
+    INTMotor(-INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    INTFMotor(INTF_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
+    INTOpt(INTO_PORT), INTPiston(INTP_PORT, false), INTEPiston(INTE_PORT, false)
     {
         INTOpt.set_led_pwm(100);
         INTMotor.set_voltage_limit(12000);
@@ -48,6 +50,7 @@ public:
         velocity = fmin(fmax(velocity, -600), 600);
 
         INTMotor.move_velocity(velocity);
+        INTFMotor.move_velocity(velocity/3);
     }
     void eject() {
         INTEPiston.set_value(true);
