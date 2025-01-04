@@ -32,8 +32,8 @@ const int BL_PORT = 3;
 const int FR_PORT = 8;
 const int MR_PORT = 9;
 const int BR_PORT = 10;
-const int VODOM_PORT = 20;
-const int HODOM_PORT = 19;
+const int VODOM_PORT = 19;
+const int HODOM_PORT = 18;
 
 const int INT_PORT = 7; // intake
 const int INTF_PORT = 6;
@@ -41,9 +41,9 @@ const int INTO_PORT = 30;
 const char INTP_PORT = 'F';
 const char INTE_PORT = 'H';
 
-const int LFTL_PORT = 4; // lift
-const int LFTR_PORT = 30;
-const int LFTLRot_PORT = 5;
+const int LFT_PORT = 4; // lift
+const int LFTRot_PORT = 5;
+const int LFTO_PORT = 30;
 // const int LFTRRot_PORT = 6;
 
 const int IMU_PORT = 30; // imu
@@ -63,12 +63,13 @@ pros::Controller controller(CONTROLLER_MASTER);
 // mechanisms
 Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, VODOM_PORT, HODOM_PORT);
 Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTP_PORT, INTE_PORT);
-Lift lift(LFTL_PORT, LFTR_PORT, LFTLRot_PORT);
+Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
+Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
 Pid movePID(0, 30, 0.001, 15, 2000, 6, 0, 0);
 Pid movePID2(0, 30, 0.001, 15, 2000, 6, 0, 0);; // with mogo
 // Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);

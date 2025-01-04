@@ -115,8 +115,8 @@ void printTask() {
 			getMaxTemperature();
 		}
 		if (printNum == 2) {
-			// getLiftPosition();
-      getPosition();
+			getLiftPosition();
+      // getPosition();
       // getIntakeColor();
       // getMotorEncoders();
 		}
@@ -129,9 +129,11 @@ void printTask() {
 
 void liftTask() {
 	while (true) {
-    if ((lift.getPosition() - lift.target) < -250) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
-    else if ((lift.getPosition() - lift.target) > 250) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
-    else lift.moveVelocity(0);
+    liftPID.update(-(lift.target-lift.getPosition()));
+    lift.moveVoltage(liftPID.calculateOut());
+    // if ((lift.getPosition() - lift.target) < -250) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
+    // else if ((lift.getPosition() - lift.target) > 250) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
+    // else lift.moveVelocity(0);
 
 		pros::delay(10);
 	}

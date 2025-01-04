@@ -188,15 +188,25 @@ void moveLift() {
 
 	switch (liftMode) {
 		case 0:
-			lift.target = 250;
-			lift.coast();
+			if (!lift.hasRing()) {
+				lift.target = 500;
+				lift.coast();
+			} else {
+				lift.target = 4700;
+				lift.hold();
+			}
 			break;
 		case 1:
-			lift.target = 10250;
-			lift.hold();
+			if (!lift.hasRing()) {
+				lift.target = 4700;
+				lift.hold();
+			} else {
+				lift.target = 9600;
+				lift.hold();
+			}
 			break;
 		case 2:
-			lift.target = 75000;
+			lift.target = 45000;
 			lift.coast();
 			break;
 	}
