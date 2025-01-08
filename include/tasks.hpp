@@ -89,7 +89,7 @@ void getAuton() {
 }
 
 void getPosition() {
-  controller.print(2, 0, "%.1f/%.1f/%.1f                 ", xPos, yPos, drive.imu.get_heading());
+  controller.print(2, 0, "%.1f/%.1f/%.1f                 ", xPos, yPos, drive.getHeading());
 }
 
 void getLiftPosition() {
@@ -115,8 +115,8 @@ void printTask() {
 			getMaxTemperature();
 		}
 		if (printNum == 2) {
-			getLiftPosition();
-      // getPosition();
+			// getLiftPosition();
+      getPosition();
       // getIntakeColor();
       // getMotorEncoders();
 		}
@@ -131,9 +131,6 @@ void liftTask() {
 	while (true) {
     liftPID.update(-(lift.target-lift.getPosition()));
     lift.moveVoltage(liftPID.calculateOut());
-    // if ((lift.getPosition() - lift.target) < -250) lift.moveVelocity(200 * (lift.target - lift.getPosition()) / 36000*2);
-    // else if ((lift.getPosition() - lift.target) > 250) lift.moveVelocity(100 * (lift.target - lift.getPosition()) / 36000*2);
-    // else lift.moveVelocity(0);
 
 		pros::delay(10);
 	}
@@ -142,48 +139,35 @@ void liftTask() {
 void intakeTask() {
   while (true) {
     if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1 && intake.antiStall) {
-      intake.moveVelocity(intake.target);
+      intake.moveVoltage(intake.target*20);
       pros::delay(100);
       if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1) {
-        intake.moveVelocity(-intake.target);
-        pros::delay(100);
-        intake.moveVelocity(intake.target);
+        intake.moveVoltage(-intake.target*20);
+        pros::delay(200);
+        intake.moveVoltage(intake.target*20);
         pros::delay(100);
       }
-    } else intake.moveVelocity(intake.target);
+    } else intake.moveVoltage(intake.target*20);
     
     if (intake.target > 0) {
       if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
-        // if (selectedAlliance == 0 && (intake.getColor() > 210 && intake.getColor() < 240)) intake.moveVelocity(0);
-        // else if (selectedAlliance == 1 && (intake.getColor() > 0 && intake.getColor() < 30))  intake.moveVelocity(0);
-
         if (selectedAlliance == 0) {
-          if (intake.getColor() > 210 && intake.getColor() < 240) {
-            // if (intake.intakeSortMode == 0) intake.eject();
-            // else intake.moveVelocity(-600);
-            if (intake.intakeSortMode == 0) {
-              pros::delay(110);
-              intake.moveVelocity(0);
-              pros::delay(150);
-            } else intake.moveVelocity(-600);
-          } else if (intake.getColor() > 0 && intake.getColor() < 30) intake.notEject();
+          if (intake.getColor() > 205 && intake.getColor() < 245) {
+            intake.moveVoltage(6000);
+            pros::delay(60);
+            intake.moveVoltage(-6000);
+            pros::delay(150);
+          }
         }
         if (selectedAlliance == 1) {
-          if (intake.getColor() > 0 && intake.getColor() < 30) {
-            // if (intake.intakeSortMode == 0) intake.eject();
-            // else intake.moveVelocity(-600);
-            if (intake.intakeSortMode == 0) {
-              pros::delay(110);
-              intake.moveVelocity(0);
-              pros::delay(150);
-            } else intake.moveVelocity(-600);
-          } else if (intake.getColor() > 210 && intake.getColor() < 240) intake.notEject();
+          if (intake.getColor() > 0 && intake.getColor() < 35) {
+            intake.moveVoltage(6000);
+            pros::delay(60);
+            intake.moveVoltage(-6000);
+            pros::delay(150);
+          }
         }
-      } else {
-        intake.notEject();
       }
-    } else if (intake.target < 0) {
-      intake.notEject();
     }
 
     pros::delay(10);
@@ -192,12 +176,12 @@ void intakeTask() {
 
 // returns target - current
 double headingError(double targetHeading) {
-  if (modabs(targetHeading - drive.imu.get_heading(), 360) < 180) return modabs(targetHeading - drive.imu.get_heading(), 360);
-  return modabs(targetHeading - drive.imu.get_heading(), 360) - 360;
+  if (modabs(targetHeading - drive.getHeading(), 360) < 180) return modabs(targetHeading - drive.getHeading(), 360);
+  return modabs(targetHeading - drive.getHeading(), 360) - 360;
 }
 
 double heading(double x, double y) {
-  if (x-xPos == 0 && y-yPos == 0) return drive.imu.get_heading();
+  if (x-xPos == 0 && y-yPos == 0) return drive.getHeading();
   if (x - xPos > 0) return 90 - atan((y - yPos) / (x - xPos)) / RADIANS_DEGREE;
   else if (x - xPos < 0) return 270 - atan((y - yPos) / (x - xPos)) / RADIANS_DEGREE;
   else if (y - yPos >= 0) return 0;
@@ -269,16 +253,16 @@ void odometryTask() {
   drive.resetPosition();
   // drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
   // drive.lastRPosition = drive.getPositionRight();
-	drive.lastHeading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
+	drive.lastHeading = (90-(drive.getHeading()+90)) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
 	while (true) {
 
 		pros::delay(10);
 
-		double heading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // new inputs
+		double heading = (90-(drive.getHeading()+90)) * RADIANS_DEGREE; // new inputs
 		double VChange = drive.getPositionV()/360 * 2*M_PI;
 		double HChange = drive.getPositionH()/360 * 2*M_PI;
-    if (fabs(HChange) < 1/360*2*M_PI) HChange = 0;
-    if (fabs(VChange) < 1/360*2*M_PI) VChange = 0;
+    // if (fabs(HChange) < 1/360*2*M_PI) HChange = 0;
+    // if (fabs(VChange) < 1/360*2*M_PI) VChange = 0;
 
 		double localXPos;
 		double localYPos;
@@ -286,7 +270,7 @@ void odometryTask() {
 			localXPos = HChange;
 			localYPos = VChange;
 		} else { // imagines the movement as an arc
-			localXPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-2.25); 
+			localXPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-3); 
 			localYPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-0);
 		}
 
@@ -316,7 +300,7 @@ void odometryTask() {
 
 
     count++;
-    if (count % 10 == 0) std::cout << xPos << "," << yPos << "," << drive.imu.get_heading() << 
+    if (count % 10 == 0) std::cout << xPos << "," << yPos << "," << drive.getHeading() << 
     "," << drive.FLMotor.get_position() << ","  << drive.MLMotor.get_position() << 
     ","  << drive.BLMotor.get_position() << "," << drive.FRMotor.get_position() << 
     ","  << drive.MRMotor.get_position() << ","  << drive.BRMotor.get_position() << 
@@ -457,9 +441,9 @@ void driveAutoTask() {
     }
 
     // make sure robot does not skid
-    // double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
-    // double maxSlipSpeed = (sqrt(0.19778781931 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
-    // power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
+    double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
+    double maxSlipSpeed = (sqrt(0.25 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
+    power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
 
     // prioritize angular movement over lateral movement
     // double overturn = fabs(turn) + fabs(power) - maxMotorSpeed;
@@ -497,16 +481,16 @@ pros::Task intake_task(intakeTask);
 pros::Task drive_auto_task(driveAutoTask);
 pros::Task print_task(printTask);
 
-void setPos(double x, double y, double heading = drive.imu.get_heading()) {
+void setPos(double x, double y, double heading = drive.getHeading()) {
   odom_task.suspend();
   pros::delay(20);
   xPos = x;
   yPos = y;
-  drive.imu.set_heading(heading);
+  drive.setHeading(heading);
   pros::delay(20);
   drive.lastLPosition = drive.getPositionLeft();
   drive.lastRPosition = drive.getPositionRight();
-  drive.lastHeading = (90-(drive.imu.get_heading()+90))*RADIANS_DEGREE;
+  drive.lastHeading = (90-(drive.getHeading()+90))*RADIANS_DEGREE;
   odom_task.resume();
 }
 
@@ -525,7 +509,7 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
   print_task.suspend();
 
   target -= (double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH;
-  double initialT = drive.imu.get_heading();
+  double initialT = drive.getHeading();
 
   mPID.resetID();
   tPID.resetID();
@@ -692,7 +676,7 @@ bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, i
   int time = 0;
   int stalledStates = 0;
   while (positionError(tX, tY) > tolerance && time < timeout) {
-    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.04 || fabs(drive.imu.get_roll()) > 15) && time > 500) stalledStates++;
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.04) && time > 500) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;

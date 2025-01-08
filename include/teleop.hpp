@@ -172,7 +172,8 @@ void moveIntake() {
 			intake.target = 0;
 			break;
 		case 1:
-			intake.target = 600;
+			if (intake.intakeSort) intake.target = 500;
+			else intake.target = 600;
 			break;
 		case 2:
 			intake.target = -600;

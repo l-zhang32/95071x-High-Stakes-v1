@@ -18,20 +18,21 @@ public:
     double lastHOdom = 0;
     double lastVOdom = 0;
 
-    pros::IMU imu;
+    pros::IMU imu1;
+    pros::IMU imu2;
 
     pros::Rotation hOdom;
     pros::Rotation vOdom;
 
     // constructor
-    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU_PORT, int HODOM_PORT, int VODOM_PORT) : 
+    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU1_PORT, int IMU2_PORT, int HODOM_PORT, int VODOM_PORT) : 
     FLMotor(FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MLMotor(ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BLMotor(BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     FRMotor(-FR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MRMotor(-MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BRMotor(-BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
-    imu(IMU_PORT),
+    imu1(IMU1_PORT),imu2(IMU2_PORT),
     hOdom(HODOM_PORT), vOdom(VODOM_PORT)
     {
         FLMotor.set_voltage_limit(12000);
@@ -48,6 +49,7 @@ public:
         BRMotor.set_current_limit(2500);
         hOdom.reset_position();
         vOdom.reset_position();
+        hOdom.reverse();
         vOdom.reverse();
     }
 
@@ -94,6 +96,10 @@ public:
         lastVOdom = vOdom.get_position();
         return pos / 100;
     }
+    double getHeading() {
+        // return (imu1.get_heading() + imu2.get_heading()) / 2;
+        return imu2.get_heading();
+    }
 
     void resetPosition() {
         FLMotor.tare_position();
@@ -103,6 +109,12 @@ public:
         MRMotor.tare_position();
         BRMotor.tare_position();
         hOdom.reset_position();
+    }
+
+    void callibrateIMU() {
+        imu1.reset(false);
+        imu2.reset(true);
+        pros::delay(500);
     }
 
     // control
@@ -160,37 +172,10 @@ public:
         BRMotor.move_relative(-ticks, velocity);
     }
 
-    // moves the right motors using velocity + PID
-    // double integralLeft = 0;
-    // double lastErrorLeft = 0;
-    // void movePIDLeft(double velocity, double kP = 5, double kI = 7, double kD = 15) {
-    //     velocity = fmin(fmax(velocity, -600), 600); // limits velocity to max/min
-
-    //     double error = velocity - getVelocityLeft();
-    //     if (fabs(error) > 5) {
-    //         integralLeft += error;
-    //         double derivative = error - lastErrorLeft;
-    //         moveVoltageLeft(kP * error + kI * integralLeft + kD * derivative);
-
-    //         lastErrorLeft = error;
-    //     }
-    // }
-
-    // // moves the right motors using velocity + PID
-    // double integralRight = 0;
-    // double lastErrorRight = 0;
-    // void movePIDRight(double velocity, double kP = 5, double kI = 7, double kD = 15) {
-    //     velocity = fmin(fmax(velocity, -600), 600); // limits velocity to max/min
-
-    //     double error = velocity - getVelocityRight();
-    //     if (fabs(error) > 5) {
-    //         integralRight += error;
-    //         double derivative = error - lastErrorRight;
-    //         moveVoltageRight(kP * error + kI * integralRight + kD * derivative);
-
-    //         lastErrorRight = error;
-    //     }
-    // }
+    void setHeading(double heading) {
+        imu1.set_heading(heading);
+        imu2.set_heading(heading);
+    }
     
     void stop() {
         moveVoltageLeft(0);

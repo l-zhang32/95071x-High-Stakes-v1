@@ -32,21 +32,20 @@ const int BL_PORT = 3;
 const int FR_PORT = 8;
 const int MR_PORT = 9;
 const int BR_PORT = 10;
-const int VODOM_PORT = 19;
-const int HODOM_PORT = 18;
+const int VODOM_PORT = 18;
+const int HODOM_PORT = 17;
 
 const int INT_PORT = 7; // intake
 const int INTF_PORT = 6;
-const int INTO_PORT = 30;
+const int INTO_PORT = 11;
 const char INTP_PORT = 'F';
-const char INTE_PORT = 'H';
 
 const int LFT_PORT = 4; // lift
 const int LFTRot_PORT = 5;
 const int LFTO_PORT = 30;
-// const int LFTRRot_PORT = 6;
 
-const int IMU_PORT = 30; // imu
+const int IMU1_PORT = 16; // imu
+const int IMU2_PORT = 20; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
@@ -61,8 +60,8 @@ const char TIP_PORT = 'E'; // tipper
 pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
-Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU_PORT, VODOM_PORT, HODOM_PORT);
-Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTP_PORT, INTE_PORT);
+Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, VODOM_PORT, HODOM_PORT);
+Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);

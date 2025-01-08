@@ -7,7 +7,7 @@
 
 void skillsPreauton() {
     drive.hold();
-    drive.imu.set_heading(180);
+    drive.setHeading(180);
     driveDisabled = false;
     setPos(4*24-7, 1*24-7);
     
@@ -350,7 +350,7 @@ void skillsAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }

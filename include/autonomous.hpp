@@ -10,7 +10,7 @@ void testAuton() {
     double start = pros::millis();
     drive.stop();
     drive.hold();
-    drive.imu.set_heading(0);
+    drive.setHeading(0);
     setPos(0, 0);
     boomerAng = false;
     driveDisabled = false;
@@ -48,12 +48,14 @@ void testAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start-500));
     pros::delay(500);
-    controller.print(1, 0, "X:%.1f Y:%.1f H:%.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X:%.1f Y:%.1f H:%.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
 
-void noAuton() {}
+void noAuton() {
+    move(6);
+}
 
 void positiveRedPreauton() {
     drive.hold();
@@ -218,7 +220,7 @@ void positiveRedAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
@@ -330,14 +332,14 @@ void positiveBlueAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
 
 void negativeRedPreauton() {
     drive.hold();
-    drive.imu.set_heading(180);
+    drive.setHeading(180);
     driveDisabled = false;
     setPos(2*24+7, 1*24-7);
     
@@ -442,7 +444,7 @@ void negativeRedAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
@@ -532,14 +534,14 @@ void negativeBlueAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
 
 void positiveRedElimsPreauton() {
     drive.hold();
-    drive.imu.set_heading(180);
+    drive.setHeading(180);
     driveDisabled = false;
     setPos(4*24-7, 1*24-7);
 
@@ -645,7 +647,7 @@ void positiveRedElimsAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
@@ -756,14 +758,14 @@ void positiveBlueElimsAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
 
 void negativeRedElimsPreauton() {
     drive.hold();
-    drive.imu.set_heading(180);
+    drive.setHeading(180);
     driveDisabled = false;
     setPos(2*24+7, 1*24-7);
     
@@ -877,14 +879,14 @@ void negativeRedElimsAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
 
 void negativeBlueElimsPreauton() {
     drive.hold();
-    drive.imu.set_heading(180);
+    drive.setHeading(180);
     driveDisabled = false;
     setPos(144-(2*24+7), 1*24-7);
     
@@ -997,7 +999,7 @@ void negativeBlueElimsAuton() {
     pros::delay(500);
     controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
     pros::delay(500);
-    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.imu.get_heading());
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }

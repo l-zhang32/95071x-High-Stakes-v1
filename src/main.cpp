@@ -22,7 +22,7 @@ void initialize() {
 	autonSelector();
 	if (!controller.get_digital(DIGITAL_A)) {
 		controller.print(1, 7, "Reseting");
-		drive.imu.reset(true);
+		drive.callibrateIMU();
 		setPos(0, 0, 0);
 	}
 	odom_task.resume();
