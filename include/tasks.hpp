@@ -153,18 +153,32 @@ void intakeTask() {
       if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245) {
+            // intake.INTMotor.move_relative(120, 450);
+            // pros::delay(2500);
+            // intake.moveVoltage(0);
+            // intake.hold();
+            // pros::delay(200);
             intake.moveVoltage(6000);
-            pros::delay(60);
-            intake.moveVoltage(-6000);
-            pros::delay(150);
+            intake.hold();
+            pros::delay(70);
+            intake.moveVoltage(0);
+            pros::delay(300);
+            intake.coast();
           }
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 35) {
+            // intake.INTMotor.move_relative(300, 450);
+            // pros::delay(2500);
+            // intake.moveVoltage(0);
+            // intake.hold();
+            // pros::delay(200);
             intake.moveVoltage(6000);
-            pros::delay(60);
-            intake.moveVoltage(-6000);
-            pros::delay(150);
+            intake.hold();
+            pros::delay(70);
+            intake.moveVoltage(0);
+            pros::delay(300);
+            intake.coast();
           }
         }
       }

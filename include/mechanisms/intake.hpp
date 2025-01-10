@@ -64,6 +64,15 @@ public:
         INTPiston.set_value(false);
     }
 
+    void hold() {
+        INTMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+        INTFMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+    }
+    void coast() {
+        INTMotor.set_brake_mode(MOTOR_BRAKE_COAST);
+        INTFMotor.set_brake_mode(MOTOR_BRAKE_COAST);
+    }
+
     // void updateVelocity() {
     //     velocity += sign(target - velocity) * fmin(60, fabs(target - velocity));
     // }
