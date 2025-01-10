@@ -60,7 +60,7 @@ const char TIP_PORT = 'E'; // tipper
 pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
-Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, VODOM_PORT, HODOM_PORT);
+Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT);
 Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
@@ -69,11 +69,11 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
 Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
-Pid movePID(0, 30, 0.001, 15, 2000, 6, 0, 0);
-Pid movePID2(0, 30, 0.001, 15, 2000, 6, 0, 0);; // with mogo
+Pid movePID(0, 30, 0.125, 50, 400, 7.5, 0, 0);
+Pid movePID2(0, 30, 0.1, 15, 200, 7.5, 0, 0);; // with mogo
 // Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);
-Pid turnPID(0, 20, 1, 200, 200, 5, 0, 0);
-Pid turnPID2(0, 15, 0.75, 150, 300,7.5, 0, 0); // with mogo
+Pid turnPID(0, 20, 1.25, 200, 200, 10, 0, 0);
+Pid turnPID2(0, 15, 0.75, 150, 300, 7.5, 0, 0); // with mogo
 Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0, 99999999);
 
 #endif

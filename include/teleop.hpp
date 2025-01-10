@@ -139,6 +139,11 @@ void moveDrive() {
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
   
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
+	if (controller.get_digital(DIGITAL_UP)) {
+		move(2, movePID, turnPID, 1000, 0, 0.1);
+		intake.target = 600;
+		pros::delay(750);
+	}
 	if (holdDrive) drive.hold();
 	else drive.coast();
 

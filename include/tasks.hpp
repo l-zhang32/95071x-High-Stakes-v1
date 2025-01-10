@@ -101,7 +101,7 @@ void getIntakeColor() {
 }
 
 void getMotorEncoders() {
-  controller.print(2, 0, "L%.1f R%.1f                 ", (double)drive.getPositionLeft()/TICKS_INCH, (double)drive.getPositionRight()/TICKS_INCH);
+  controller.print(2, 0, "%.1f                          ", (double)(drive.vOdom.get_position()/36000*2*M_PI));
 }
 
 
@@ -281,11 +281,11 @@ void odometryTask() {
 		double localXPos;
 		double localYPos;
 		if (fabs(heading-drive.lastHeading) <= 0.0000001) { // if the change in heading is small enough, assume the robot traveled in a straight line
-			localXPos = HChange;
-			localYPos = VChange;
+			localXPos = VChange;
+			localYPos = HChange;
 		} else { // imagines the movement as an arc
-			localXPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-3); 
-			localYPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-0);
+			localXPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-3); 
+			localYPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-0);
 		}
 
 		float localHeading;
@@ -456,7 +456,7 @@ void driveAutoTask() {
 
     // make sure robot does not skid
     double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
-    double maxSlipSpeed = (sqrt(0.25 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
+    double maxSlipSpeed = (sqrt(0.5 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
     power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
 
     // prioritize angular movement over lateral movement
@@ -517,12 +517,11 @@ void untilKeyPress() {
 	// drive_auto_task.resume();
 }
 
-// BROKEN
 bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 0.5) {
   driveDisabled = true;
   print_task.suspend();
 
-  target -= (double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH;
+  target += (double)(drive.vOdom.get_position()*2*M_PI/36000); // drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH;
   double initialT = drive.getHeading();
 
   mPID.resetID();
@@ -530,8 +529,10 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
   mPID.maxLim = maxMoveSpeed;
   tPID.maxLim = maxTurnSpeed;
   if (timeout <= 0) timeout = 9999999;
-  while (fabs(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH) > tolerance && timeout > 0) {
-    mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
+  // while (fabs(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH) > tolerance && timeout > 0) {
+  //   mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
+  while (fabs(target-(double)(drive.vOdom.get_position()*2*M_PI/36000)) > tolerance && timeout > 0) {
+    mPID.update(target-(double)(drive.vOdom.get_position()*2*M_PI/36000));
     tPID.update(headingError(initialT));
     // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
     // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
@@ -539,10 +540,10 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
     drive.moveVoltageRight((mPID.calculateOut() - tPID.calculateOut())*20);
     pros::delay(10);
     timeout -= 10;
-    controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, -(double)((drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH), target+(double)((drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH));
+    // controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionV()*2*M_PI/360), target+(double)((drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH));
   }
   while (extraTime > 0) {
-    mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
+    mPID.update(target-(double)(drive.vOdom.get_position()*2*M_PI/36000));
     tPID.update(headingError(initialT));
     // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
     // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
@@ -550,7 +551,7 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
     drive.moveVoltageRight((mPID.calculateOut() - tPID.calculateOut())*20);
     pros::delay(10);
     extraTime -= 10;
-    controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, -(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH, target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
+    // controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionV()*2*M_PI/360), target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
   }
   drive.stop();
 	untilKeyPress();
