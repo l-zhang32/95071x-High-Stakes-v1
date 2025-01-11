@@ -104,7 +104,6 @@ void getMotorEncoders() {
   controller.print(2, 0, "%.1f                          ", (double)(drive.vOdom.get_position()/36000*2*M_PI));
 }
 
-
 void printTask() {
 	int printNum = 0;
 	while (true) {
@@ -153,32 +152,30 @@ void intakeTask() {
       if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245) {
-            // intake.INTMotor.move_relative(120, 450);
-            // pros::delay(2500);
-            // intake.moveVoltage(0);
-            // intake.hold();
-            // pros::delay(200);
             intake.moveVoltage(6000);
             intake.hold();
             pros::delay(70);
             intake.moveVoltage(0);
             pros::delay(300);
             intake.coast();
+            if (intake.getColor() > 205 && intake.getColor() < 245) {
+              intake.moveVoltage(-6000);
+              pros::delay(300);
+            }
           }
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 35) {
-            // intake.INTMotor.move_relative(300, 450);
-            // pros::delay(2500);
-            // intake.moveVoltage(0);
-            // intake.hold();
-            // pros::delay(200);
             intake.moveVoltage(6000);
             intake.hold();
             pros::delay(70);
             intake.moveVoltage(0);
             pros::delay(300);
             intake.coast();
+            if (intake.getColor() > 0 && intake.getColor() < 35) {
+              intake.moveVoltage(-6000);
+              pros::delay(300);
+            }
           }
         }
       }
@@ -456,7 +453,7 @@ void driveAutoTask() {
 
     // make sure robot does not skid
     double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
-    double maxSlipSpeed = (sqrt(0.5 * radius*9.81*39.3701))*60/(3.25*M_PI)*600/450;
+    double maxSlipSpeed = sqrt(0.5 * radius*(9.81*39.3701))*60/(3.25*M_PI)*600/450;
     power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
 
     // prioritize angular movement over lateral movement
@@ -686,7 +683,7 @@ void botMove(double dist, double vel, bool brake = true, bool block = true) {
   driveDisabled = false;
 }
 
-bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, int stallStates = 10, double tX = chainX, double tY = chainY) {
+bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, int stallStates = 10, double tX = targetX, double tY = targetY) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
   int stalledStates = 0;

@@ -43,13 +43,13 @@ bool updateButtons() {
 bool clampUp = true;
 void moveClamp() {
     if (!controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_L1) && !L1Mode) {
-        
-        clampUp = !clampUp;
-        if (clampUp) {
-            clamp.clampUp();
-        } else {
-            clamp.clampDown();
-        }
+        clamp.toggle();
+        // clampUp = !clampUp;
+        // if (clampUp) {
+        //     clamp.clampUp();
+        // } else {
+        //     clamp.clampDown();
+        // }
     }
 }
 
@@ -138,8 +138,9 @@ void moveDrive() {
 	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
 	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
   
+	// if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
-	if (controller.get_digital(DIGITAL_UP)) {
+	if (controller.get_digital(DIGITAL_RIGHT)) {
 		move(2, movePID, turnPID, 1000, 0, 0.1);
 		intake.target = 600;
 		pros::delay(750);
@@ -171,6 +172,7 @@ void moveIntake() {
 	}
 
 	if (controller.get_digital(DIGITAL_DOWN) && !DOWNMode) intake.intakeSort = !intake.intakeSort;
+	// if (controller.get_digital(DIGITAL_A) && !AMode) intake.intakePToggle();
 
 	switch (intakeMode) {
 		case 0:
@@ -198,21 +200,21 @@ void moveLift() {
 				lift.target = 1000;
 				lift.coast();
 			} else {
-				lift.target = 6000;
+				lift.target = 6500;
 				lift.hold();
 			}
 			break;
 		case 1:
 			if (!lift.hasRing()) {
-				lift.target = 6000;
+				lift.target = 6500;
 				lift.hold();
 			} else {
-				lift.target = 11000;
+				lift.target = 11750;
 				lift.hold();
 			}
 			break;
 		case 2:
-			lift.target = 45000;
+			lift.target = 48000;
 			lift.coast();
 			break;
 	}

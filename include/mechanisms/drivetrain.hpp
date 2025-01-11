@@ -58,6 +58,10 @@ public:
         return fabs(input) / input;
     }
 
+    double modabs(double value, double mod) {
+    return fmod(fmod(value, mod) + mod, mod);
+    }
+
     // telemetry
     double getAvgTemp() {
         return (FLMotor.get_temperature() + MLMotor.get_temperature() + BLMotor.get_temperature() 
@@ -97,8 +101,12 @@ public:
         return pos / 100;
     }
     double getHeading() {
-        // return (imu1.get_heading() + imu2.get_heading()) / 2;
-        return imu2.get_heading();
+        double difference;
+        if (modabs(imu1.get_heading() - imu2.get_heading(), 360) < 180) difference = modabs(imu1.get_heading() - imu2.get_heading(), 360);
+        else difference = modabs(imu1.get_heading() - imu2.get_heading(), 360)-360;
+        return modabs(imu2.get_heading() + difference/2, 360);
+
+        // return imu2.get_heading();
     }
 
     void resetPosition() {

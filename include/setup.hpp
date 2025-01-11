@@ -38,7 +38,7 @@ const int HODOM_PORT = 17;
 const int INT_PORT = 7; // intake
 const int INTF_PORT = 6;
 const int INTO_PORT = 11;
-const char INTP_PORT = 'F';
+const char INTP_PORT = 'H';
 
 const int LFT_PORT = 4; // lift
 const int LFTRot_PORT = 5;
@@ -68,12 +68,12 @@ Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
-Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
+Pid liftPID(0, 1.5, 0.1, 10, 100000, 2000, 12000, 0);
 Pid movePID(0, 30, 0.125, 50, 400, 7.5, 0, 0);
 Pid movePID2(0, 30, 0.1, 15, 200, 7.5, 0, 0);; // with mogo
 // Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);
 Pid turnPID(0, 20, 1.25, 200, 200, 10, 0, 0);
 Pid turnPID2(0, 15, 0.75, 150, 300, 7.5, 0, 0); // with mogo
-Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0, 99999999);
+Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0, 0);
 
 #endif

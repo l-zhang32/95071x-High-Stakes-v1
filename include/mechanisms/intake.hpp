@@ -14,6 +14,7 @@ public:
     bool intakeSort = true;
     int intakeSortMode = 0;
     bool antiStall = true;
+    bool down = true;
 
     // constructor
     Intake (int INT_PORT, int INTF_PORT, int INTO_PORT, int INTP_PORT) : 
@@ -24,11 +25,10 @@ public:
         INTOpt.set_led_pwm(100);
         INTMotor.set_voltage_limit(12000);
         INTMotor.set_current_limit(2500);
-        // INTMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+        INTFMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
     }
 
     // telemetry
-
     double getTemperature() {
         return INTMotor.get_temperature();
     }
@@ -39,10 +39,6 @@ public:
     double getColor() {
         return INTOpt.get_hue();
     }
-
-    // bool stalled() {
-    //     return fabs(INTMotor.get_actual_velocity()) < 20;
-    // }
 
     // control
     void moveVelocity(double velocity) {
@@ -57,29 +53,29 @@ public:
         INTMotor.move_voltage(voltage);
         INTFMotor.move_voltage(voltage);
     }
+
     void intakeUp() {
+        down = false;
         INTPiston.set_value(true);
     }
     void intakeDown() {
+        down = true;
         INTPiston.set_value(false);
+    }
+    void intakePToggle() {
+        if (down) INTPiston.set_value(true);
+        else INTPiston.set_value(false);
+        down = !down;
     }
 
     void hold() {
         INTMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
-        INTFMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+        // INTFMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
     }
     void coast() {
         INTMotor.set_brake_mode(MOTOR_BRAKE_COAST);
-        INTFMotor.set_brake_mode(MOTOR_BRAKE_COAST);
+        // INTFMotor.set_brake_mode(MOTOR_BRAKE_COAST);
     }
-
-    // void updateVelocity() {
-    //     velocity += sign(target - velocity) * fmin(60, fabs(target - velocity));
-    // }
-
-    // void updateVelocity(double t) {
-    //     velocity += sign(t - velocity) * fmin(60, fabs(t - velocity));
-    // }
     
 };
 
