@@ -18,7 +18,7 @@ void initialize() {
 	odom_task.suspend();
 	print_task.suspend();
 	drive_auto_task.suspend();
-	intake.INTOpt.set_led_pwm(50);
+	intake.INTOpt.set_led_pwm(100);
 	autonSelector();
 	if (!controller.get_digital(DIGITAL_A)) {
 		controller.print(1, 7, "Reseting");
@@ -162,6 +162,7 @@ void opcontrol() {
 		moveDoinker();
 		moveTipper();
 		updateButtons();
+		intake.intakeDown();
 
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton
 			pros::delay(500);

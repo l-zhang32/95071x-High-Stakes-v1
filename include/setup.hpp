@@ -38,6 +38,7 @@ const int HODOM_PORT = 17;
 const int INT_PORT = 7; // intake
 const int INTF_PORT = 6;
 const int INTO_PORT = 11;
+const int INTD_PORT = 14;
 const char INTP_PORT = 'H';
 
 const int LFT_PORT = 4; // lift
@@ -66,6 +67,7 @@ Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
+pros::Distance intDistance(INTD_PORT);
 
 // pid
 Pid liftPID(0, 1.5, 0.1, 10, 100000, 2000, 12000, 0);

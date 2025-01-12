@@ -277,6 +277,7 @@ void positiveBlueAuton() {
     print_task.resume();
 }
 
+/*
 void negativeRedPreauton() {
     drive.hold();
     drive.setHeading(180);
@@ -301,6 +302,7 @@ void negativeRedPreauton() {
     drive.stop();
 }
 
+
 void negativeRedAuton() {
     double start = pros::millis();
     driveDisabled = false;
@@ -321,14 +323,14 @@ void negativeRedAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(1*24+6, 3*24-15, -90);
+    setTargetPos(1*24+6, 3*24-16, -90);
     maxMoveSpeed = 0;
     untilTargetH(5, 750);
     intake.target = 600;
     maxMoveSpeed = 200;
     untilTargetPos(4, 2000);
     untilDelay(500, false);
-    setTargetPos(1*24-6, 3*24-15, -90);
+    setTargetPos(1*24-6, 3*24-16, -90);
     maxMoveSpeed = 200;
     untilTargetPos(4, 2000);
     untilDelay(500, false);
@@ -384,7 +386,140 @@ void negativeRedAuton() {
     pros::delay(4000);
     print_task.resume();
 }
+*/
 
+void negativeRedPreauton() {
+    drive.hold();
+    drive.setHeading(180);
+    driveDisabled = false;
+    setPos(2*24+7, 1*24-7);
+    
+    maxMoveSpeed = 300;
+    move(-9);
+    driveMode = 1;
+    setTargetPos(3*24, 0);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    maxMoveSpeed = 300;
+    move(7);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    drive.stop();
+}
+
+void negativeRedAuton() {
+    double start = pros::millis();
+    driveDisabled = false;
+    drive.stop();
+    drive.hold();
+
+    boomerAng = false;
+    lift.target = 48000;
+    botMove(8, 200);
+    driveDisabled = true;
+    pros::delay(750);
+    lift.target = 500;
+    driveDisabled = false;
+    // intake.target = -600;
+    botMove(-5, 600);
+
+    boomerAng = true;
+    driveMode = 2;
+    setTargetPos(2*24-4, 2*24+8, -30);
+    maxMoveSpeed = 450;
+    untilTargetPos(14, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(4, 2000);
+    maxTurnSpeed = 0;
+    clamp.clampDown();
+    untilDelay(500, false);
+    maxTurnSpeed = 600;
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(1*24+6, 3*24-16, -90);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 750);
+    intake.target = 600;
+    maxMoveSpeed = 200;
+    untilTargetPos(4, 2000);
+    untilDelay(500, false);
+    setTargetPos(1*24-8, 3*24-17, -90);
+    maxMoveSpeed = 200;
+    untilTargetPos(4, 2000);
+    untilDelay(500, false);
+
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(2*24, 2*24, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    // untilDelay(500, false);
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(1*24+3, 2*24-6, -90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    // untilDelay(500, false);
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(1*24+12, 1*24, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    // pros::delay(1000);
+
+    tipper.tipperUp();
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(12, 4, -160);
+    maxMoveSpeed = 200;
+    untilTargetPos(3, 1500);
+    botMove(15, 200);
+    untilDelay(250, false);
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(3*24-4, 24, 90);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 1000);
+    tipper.tipperDown();
+    maxMoveSpeed = 450;
+    untilTargetPos(30, 2000);
+    intake.intakeUp();
+    untilTargetPos(3, 2000);
+    untilDelay(250, false);
+    intake.intakeDown();
+    move(-12);
+    botMove(6, 600);
+    botMove(-6, 600);
+
+    // driveMode = 1;
+    // boomerAng = true;
+    // setTargetPos(2*24+2, 2*24+2, 45);
+    // maxMoveSpeed = 0;
+    // untilTargetH(15, 1000);
+    // tipper.tipperDown();
+    // maxMoveSpeed = 450;
+    // untilTargetPos(3, 2000);
+    // untilDelay(2000, false);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    print_task.suspend();
+    drive.stop();
+    pros::delay(500);
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    pros::delay(500);
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
+    pros::delay(4000);
+    print_task.resume();
+}
+
+/*
 void negativeBluePreauton() {
     drive.hold();
     driveDisabled = false;
@@ -428,14 +563,14 @@ void negativeBlueAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(144-(1*24+6), 3*24-8, 90);
+    setTargetPos(144-(1*24+6), 3*24-9, 90);
     maxMoveSpeed = 0;
     untilTargetH(5, 750);
     intake.target = 600;
     maxMoveSpeed = 200;
     untilTargetPos(4, 2000);
     untilDelay(500, false);
-    setTargetPos(144-(1*24-6), 3*24-8, 90);
+    setTargetPos(144-(1*24-6), 3*24-9, 90);
     maxMoveSpeed = 200;
     untilTargetPos(4, 2000);
     untilDelay(500, false);
@@ -478,6 +613,138 @@ void negativeBlueAuton() {
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
     untilDelay(2000, false);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    print_task.suspend();
+    drive.stop();
+    pros::delay(500);
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    pros::delay(500);
+    controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
+    pros::delay(4000);
+    print_task.resume();
+}
+*/
+
+void negativeBluePreauton() {
+    drive.hold();
+    drive.setHeading(180);
+    driveDisabled = false;
+    setPos(144-(2*24+7), 1*24-7);
+    
+    maxMoveSpeed = 300;
+    move(-9);
+    driveMode = 1;
+    setTargetPos(144-(3*24), 0);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000, 1000);
+    maxMoveSpeed = 300;
+    move(7);
+    
+    driveDisabled = true;
+    driveMode = 0;
+    maxMoveSpeed = 450;
+    drive.stop();
+}
+
+void negativeBlueAuton() {
+    double start = pros::millis();
+    driveDisabled = false;
+    drive.stop();
+    drive.hold();
+
+    boomerAng = false;
+    lift.target = 48000;
+    botMove(8, 200);
+    driveDisabled = true;
+    pros::delay(750);
+    lift.target = 500;
+    driveDisabled = false;
+    // intake.target = -600;
+    botMove(-5, 600);
+
+    boomerAng = true;
+    driveMode = 2;
+    setTargetPos(144-(2*24-2), 2*24+8, 30);
+    maxMoveSpeed = 450;
+    untilTargetPos(10, 2000);
+    maxMoveSpeed = 150;
+    untilTargetPos(4, 2000);
+    maxTurnSpeed = 0;
+    clamp.clampDown();
+    untilDelay(500, false);
+    maxTurnSpeed = 600;
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(144-(1*24+6), 3*24-9, 90);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 750);
+    intake.target = 600;
+    maxMoveSpeed = 200;
+    untilTargetPos(4, 2000);
+    untilDelay(500, false);
+    setTargetPos(144-(1*24-6), 3*24-9, 90);
+    maxMoveSpeed = 200;
+    untilTargetPos(4, 2000);
+    untilDelay(500, false);
+
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(144-(2*24), 2*24+9, -90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    // untilDelay(500, false);
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(144-(1*24+3), 2*24+2, 90);
+    maxMoveSpeed = 600;
+    untilTargetPos(3, 2000);
+    // untilDelay(500, false);
+    driveMode = 2;
+    boomerAng = true;
+    setTargetPos(144-(1*24+12), 1*24+6, -90);
+    maxMoveSpeed = 600;
+    untilTargetPos(5, 2000);
+    // pros::delay(1000);
+
+    tipper.tipperUp();
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(144-(8), 12, 110);
+    maxMoveSpeed = 200;
+    untilTargetPos(3, 1500);
+    botMove(15, 200);
+    untilDelay(250, false);
+
+    driveMode = 1;
+    boomerAng = true;
+    setTargetPos(3*24+4, 24, -90);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 1000);
+    tipper.tipperDown();
+    maxMoveSpeed = 450;
+    untilTargetPos(30, 2000);
+    intake.intakeUp();
+    untilTargetPos(3, 2000);
+    untilDelay(250, false);
+    intake.intakeDown();
+    move(-12);
+    botMove(6, 600);
+    botMove(-6, 600);
+
+    // driveMode = 1;
+    // boomerAng = true;
+    // setTargetPos(144-(2*24+8), 2*24+8, -45);
+    // maxMoveSpeed = 0;
+    // untilTargetH(15, 1000);
+    // tipper.tipperDown();
+    // maxMoveSpeed = 450;
+    // untilTargetPos(3, 2000);
+    // untilDelay(2000, false);
     
     driveDisabled = true;
     driveMode = 0;
