@@ -188,28 +188,33 @@ void moveIntake() {
 	}
 }
 
+int liftcount = 0;
 void moveLift() {
     if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
 		liftMode = (liftMode + 1) % 3;
 		if (liftMode == 2) intakeMode = 0;
 	}
 
+	if (intDistance.get_distance() < 200) liftcount++;
+	else liftcount = 0;
 	switch (liftMode) {
 		case 0:
-			if (!lift.hasRing()) {
-				lift.target = 1000;
-				lift.coast();
-			} else {
-				lift.target = 6500;
-				lift.hold();
-			}
+			lift.target = 0;
+			lift.coast();
+			// if (intDistance.get_distance() > 200) {
+			// 	lift.target = 1000;
+			// 	lift.coast();
+			// } else {
+			// 	lift.target = 6500;
+			// 	lift.hold();
+			// }
 			break;
 		case 1:
-			if (!lift.hasRing()) {
-				lift.target = 6500;
+			if (liftcount < 50) {
+				lift.target = 5500;
 				lift.hold();
 			} else {
-				lift.target = 11750;
+				lift.target = 9500;
 				lift.hold();
 			}
 			break;
