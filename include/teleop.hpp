@@ -219,7 +219,7 @@ void moveLift() {
 			}
 			break;
 		case 2:
-			lift.target = 48000;
+			lift.target = 45000;
 			lift.coast();
 			break;
 	}

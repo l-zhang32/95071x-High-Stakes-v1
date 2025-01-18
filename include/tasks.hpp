@@ -281,7 +281,7 @@ void odometryTask() {
 			localXPos = VChange;
 			localYPos = HChange;
 		} else { // imagines the movement as an arc
-			localXPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-3); 
+			localXPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-0); 
 			localYPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-0);
 		}
 
