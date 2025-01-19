@@ -142,7 +142,7 @@ void moveDrive() {
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (controller.get_digital(DIGITAL_RIGHT)) {
 		move(2, movePID, turnPID, 1000, 0, 0.1);
-		intake.target = 600;
+		intake.setTarget(600);
 		pros::delay(750);
 	}
 	if (holdDrive) drive.hold();
@@ -176,14 +176,15 @@ void moveIntake() {
 
 	switch (intakeMode) {
 		case 0:
-			intake.target = 0;
+			intake.setTarget(0);
 			break;
 		case 1:
-			if (intake.intakeSort) intake.target = 500;
-			else intake.target = 600;
+			// if (intake.intakeSort) intake.setTarget(500, 600);
+			// else intake.setTarget(600);
+			intake.setTarget(600);
 			break;
 		case 2:
-			intake.target = -600;
+			intake.setTarget(-600);
 			break;
 	}
 }
@@ -200,7 +201,7 @@ void moveLift() {
 	switch (liftMode) {
 		case 0:
 			lift.target = 0;
-			lift.coast();
+			lift.hold();
 			// if (intDistance.get_distance() > 200) {
 			// 	lift.target = 1000;
 			// 	lift.coast();
@@ -211,15 +212,15 @@ void moveLift() {
 			break;
 		case 1:
 			if (liftcount < 50) {
-				lift.target = 5500;
+				lift.target = 5250;
 				lift.hold();
 			} else {
-				lift.target = 9500;
+				lift.target = 10000;
 				lift.hold();
 			}
 			break;
 		case 2:
-			lift.target = 45000;
+			lift.target = 46500;
 			lift.coast();
 			break;
 	}

@@ -39,7 +39,7 @@ void skillsAuton() {
 
     // score close alliance stake
     driveDisabled = true;
-    intake.target = 600;
+    intake.setTarget(600);
     pros::delay(750);
     driveDisabled = false;
 
@@ -70,11 +70,11 @@ void skillsAuton() {
     untilTargetH(5, 2000);
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
-    intake.target = 0;
+    intake.setTarget(0);
     setTargetPos(5*24, 2*24, 90); // intake ring 1-2
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
-    intake.target = 600;
+    intake.setTarget(600);
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
 
@@ -120,7 +120,7 @@ void skillsAuton() {
     clamp.clampUp();
     // boomerAng = true;
     botMove(-positionError(5*24+12, 12), 450);
-    intake.target = -300;
+    intake.setTarget(-300);
     lift.target = 0;
     odomTPID.setTo(turnPID);
 
@@ -132,10 +132,10 @@ void skillsAuton() {
     boomerAng = true;
     maxMoveSpeed = 450;
     untilTargetPos(50, 1000);
-    intake.target = 300;
+    intake.setTarget(300);
     untilTargetPos(8, 1000);
     untilINTHopper(2000);
-    intake.target = 0;
+    intake.setTarget(0);
 
     // intake ring 2-2
     driveMode = 1;
@@ -162,7 +162,7 @@ void skillsAuton() {
     clamp.clampDown();
     pros::delay(500);
     odomTPID.setTo(turnPID2);
-    intake.target = 600;
+    intake.setTarget(600);
 
     driveMode = 1;
     boomerAng = true;
@@ -201,7 +201,7 @@ void skillsAuton() {
     clamp.clampUp();
     // boomerAng = true;
     botMove(-positionError(12, 12+4), 450);
-    intake.target = -300;
+    intake.setTarget(-300);
     lift.target = 0;
     odomTPID.setTo(turnPID);
 
@@ -211,7 +211,7 @@ void skillsAuton() {
     setTargetPos(1*24, 4*24, 30); // intake ring w2-1
     maxMoveSpeed = 600;
     untilTargetPos(5, 2000);
-    intake.target = 0;
+    intake.setTarget(0);
     driveMode = 2;
     setTargetPos(1*24+3, 3*24, 135);
     maxMoveSpeed = 600;
@@ -230,10 +230,10 @@ void skillsAuton() {
     setTargetPos(0, yPos, -90);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
-    intake.target = 500;
+    intake.setTarget(500);
     botMove(10, 600);
     driveDisabled = true;
-    intake.target = 0;
+    intake.setTarget(0);
     lift.target = 75000;
     while (lift.getPosition() < 74000) {
         pros::delay(10);
@@ -243,16 +243,16 @@ void skillsAuton() {
     while (lift.getPosition() > 12500) {
         pros::delay(10);
     }
-    intake.target = 500;   // intake ring w2-2
+    intake.setTarget(500);   // intake ring w2-2
     pros::delay(500);
-    intake.target = 0;
+    intake.setTarget(0);
     lift.target = 75000;
     while (lift.getPosition() < 74000) {
         pros::delay(10);
     }
     pros::delay(100);
     driveDisabled = false;
-    intake.target = 500;
+    intake.setTarget(600);
     lift.target = 0;
 
     // clamp goal 3
@@ -317,7 +317,7 @@ void skillsAuton() {
     boomerAng = true;
     maxMoveSpeed = 600;
     untilTargetPos(5, 2000);
-    intake.target = 0;
+    intake.setTarget(0);
 
     // align for far alliance stake
     driveMode = 1;
@@ -330,10 +330,10 @@ void skillsAuton() {
     untilTargetPos(5, 2000);
     botMove(-10, 500);
     driveDisabled = true;
-    intake.target = 500;
+    intake.setTarget(600);
     pros::delay(1000);
     driveDisabled = false;
-    intake.target = -100;
+    intake.setTarget(-100);
     lift.target = 75000;
     
     // set goal 4 in corner

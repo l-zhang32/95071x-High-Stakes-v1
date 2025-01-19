@@ -6,6 +6,7 @@
 class Lift {
 public:
     double target = 0;
+    bool reset = false;
 
     pros::Motor LFTMotor;
     pros::Rotation LFTRotation;
@@ -19,8 +20,6 @@ public:
     {
         LFTRotation.set_position(0);
         LFTRotation.set_reversed(true);
-        // LFTRRotation.set_position(0);
-        // INTMotor.set_voltage_limit(600);
     }
 
     // telemetry
@@ -59,6 +58,10 @@ public:
 
     void stop() {
         moveVelocity(0);
+    }
+
+    void resetPosition(double pos = 0) {
+        LFTRotation.set_position(pos);
     }
 
     void hold() {

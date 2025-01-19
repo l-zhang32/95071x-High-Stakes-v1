@@ -10,7 +10,8 @@ public:
     pros::Optical INTOpt;
     pros::ADIDigitalOut INTPiston;
 
-    double target = 0;
+    double conveyorTarget = 0;
+    double floatingTarget = 0;
     bool intakeSort = true;
     int intakeSortMode = 0;
     bool antiStall = true;
@@ -52,6 +53,29 @@ public:
 
         INTMotor.move_voltage(voltage);
         INTFMotor.move_voltage(voltage);
+    }
+    void moveVelocity(double cVelocity, double fVelocity) {
+        cVelocity = fmin(fmax(cVelocity, -600), 600);
+        fVelocity = fmin(fmax(fVelocity, -200), 200);
+
+        INTMotor.move_velocity(cVelocity);
+        INTFMotor.move_velocity(fVelocity/3);
+    }
+    void moveVoltage(double cVoltage, double fVoltage) {
+        cVoltage = fmin(fmax(cVoltage, -12000), 12000);
+        fVoltage = fmin(fmax(fVoltage, -12000), 12000);
+
+        INTMotor.move_voltage(cVoltage);
+        INTFMotor.move_voltage(fVoltage);
+    }
+
+    void setTarget(double target) {
+        conveyorTarget = target;
+        floatingTarget = target;
+    }
+    void setTarget(double cTarget, double fTarget) {
+        conveyorTarget = cTarget;
+        floatingTarget = fTarget;
     }
 
     void intakeUp() {

@@ -127,9 +127,23 @@ void printTask() {
 }
 
 void liftTask() {
+  lift.reset = false;
 	while (true) {
-    liftPID.update(-(lift.target-lift.getPosition()));
-    lift.moveVoltage(liftPID.calculateOut());
+    if (lift.target != 0 || lift.getPosition() > 2500) {
+      lift.reset = false;
+      liftPID.update(-(lift.target-lift.getPosition()));
+      lift.moveVoltage(liftPID.calculateOut());
+    } else if (lift.reset == true) {
+      liftPID.update(-(lift.target-lift.getPosition()));
+      lift.moveVoltage(liftPID.calculateOut());
+    } else {
+      lift.moveVoltage(4000);
+      pros::delay(250);
+      if (lift.getVelocity() < 5) {
+        lift.resetPosition(-500);
+        lift.reset = true;
+      }
+    }
 
 		pros::delay(10);
 	}
@@ -137,43 +151,43 @@ void liftTask() {
 
 void intakeTask() {
   while (true) {
-    if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1 && intake.antiStall) {
-      intake.moveVoltage(intake.target*20);
+    if ((intake.getVelocity() < 2 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStall) {
+      intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       pros::delay(100);
-      if ((intake.getVelocity() == 0 && intake.target > 0) && liftMode != 1) {
-        intake.moveVoltage(-intake.target*20);
+      if ((intake.getVelocity() == 0 && intake.conveyorTarget > 0) && liftMode != 1) {
+        intake.moveVoltage(-intake.conveyorTarget*20, intake.floatingTarget*20);
         pros::delay(200);
-        intake.moveVoltage(intake.target*20);
+        intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
         pros::delay(100);
       }
-    } else intake.moveVoltage(intake.target*20);
+    } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
     
-    if (intake.target > 0) {
+    if (intake.conveyorTarget > 0) {
       if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(6000);
+            intake.moveVoltage(6000, intake.floatingTarget*20);
             intake.hold();
             pros::delay(70);
-            intake.moveVoltage(0);
+            intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(300);
             intake.coast();
             if ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intDistance.get_distance() < 200)) {
-              intake.moveVoltage(-10000);
+              intake.moveVoltage(-10000, intake.floatingTarget*20);
               pros::delay(500);
             }
           }
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(6000);
+            intake.moveVoltage(6000, intake.floatingTarget*20);
             intake.hold();
             pros::delay(70);
-            intake.moveVoltage(0);
+            intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(300);
             intake.coast();
             if ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intDistance.get_distance() < 200)) {
-              intake.moveVoltage(-10000);
+              intake.moveVoltage(-10000, intake.floatingTarget*20);
               pros::delay(500);
             }
           }
@@ -281,8 +295,8 @@ void odometryTask() {
 			localXPos = VChange;
 			localYPos = HChange;
 		} else { // imagines the movement as an arc
-			localXPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-0); 
-			localYPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-0);
+			localXPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-0.22); 
+			localYPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-4.125);
 		}
 
 		float localHeading;

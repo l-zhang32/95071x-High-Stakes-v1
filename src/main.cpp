@@ -31,6 +31,7 @@ void initialize() {
 	print_task.resume();
 	drive_auto_task.resume();
 	intake.antiStall = true;
+	lift.reset = false;
 	preautonomous(selectedAlliance, selectedAuton);
 	// autoHeading = drive.imu.get_heading();
 	odom_task.suspend();
@@ -98,6 +99,9 @@ void autonomous() {
 	// drive.imu.set_heading(autoHeading);
     if (selectedAlliance == 0) { // red
         switch (selectedAuton) {
+            case 0:
+            noAuton();
+            break;
 			case 1:
 			positiveRedAuton();
 			break;
@@ -113,6 +117,9 @@ void autonomous() {
         }
     } else if (selectedAlliance == 1) { // blue
         switch (selectedAuton) {
+            case 0:
+            noAuton();
+            break;
             case 1:
             positiveBlueAuton();
             break;

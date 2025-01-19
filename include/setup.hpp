@@ -70,7 +70,8 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 pros::Distance intDistance(INTD_PORT);
 
 // pid
-Pid liftPID(0, 1.5, 0.1, 10, 100000, 2000, 12000, 0);
+// Pid liftPID(0, 1.5, 0.1, 10, 100000, 2000, 12000, 0);
+Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
 Pid movePID(0, 30, 0.125, 50, 400, 7.5, 0, 0);
 Pid movePID2(0, 30, 0.1, 15, 200, 7.5, 0, 0);; // with mogo
 // Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);
