@@ -140,7 +140,7 @@ void liftTask() {
       lift.moveVoltage(4000);
       pros::delay(250);
       if (lift.getVelocity() < 5) {
-        lift.resetPosition(-500);
+        lift.resetPosition(-1250);
         lift.reset = true;
       }
     }
@@ -168,7 +168,7 @@ void intakeTask() {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(6000, intake.floatingTarget*20);
             intake.hold();
-            pros::delay(70);
+            pros::delay(80);
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(300);
             intake.coast();
@@ -182,7 +182,7 @@ void intakeTask() {
           if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(6000, intake.floatingTarget*20);
             intake.hold();
-            pros::delay(70);
+            pros::delay(80);
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(300);
             intake.coast();
