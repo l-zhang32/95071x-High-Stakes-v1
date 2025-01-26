@@ -73,13 +73,13 @@ void positiveRedPreauton() {
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
-    move(-12);
+    move(-12, movePID, turnPID, 0, 500, 0.1);
     driveMode = 1;
     setTargetPos(144-(3*24), 0);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
-    move(11);
+    move(11, movePID, turnPID, 0, 500, 0.1);
     
     driveDisabled = true;
     driveMode = 0;
@@ -190,13 +190,13 @@ void positiveBluePreauton() {
     setPos(2*24+7, 1*24-7);
     
     maxMoveSpeed = 300;
-    move(-12);
+    move(-12, movePID, turnPID, 0, 500, 0.1);
     driveMode = 1;
     setTargetPos(3*24, 0);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
-    move(11);
+    move(11, movePID, turnPID, 0, 500, 0.1);
     
     driveDisabled = true;
     driveMode = 0;
@@ -419,13 +419,13 @@ void negativeRedPreauton() {
     setPos(2*24+7, 1*24-7);
     
     maxMoveSpeed = 300;
-    move(-12);
+    move(-12, movePID, turnPID, 0, 500, 0.1);
     driveMode = 1;
     setTargetPos(3*24, 1);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
-    move(11);
+    move(11, movePID, turnPID, 0, 500, 0.1);
     
     driveDisabled = true;
     driveMode = 0;
@@ -675,13 +675,13 @@ void negativeBluePreauton() {
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
-    move(-12);
+    move(-12, movePID, turnPID, 0, 500, 0.1);
     driveMode = 1;
     setTargetPos(144-(3*24), 1);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
-    move(11);
+    move(11, movePID, turnPID, 0, 500, 0.1);
     
     driveDisabled = true;
     driveMode = 0;
@@ -1105,13 +1105,13 @@ void negativeRedElimsPreauton() {
     setPos(2*24+7, 1*24-7);
     
     maxMoveSpeed = 300;
-    move(-12);
+    move(-12, movePID, turnPID, 0, 500, 0.1);
     driveMode = 1;
     setTargetPos(3*24, 0);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
-    move(11);
+    move(11, movePID, turnPID, 0, 500, 0.1);
     
     driveDisabled = true;
     driveMode = 0;
@@ -1229,13 +1229,13 @@ void negativeBlueElimsPreauton() {
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
-    move(-12);
+    move(-12, movePID, turnPID, 0, 500, 0.1);
     driveMode = 1;
     setTargetPos(144-(3*24), 0);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 1000);
     maxMoveSpeed = 300;
-    move(11);
+    move(11, movePID, turnPID, 0, 500, 0.1);
     
     driveDisabled = true;
     driveMode = 0;

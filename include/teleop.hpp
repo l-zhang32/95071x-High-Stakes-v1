@@ -86,8 +86,9 @@ double turnVelocity = 0;
 bool holdDrive = false;
 // https://www.desmos.com/calculator/8dizsra4fi
 double driveCurve(double input, double k1 = 1, double k2 = 1) {
-	if (fabs(input < 3)) return 0;
-	else if (fabs(input < 80)) return input/k1;
+	// if (fabs(input) > 125) return 0;
+	if (fabs(input) < 3) return 0;
+	else if (fabs(input) < 80) return input/k1;
 	else return (pow(M_E, -k2/10) + pow(M_E, (fabs(input)-127)/5) * (1-pow(M_E, -k2/10))) * input;
 }
 
@@ -121,10 +122,11 @@ double driveCurve(double input, double k1 = 1, double k2 = 1) {
 // }
 void moveDrive() {
 	double power1 = controller.get_analog(ANALOG_LEFT_Y);
+	// if (fabs(power1) > 125) power1 = 0;
 	double turn2 = controller.get_analog(ANALOG_RIGHT_X);
 
-	double power = driveCurve(power1, 4, 7);
-	double turn = driveCurve(turn2, 4, 7);
+	double power = driveCurve(power1, 1.35, 3.5);
+	double turn = driveCurve(turn2, 1.35, 3.5);
 	// if (fabs(power1) < 5) power1 = 0;
 	// if (fabs(turn2) < 5) turn2 = 0;
 	// double p = 1; // constants
@@ -135,16 +137,16 @@ void moveDrive() {
 	// double turn = turn2;
 	// double power = power1;
 
-	leftVelocity = (1 * power1 + 0.75 * turn2) * 600 / 127;
-	rightVelocity = (1 * power1 - 0.75 * turn2) * 600 / 127;
+	leftVelocity = (1 * power + 0.75 * turn) * 600 / 127;
+	rightVelocity = (1 * power - 0.75 * turn) * 600 / 127;
   
 	// if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
-	if (controller.get_digital(DIGITAL_RIGHT)) {
-		move(2, movePID, turnPID, 1000, 0, 0.1);
-		intake.setTarget(600);
-		pros::delay(750);
-	}
+	// if (controller.get_digital(DIGITAL_RIGHT)) {
+	// 	move(1, movePID3, turnPID, 1000, 0, 0.1);
+	// 	intake.setTarget(600);
+	// 	pros::delay(750);
+	// }
 	if (holdDrive) drive.hold();
 	else drive.coast();
 
@@ -212,15 +214,15 @@ void moveLift() {
 			break;
 		case 1:
 			// if (liftcount < 50) {
-				lift.target = 5250;
-				lift.hold();
-			// } else {
-			// 	lift.target = 10000;
+			// 	lift.target = 5250;
 			// 	lift.hold();
+			// } else {
+				lift.target = 9500;
+				lift.hold();
 			// }
 			break;
 		case 2:
-			lift.target = 46500;
+			lift.target = 48000;
 			lift.coast();
 			break;
 	}

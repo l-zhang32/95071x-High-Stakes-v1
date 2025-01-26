@@ -13,6 +13,7 @@ double modabs(double value, double mod) {
   return fmod(fmod(value, mod) + mod, mod);
 }
 
+// selects auton on the controller
 std::vector<std::string> alliance{"Red", "Blue", "Skills"};
 std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "Pos Elim", "Neg Elim"};
 void autonSelector() {
@@ -104,6 +105,7 @@ void getMotorEncoders() {
   controller.print(2, 0, "%.1f                          ", (double)(drive.vOdom.get_position()/36000*2*M_PI));
 }
 
+// task for printing data to the controller and terminal
 void printTask() {
 	int printNum = 0;
 	while (true) {
@@ -126,6 +128,7 @@ void printTask() {
 	}
 }
 
+// task for controlling the lift. Makes lift go to the target position. Resets position. 
 void liftTask() {
   lift.reset = false;
 	while (true) {
@@ -137,9 +140,9 @@ void liftTask() {
       liftPID.update(-(lift.target-lift.getPosition()));
       lift.moveVoltage(liftPID.calculateOut());
     } else {
-      lift.moveVoltage(4000);
+      lift.moveVoltage(8000);
       pros::delay(250);
-      if (lift.getVelocity() < 5) {
+      if (fabs(lift.getVelocity()) < 5) {
         lift.resetPosition(-1250);
         lift.reset = true;
       }
@@ -528,6 +531,7 @@ void untilKeyPress() {
 	// drive_auto_task.resume();
 }
 
+// moves forward using pid
 bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 0.5) {
   driveDisabled = true;
   print_task.suspend();
@@ -572,6 +576,7 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
   return false;
 }
 
+// turns using pid
 bool turn(double target, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 1) {
   driveDisabled = true;
 
@@ -603,6 +608,7 @@ bool turn(double target, Pid tPID = odomTPID, int timeout = 0, double extraTime 
   return false;
 }
 
+// swerves towards a target point
 bool swerve(double tX, double tY, Pid tPID = swervePID, int timeout = 0, double extraTime = 0, double tolerance = 1) {
   driveDisabled = true;
 
@@ -644,6 +650,7 @@ bool swerve(double tX, double tY, Pid tPID = swervePID, int timeout = 0, double 
   return false;
 }
 
+// swerves towards a target heading
 bool swerve(double target, Pid tPID = swervePID, int timeout = 0, double extraTime = 0, double tolerance = 1) {
   driveDisabled = true;
 
@@ -685,6 +692,7 @@ bool swerve(double target, Pid tPID = swervePID, int timeout = 0, double extraTi
   return false;
 }
 
+// moves the bot forward using built in functions
 void botMove(double dist, double vel, bool brake = true, bool block = true) {
   driveDisabled = true;
   pros::delay(20);
@@ -697,6 +705,7 @@ void botMove(double dist, double vel, bool brake = true, bool block = true) {
   driveDisabled = false;
 }
 
+// delays until the robot is close to the target position
 bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, int stallStates = 10, double tX = targetX, double tY = targetY) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
@@ -714,6 +723,7 @@ bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, i
   return false;
 }
 
+// delays until the robot is close to the target heading
 bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool antiStall = false, int stallStates = 10, double tX = chainX, double tY = chainY) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
@@ -761,6 +771,7 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
 //   // botMove((driveMode*2-3)*5, 300);
 //   return false;
 // }
+// delays until the robot detects a ring on the intake(using the optical sensor)
 bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
@@ -773,6 +784,8 @@ bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
   // botMove((driveMode*2-3)*5, 300);
   return false;
 }
+
+// delays until the lift is close to the target position
 bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool antiStall = false, int stallStates = 10, double t = lift.target) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
@@ -789,6 +802,8 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
   // botMove((driveMode*2-3)*5, 300);
   return false;
 }
+
+// delays for the specified time
 bool untilDelay(double delay, bool halt = true) {
   if (halt) {
     driveDisabled = true;

@@ -172,56 +172,62 @@ void opcontrol() {
 		intake.intakeDown();
 
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton
-			pros::delay(500);
-			if (controller.get_digital(DIGITAL_UP) && !controller.get_digital_new_press(DIGITAL_UP)) {
-				controller.rumble(". . .");
-				pros::delay(1500);
+			if (controller.get_digital(DIGITAL_LEFT) && selectedAlliance == 2) {
 				drive_auto_task.resume();
-				intake.antiStall = true;
-				// drive.odomPiston.set_value(false);
-				// drive.imu.set_heading(autoHeading);
-				if (selectedAlliance == 0) { // red
-					switch (selectedAuton) {
-						case 0:
-						testAuton();
-						break;
-						case 1:
-						positiveRedAuton();
-						break;
-						case 2:
-						negativeRedAuton();
-						break;
-						case 3:
-						positiveRedElimsAuton();
-						break;
-						case 4:
-						negativeRedElimsAuton();
-						break;
-					}
-				} else if (selectedAlliance == 1) { // blue
-					switch (selectedAuton) {
-						case 0:
-						testAuton();
-						break;
-						case 1:
-						positiveBlueAuton();
-						break;
-						case 2:
-						negativeBlueAuton();
-						break;
-						case 3:
-						positiveBlueElimsAuton();
-						break;
-						case 4:
-						negativeBlueElimsAuton();
-						break;
-					}
-				} else {
-					skillsAuton();
-				}
-				pros::delay(50);
+				skillsMacro();
 				drive_auto_task.suspend();
-				// intake.antiStall = false;
+			} else {
+				pros::delay(500);
+				if (controller.get_digital(DIGITAL_UP) && !controller.get_digital_new_press(DIGITAL_UP)) {
+					controller.rumble(". . .");
+					pros::delay(1500);
+					drive_auto_task.resume();
+					intake.antiStall = true;
+					// drive.odomPiston.set_value(false);
+					// drive.imu.set_heading(autoHeading);
+					if (selectedAlliance == 0) { // red
+						switch (selectedAuton) {
+							case 0:
+							testAuton();
+							break;
+							case 1:
+							positiveRedAuton();
+							break;
+							case 2:
+							negativeRedAuton();
+							break;
+							case 3:
+							positiveRedElimsAuton();
+							break;
+							case 4:
+							negativeRedElimsAuton();
+							break;
+						}
+					} else if (selectedAlliance == 1) { // blue
+						switch (selectedAuton) {
+							case 0:
+							testAuton();
+							break;
+							case 1:
+							positiveBlueAuton();
+							break;
+							case 2:
+							negativeBlueAuton();
+							break;
+							case 3:
+							positiveBlueElimsAuton();
+							break;
+							case 4:
+							negativeBlueElimsAuton();
+							break;
+						}
+					} else {
+						skillsAuton();
+					}
+					pros::delay(50);
+					drive_auto_task.suspend();
+					// intake.antiStall = false;
+				}
 			}
 		}
 		
