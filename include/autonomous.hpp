@@ -514,7 +514,6 @@ void negativeRedAuton() {
     setTargetPos(3*24+2, 24-2, 90);
     maxMoveSpeed = 0;
     untilTargetH(15, 1000);
-    tipper.tipperDown();
     maxMoveSpeed = 450;
     untilTargetPos(30, 2000);
     intake.intakeUp();
@@ -522,9 +521,12 @@ void negativeRedAuton() {
     // intake.intakeDown();
     // untilDelay(250, false);
     intake.setTarget(600, 300);
-    untilDelay(500, false);
     intake.intakeDown();
+    untilDelay(500, false);
     move(-12);
+    tipper.tipperDown();
+    botMove(6, 450);
+    botMove(-6, 450);
 
     // driveMode = 1;
     // boomerAng = true;
@@ -769,7 +771,6 @@ void negativeBlueAuton() {
     setTargetPos(144-(3*24+2), 24, -90);
     maxMoveSpeed = 0;
     untilTargetH(15, 1000);
-    tipper.tipperDown();
     maxMoveSpeed = 450;
     untilTargetPos(30, 2000);
     intake.intakeUp();
@@ -780,6 +781,9 @@ void negativeBlueAuton() {
     intake.intakeDown();
     untilDelay(500, false);
     move(-12);
+    tipper.tipperDown();
+    botMove(6, 450);
+    botMove(-6, 450);
 
     // driveMode = 1;
     // boomerAng = true;
