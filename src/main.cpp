@@ -169,7 +169,7 @@ void opcontrol() {
 		moveDoinker();
 		moveTipper();
 		updateButtons();
-		intake.intakeDown();
+		// intake.intakeDown();
 
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton
 			if (controller.get_digital(DIGITAL_LEFT) && selectedAlliance == 2) {

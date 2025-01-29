@@ -22,6 +22,7 @@ bool BMode = false;
 bool XMode = false;
 bool YMode = false;
 bool DOWNMode = false;
+bool RIGHTMode = false;
 bool updateButtons() {
     R1Mode = controller.get_digital(DIGITAL_R1);
     R2Mode = controller.get_digital(DIGITAL_R2);
@@ -32,6 +33,7 @@ bool updateButtons() {
     XMode = controller.get_digital(DIGITAL_X);
 	YMode = controller.get_digital(DIGITAL_Y);
 	DOWNMode = controller.get_digital(DIGITAL_DOWN);
+	RIGHTMode = controller.get_digital(DIGITAL_RIGHT);
 
 	// if (R1Mode || R2Mode || L1Mode || L2Mode || XMode || BMode || fabs(controller.get_analog(ANALOG_LEFT_Y)) > 20 || fabs(controller.get_analog(ANALOG_RIGHT_X)) > 20) {
 	// 	drive.odomPiston.set_value(true);
@@ -174,7 +176,7 @@ void moveIntake() {
 	}
 
 	if (controller.get_digital(DIGITAL_DOWN) && !DOWNMode) intake.intakeSort = !intake.intakeSort;
-	// if (controller.get_digital(DIGITAL_A) && !AMode) intake.intakePToggle();
+	if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) intake.intakePToggle();
 
 	switch (intakeMode) {
 		case 0:
@@ -213,13 +215,13 @@ void moveLift() {
 			// }
 			break;
 		case 1:
-			// if (liftcount < 50) {
-			// 	lift.target = 5250;
-			// 	lift.hold();
-			// } else {
+			if (liftcount < 50) {
+				lift.target = 5250;
+				lift.hold();
+			} else {
 				lift.target = 9500;
 				lift.hold();
-			// }
+			}
 			break;
 		case 2:
 			lift.target = 48000;

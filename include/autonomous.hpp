@@ -503,10 +503,11 @@ void negativeRedAuton() {
     maxMoveSpeed = 200;
     untilTargetPos(3, 1500);
     turn(-150, turnPID, 500, 0, 1);
+    intake.intakeUp();
     botMove(30, 600);
     botMove(-7.5, 200);
-    // intake.intakeUp();
-    // botMove(15, 200);
+    botMove(7.5, 200);
+    untilDelay(500, true);
     intake.intakeDown();
 
     driveMode = 1;
@@ -760,10 +761,11 @@ void negativeBlueAuton() {
     setTargetPos(144-(10), 12, 110);
     maxMoveSpeed = 200;
     untilTargetPos(3, 1500);
+    intake.intakeUp();
     botMove(30, 600);
     botMove(-7.5, 200);
-    // intake.intakeUp();
-    // botMove(15, 200);
+    botMove(7.5, 200);
+    untilDelay(500, true);
     intake.intakeDown();
 
     driveMode = 1;
