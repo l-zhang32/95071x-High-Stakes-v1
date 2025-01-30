@@ -31,7 +31,7 @@ public:
         return LFTMotor.get_temperature();
     }
 
-    int getVelocity() {
+    double getVelocity() {
         return LFTMotor.get_actual_velocity();
     }
 
@@ -60,7 +60,7 @@ public:
         moveVelocity(0);
     }
 
-    void resetPosition(double pos = 0) {
+    void resetPosition(int pos = 0) {
         LFTRotation.set_position(pos);
     }
 

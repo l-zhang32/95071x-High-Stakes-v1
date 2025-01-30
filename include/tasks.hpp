@@ -142,7 +142,7 @@ void liftTask() {
     } else {
       lift.moveVoltage(8000);
       pros::delay(250);
-      if (fabs(lift.getVelocity()) < 5) {
+      if (fabs(lift.getVelocity()) < 50) {
         lift.resetPosition(-1250);
         lift.reset = true;
       }

@@ -70,8 +70,8 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 pros::Distance intDistance(INTD_PORT);
 
 // pid
-// Pid liftPID(0, 1.5, 0.05, 10, 100000, 6000, 12000, 0);
-Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
+Pid liftPID(0, 1.5, 0.05, 10, 100000, 6000, 12000, 0);
+// Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
 Pid movePID(0, 30, 0.125, 50, 400, 7.5, 0, 0);
 Pid movePID2(0, 30, 0.1, 15, 200, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake
