@@ -200,7 +200,7 @@ void moveLift() {
 		if (liftMode == 2) intakeMode = 0;
 	}
 
-	if (intDistance.get_distance() < 200) liftcount++;
+	if (intake.getIntakeDist() < 200) liftcount++;
 	else liftcount = 0;
 	switch (liftMode) {
 		case 0:
@@ -216,7 +216,7 @@ void moveLift() {
 			break;
 		case 1:
 			if (liftcount < 50) {
-				lift.target = 5250;
+				lift.target = 5000;
 				lift.hold();
 			} else {
 				lift.target = 9500;

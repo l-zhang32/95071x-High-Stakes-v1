@@ -106,29 +106,31 @@ void skillsAuton() {
     untilTargetH(5, 1500);
     maxMoveSpeed = 600;
     untilTargetPos(5, 1000);
-    setTargetPos(5*24, 4*24); // intake ring 1-2
+    setTargetPos(5*24-2, 4*24); // intake ring 1-2
     maxMoveSpeed = 300;
     untilTargetH(15, 2000);
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);
     intake.antiStall = false;
-    setTargetPos(5*24+12, 5*24-1.5); // intake ring w1-1
-    intake.setTarget(600);
+    boomerAng = true;
+    setTargetPos(5*24+10, 5*24-1, 0); // intake ring w1-1
     maxMoveSpeed = 600;
-    // untilTargetPos(6, 2000);
     untilTargetPos(3, 2000);
-	lift.target = 5250;
+    setPos(144-(7+drive.getDistance()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    untilDelay(250, true);
+	lift.target = 5000;
 
     driveMode = 2; // wall stakes 1
+    boomerAng = false;
     setTargetPos(4*24+18, 3*24+7);
-    maxMoveSpeed = 600;
+    maxMoveSpeed = 450;
     untilTargetPos(3, 1000);
     driveMode = 1;
     setTargetPos(6*24-2, 3*24+3);
     // setTargetPos(xPos+200, yPos);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 500);
-    botMove(36, 600);
+    botMove(36, 300);
     driveDisabled = true;
     pros::delay(20);
     drive.moveVoltageLeft(9000);
@@ -148,19 +150,19 @@ void skillsAuton() {
     // setTargetPos(xPos+24, yPos);
     // maxMoveSpeed = 300;
     intake.setTarget(0, 600);
-    lift.target = 48000;
-    untilLFTPos(100, 750, 0, true);
+    lift.target = 51000;
+    untilLFTPos(100, 1000, 0, true, 25);
     drive.moveVoltageLeft(0);
     drive.moveVoltageRight(0);
     lift.target = 9500;
-    untilLFTPos(100, 1500, 0, true);
+    untilLFTPos(100, 1000, 0, true, 25);
     intake.setTarget(600, 600); // intake ring w1-2
-    pros::delay(500);
+    pros::delay(750);
     intake.setTarget(0);
     drive.moveVoltageLeft(6000);
     drive.moveVoltageRight(6000);
-    lift.target = 48000;
-    untilLFTPos(100, 750, 0, true);
+    lift.target = 51000;
+    untilLFTPos(100, 1000, 0, true, 25);
     pros::delay(100);
     intake.setTarget(600);
     maxMoveSpeed = 600;
@@ -175,25 +177,25 @@ void skillsAuton() {
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
     maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
+    untilTargetPos(5, 1500);
 
     driveMode = 1;
     boomerAng = false;
     setTargetPos(5*24, 1*24, 180); // intake ring 1-4
     maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
+    untilTargetPos(5, 1000);
     setTargetPos(5*24, 12, 180); // intake ring 1-5
     maxMoveSpeed = 450;
-    untilTargetPos(3, 2000);
+    untilTargetPos(3, 1000);
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(5*24+12, 1*24, 0); // intake ring 1-6
+    setTargetPos(5*24+16, 1*24, 0); // intake ring 1-6
     maxMoveSpeed = 0;
-    untilTargetH(5, 2000);
+    untilTargetH(5, 1000);
     boomerAng = true;
     maxMoveSpeed = 450;
-    untilTargetPos(3, 2000, true);
+    untilTargetPos(3, 1000, true);
     untilDelay(500, false);
 
     // set goal 1 in corner
@@ -217,6 +219,7 @@ void skillsAuton() {
     setTargetPos(2*24-3, 1*24, -90);
     maxMoveSpeed = 600;
     untilTargetPos(24, 1000);
+    setPos(xPos, (7+drive.getDistance()*INCH_MM)*cos(headingError(90)*RADIANS_DEGREE));
     maxMoveSpeed = 300;
     untilTargetPos(8, 750);
     maxMoveSpeed = 100;
@@ -231,34 +234,35 @@ void skillsAuton() {
     boomerAng = false;
     intake.setTarget(600);
     intakeMode = 1;
-    setTargetPos(2*24, 2*24); // intake ring 2-1
+    setTargetPos(2*24+3, 2*24); // intake ring 2-1
     maxMoveSpeed = 0;
     untilTargetH(5, 1500);
     maxMoveSpeed = 600;
     untilTargetPos(5, 1000);
-    setTargetPos(1*24, 4*24); // intake ring 2-2
+    setTargetPos(1*24+2, 4*24); // intake ring 2-2
     maxMoveSpeed = 300;
     untilTargetH(15, 2000);
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);
-    setTargetPos(12, 5*24); // intake ring w2-1
+    setTargetPos(14, 5*24-1, 0); // intake ring w2-1
     intake.setTarget(600);
     maxMoveSpeed = 600;
-    // untilTargetPos(6, 2000);
     untilTargetPos(3, 2000);
-	lift.target = 5250;
+    untilDelay(250, true);
+	lift.target = 5000;
     intake.antiStall = false;
 
     driveMode = 2; // wall stakes 2
-    setTargetPos(1*24+6, 3*24+4);
-    maxMoveSpeed = 600;
+    boomerAng = false;
+    setTargetPos(1*24+9, 3*24-4);
+    maxMoveSpeed = 450;
     untilTargetPos(3, 1000);
     driveMode = 1;
     setTargetPos(2, 3*24);
     // setTargetPos(xPos-200, yPos);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 500);
-    intake.setTarget(0, 600);
+    intake.setTarget(0, 300);
     botMove(36, 600);
     driveDisabled = true;
     pros::delay(20);
@@ -278,19 +282,19 @@ void skillsAuton() {
     // untilDelay(250, false);
     // setTargetPos(xPos-24, yPos);
     // maxMoveSpeed = 300;
-    lift.target = 48000;
-    untilLFTPos(100, 750, 0, true);
+    lift.target = 51000;
+    untilLFTPos(100, 1000, 0, true, 25);
     drive.moveVoltageLeft(0);
     drive.moveVoltageRight(0);
     lift.target = 9500;
-    untilLFTPos(100, 1500, 0, true);
+    untilLFTPos(100, 1000, 0, true, 25);
     intake.setTarget(600, 600); // intake ring w2-2
     pros::delay(750);
     intake.setTarget(0);
     drive.moveVoltageLeft(6000);
     drive.moveVoltageRight(6000);
-    lift.target = 48000;
-    untilLFTPos(100, 750, 0, true);
+    lift.target = 51000;
+    untilLFTPos(100, 1000, 0, true, 25);
     pros::delay(100);
     intake.setTarget(600);
     maxMoveSpeed = 600;
@@ -304,25 +308,25 @@ void skillsAuton() {
     maxMoveSpeed = 0;
     untilTargetH(5, 1000);
     maxMoveSpeed = 600;
-    untilTargetPos(5, 2000);
+    untilTargetPos(5, 1500);
 
     driveMode = 1;
     boomerAng = false;
     setTargetPos(1*24, 1*24, 180); // intake ring 2-4
     maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
+    untilTargetPos(5, 1000);
     setTargetPos(1*24, 12, 180); // intake ring 2-5
     maxMoveSpeed = 450;
-    untilTargetPos(3, 2000);
+    untilTargetPos(3, 1000);
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(12, 1*24, 0); // intake ring 2-6
+    setTargetPos(8, 1*24, 0); // intake ring 2-6
     maxMoveSpeed = 0;
-    untilTargetH(5, 2000);
+    untilTargetH(5, 1000);
     boomerAng = true;
     maxMoveSpeed = 450;
-    untilTargetPos(3, 2000, true);
+    untilTargetPos(3, 1000, true);
     untilDelay(500, false);
 
     // set goal 2 in corner
@@ -344,7 +348,7 @@ void skillsAuton() {
     untilTargetPos(24, 1500);
     intake.setTarget(0, 600);
     untilTargetPos(5, 1000);
-    intake.setTarget(300);
+    intake.setTarget(300, 600);
     untilINTHopper(1000);
     intake.setTarget(0, 600);
     setTargetPos(4*24, 4*24, 45); // intake ring 3-2
@@ -357,8 +361,6 @@ void skillsAuton() {
     setTargetPos(3*24-5, 5*24+5); // clamp goal 3
     maxMoveSpeed = 0;
     untilTargetPos(15, 1000);
-    maxMoveSpeed = 600;
-    untilTargetPos(24, 1000);
     maxMoveSpeed = 300;
     untilTargetPos(8, 750);
     maxMoveSpeed = 100;
@@ -376,9 +378,10 @@ void skillsAuton() {
     maxMoveSpeed = 600;
     untilTargetPos(5, 1500);
     boomerAng = false;
-    setTargetPos(5*24, 5*24+9); // intake ring 3-4
+    setTargetPos(5*24, 5*24+12); // intake ring 3-4
     maxMoveSpeed = 600;
     untilTargetPos(3, 1500);
+    // setPos(144-(7+drive.getDistance()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
 
     driveMode = 2;
     boomerAng = false;
@@ -389,34 +392,37 @@ void skillsAuton() {
     boomerAng = true;
     setTargetPos(1*24+6, 5*24, -90); // intake ring 3-5
     maxMoveSpeed = 600;
-    untilTargetPos(3, 1500);
+    untilTargetPos(24, 3000);
+    setPos(xPos, 144-(7+drive.getDistance()*INCH_MM)*cos(headingError(-90)*RADIANS_DEGREE));
+    untilTargetPos(5, 1000);
     boomerAng = false;
-    setTargetPos(1*24, 5*24+9); // intake ring 3-6
+    setTargetPos(1*24, 5*24+12); // intake ring 3-6
     maxMoveSpeed = 600;
-    untilTargetPos(5, 1500);
+    untilTargetPos(3, 1500);
 
     // set goal 3 in corner
     driveMode = 2;
     // boomerAng = true;
     setTargetPos(0, 6*24, 30);
     maxMoveSpeed = 0;
-    untilTargetH(5, 1000);
+    untilTargetH(5, 1500);
     clamp.clampUp();
     botMove(-positionError(12, 5*24+12), 450);
-    intake.setTarget(-300);
+    intake.setTarget(-300, 600);
     lift.target = 0;
     odomTPID.setTo(turnPID);
 
     driveMode = 1;
     boomerAng = false;
-    setTargetPos(1*24, 5*24);
+    setTargetPos(2*24, 4*24);
     maxMoveSpeed = 600;
+    untilTargetPos(12, 500);
     intake.setTarget(0, 600);
-    untilTargetPos(3, 1500);
+    untilTargetPos(3, 1000);
 
     driveMode = 2;
     boomerAng = true;
-    setTargetPos(3*24, 5*24+12, 0); // score alliance stake
+    setTargetPos(3*24-6, 5*24+12, 0); // score alliance stake
     maxMoveSpeed = 600;
     untilTargetPos(3, 1500);
     setTargetPos(xPos, yPos+200, 0);
@@ -435,16 +441,25 @@ void skillsAuton() {
     untilDelay(750, false);
     intake.setTarget(0);
 
-    // botMove(12, 300); // push in goal 4
-    driveMode = 1;
+    driveMode = 1; // push in goal 4
     boomerAng = true;
+    lift.target = 48000;
     setTargetPos(5*24+12, 5*24+16, 90);
     maxMoveSpeed = 0;
-    untilTargetH(5, 1500);
+    untilTargetH(15, 1500);
     maxMoveSpeed = 600;
-    untilTargetPos(12, 1500);
+    untilTargetPos(12, 1000);
     maxMoveSpeed = 300;
+    untilTargetPos(3, 750);
+
+    driveMode = 2; // hang
+    boomerAng = true;
+    lift.target = 48000;
+    setTargetPos(3*24+10, 3*24+10, -135);
+    maxMoveSpeed = 600;
     untilTargetPos(3, 1500);
+
+    move(2, movePID3, turnPID);
 
     driveDisabled = true;
     driveMode = 0;

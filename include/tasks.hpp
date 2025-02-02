@@ -175,7 +175,7 @@ void intakeTask() {
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(300);
             intake.coast();
-            if ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intDistance.get_distance() < 200)) {
+            if ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200)) {
               intake.moveVoltage(-10000, intake.floatingTarget*20);
               pros::delay(500);
             }
@@ -189,7 +189,7 @@ void intakeTask() {
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(300);
             intake.coast();
-            if ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intDistance.get_distance() < 200)) {
+            if ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200)) {
               intake.moveVoltage(-10000, intake.floatingTarget*20);
               pros::delay(500);
             }
@@ -230,57 +230,9 @@ double positionError(double x, double y) {
 double deltaX = 0;
 double deltaY = 0;
 double deltaH = 0;
-/*
-void odometryTask() {
-	drive.lastHeading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
-	while (true) {
-
-		pros::delay(10);
-
-		double heading = (90-(drive.imu.get_heading()+90)) * RADIANS_DEGREE; // new inputs
-		double VChange = drive.getPositionV()/360 * 2*M_PI;
-		double HChange = drive.getPositionH()/360 * 2*M_PI;
-
-		double localXPos;
-		double localYPos;
-		if (fabs(heading-drive.lastHeading) <= 0.0000001) { // if the change in heading is small enough, assume the robot traveled in a straight line
-			localXPos = HChange;
-			localYPos = VChange;
-		} else { // imagines the movement as an arc
-			localXPos = (2*sin((heading-drive.lastHeading)/2))*((HChange/(heading-drive.lastHeading))-5.25); 
-			localYPos = (2*sin((heading-drive.lastHeading)/2))*((VChange/(heading-drive.lastHeading))-1);
-		}
-
-		float localHeading;
-		float localLength;
-
-		if (localXPos == 0 && localYPos == 0){
-			localHeading = 0;
-			localLength = 0;
-		} else {
-			localHeading = atan2(localYPos, localXPos); 
-			localLength = sqrt(pow(localXPos, 2) + pow(localYPos, 2)); 
-		}
-
-		float global_polar_angle = localHeading - (heading + drive.lastHeading)/2;
-
-		// xPos+=localLength*cos(global_polar_angle); // adds the relative changes to the actual positions
-		// yPos-=localLength*sin(global_polar_angle);
-		xPos+=fmax(-1, fmin(1, localLength*cos(global_polar_angle))); // adds the relative changes to the actual positions
-		yPos-=fmax(-1, fmin(1, localLength*sin(global_polar_angle)));
-		deltaX=localLength*cos(global_polar_angle); // adds the relative changes to the actual positions
-		deltaY=-localLength*sin(global_polar_angle);
-    deltaH = heading - drive.lastHeading;
-
-		drive.lastHeading = heading; // all angles are in radians, with 0 degrees being the wall closest to the drive team
-	}
-}
-*/
 void odometryTask() {
   int count = 0;
   drive.resetPosition();
-  // drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
-  // drive.lastRPosition = drive.getPositionRight();
 	drive.lastHeading = (90-(drive.getHeading()+90)) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
 	while (true) {
 
@@ -315,80 +267,31 @@ void odometryTask() {
 
 		float global_polar_angle = localHeading - (heading + drive.lastHeading)/2;
 
-		// xPos+=localLength*cos(global_polar_angle); // adds the relative changes to the actual positions
-		// yPos-=localLength*sin(global_polar_angle);
+    // recallibrate position
+    if (drive.reset) {
+      xPos = drive.resetX;
+      yPos = drive.resetY;
+      drive.setHeading(drive.resetH);
+      heading = (90-(drive.resetH+90)) * RADIANS_DEGREE;
+      drive.lastHeading = heading;
+      drive.reset = false;
+    }
+
 		xPos+=fmax(-1, fmin(1, localLength*sin(global_polar_angle))); // adds the relative changes to the actual positions
 		yPos+=fmax(-1, fmin(1, localLength*cos(global_polar_angle)));
 		deltaX=localLength*sin(global_polar_angle); // adds the relative changes to the actual positions
 		deltaY=localLength*cos(global_polar_angle);
     deltaH = heading - drive.lastHeading;
 
-
-    // if (fabs(heading-lastHeading) > 10*RADIANS_DEGREE || sqrt(localLength*sin(global_polar_angle) + localLength*cos(global_polar_angle))) controller.rumble("----------");
-
-
-    count++;
-    if (count % 10 == 0) std::cout << xPos << "," << yPos << "," << drive.getHeading() << 
-    "," << drive.FLMotor.get_position() << ","  << drive.MLMotor.get_position() << 
-    ","  << drive.BLMotor.get_position() << "," << drive.FRMotor.get_position() << 
-    ","  << drive.MRMotor.get_position() << ","  << drive.BRMotor.get_position() << 
-    "," << HChange << std::endl;
-
-    // drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
-    // drive.lastRPosition = drive.getPositionRight();
+    // count++;
+    // if (count % 10 == 0) std::cout << xPos << "," << yPos << "," << drive.getHeading() << 
+    // "," << drive.FLMotor.get_position() << ","  << drive.MLMotor.get_position() << 
+    // ","  << drive.BLMotor.get_position() << "," << drive.FRMotor.get_position() << 
+    // ","  << drive.MRMotor.get_position() << ","  << drive.BRMotor.get_position() << 
+    // "," << HChange << std::endl;
 		drive.lastHeading = heading;
 	}
 }
-/*
-void odometryTask() {
-  std::cout << "hi" << std::endl;
-  int count = 0;
-  drive.lastLPosition = drive.getPositionLeft(); // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
-  drive.lastRPosition = drive.getPositionRight();
-  drive.lastHeading = (90-drive.imu.get_heading()) * RADIANS_DEGREE; // all angles are in radians, with 0 degrees being the wall closest to the drive team
-  while (true) {
-    count++;
-    pros::delay(10);
-
-    double heading = (90-drive.imu.get_heading()) * RADIANS_DEGREE; // new inputs
-    double LChange = drive.getPositionLeft() - drive.lastLPosition;
-    double RChange = drive.getPositionRight() - drive.lastRPosition;
-    if ((RChange == 0 && LChange == 0) || (RChange / LChange > 0.995 && RChange / LChange < 1.005) || fabs(drive.lastHeading - heading) <= 0.005) { // if the change in left and right is close enough, assume the robot traveled in a straight line
-      xPos -= (LChange + RChange) / 2 * cos((heading + drive.lastHeading) / 2) / TICKS_INCH;
-      yPos -= (LChange + RChange) / 2 * sin((heading + drive.lastHeading) / 2) / TICKS_INCH;
-
-      deltaX = -(LChange + RChange) / 2 * cos((heading + drive.lastHeading) / 2) / TICKS_INCH;
-      deltaY = -(LChange + RChange) / 2 * sin((heading + drive.lastHeading) / 2) / TICKS_INCH;
-      // if (count % 10 == 0) std::cout << std::fixed << std::setprecision(4) << count << " X" << xPos << " Y"  <<  " " << yPos << std::endl;
-    } else { // imagines the movement as an arc
-      double radius = ((LChange + RChange) / (LChange - RChange) * DRIVE_WIDTH / 2 * TICKS_INCH);
-      //  + LChange / (drive.lastHeading - heading)
-      //  + RChange / (drive.lastHeading - heading))/3;
-      // double relativeX = radius * sin(drive.lastHeading - heading);
-      // double relativeY = radius * (1 - cos(drive.lastHeading - heading)); // calculates the change in x if the last position was (0, 0) and the last heading was 0 degrees
-      double relativeY = radius * sin(drive.lastHeading - heading);
-      double relativeX = radius * (1 - cos(drive.lastHeading - heading)); // calculates the change in x if the last position was (0, 0) and the last heading was 0 degrees
-
-      // xPos += (relativeX * cos(drive.lastHeading) + relativeY * cos(drive.lastHeading - M_PI / 2)) / TICKS_INCH; // adds the relative changes to the actual positions
-      // yPos += (relativeX * sin(drive.lastHeading) + relativeY * sin(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
-
-      xPos += (relativeX * sin(drive.lastHeading) + relativeY * cos(drive.lastHeading)) / TICKS_INCH; // adds the relative changes to the actual positions
-      yPos += (-relativeX * cos(drive.lastHeading) + relativeY * sin(drive.lastHeading)) / TICKS_INCH;
-
-      deltaX = (relativeX * cos(drive.lastHeading) + relativeY * cos(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
-      deltaY = (relativeX * sin(drive.lastHeading) + relativeY * sin(drive.lastHeading - M_PI / 2)) / TICKS_INCH;
-      // if (count % 10 == 0) std::cout << std::fixed << std::setprecision(4) << count << " X" << xPos << " Y" << yPos <<  " " << relativeX << " " << relativeY << " R" << radius/TICKS_INCH << std::endl;
-      // if (count % 10 == 0) std::cout << std::fixed << std::setprecision(4) << drive.lastHeading << " " << heading << " " << drive.lastHeading - heading << " " << sin(drive.lastHeading - heading) << " " 
-      // << radius/TICKS_INCH << " " << relativeX/TICKS_INCH << " " << relativeY/TICKS_INCH << std::endl;
-    }
-    deltaH = heading-drive.lastHeading;
-
-    drive.lastLPosition += LChange; // keeping track of the previous positions because resetting encoders is hard to coordinate with multiple threads
-    drive.lastRPosition += RChange;
-    drive.lastHeading = heading; // all angles are in radians, with 0 degrees being the wall closest to the drive team
-  }
-}
-*/
 
 double maxMoveSpeed = 600;
 double minMoveSpeed = 0;
@@ -510,16 +413,21 @@ pros::Task drive_auto_task(driveAutoTask);
 pros::Task print_task(printTask);
 
 void setPos(double x, double y, double heading = drive.getHeading()) {
-  odom_task.suspend();
-  pros::delay(20);
-  xPos = x;
-  yPos = y;
-  drive.setHeading(heading);
-  pros::delay(20);
-  drive.lastLPosition = drive.getPositionLeft();
-  drive.lastRPosition = drive.getPositionRight();
-  drive.lastHeading = (90-(drive.getHeading()+90))*RADIANS_DEGREE;
-  odom_task.resume();
+  drive.resetX = x;
+  drive.resetY = y;
+  drive.resetH = heading;
+  drive.reset = true;
+
+  // odom_task.suspend();
+  // pros::delay(20);
+  // xPos = x;
+  // yPos = y;
+  // drive.setHeading(heading);
+  // pros::delay(20);
+  // drive.lastLPosition = drive.getPositionLeft();
+  // drive.lastRPosition = drive.getPositionRight();
+  // drive.lastHeading = (90-(drive.getHeading()+90))*RADIANS_DEGREE;
+  // odom_task.resume();
 }
 
 void untilKeyPress() {

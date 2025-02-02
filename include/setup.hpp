@@ -15,6 +15,7 @@
 #define M_E 2.7182818284590452353602874713526624977572
 // TICKS_INCH = 300ticks/motorRotation * 4motorRotations/3wheelRotation * 1wheelRotation/(3.25*M_PI)inches
 #define TICKS_INCH 39.1766013765 // ticks/inch
+#define INCH_MM 0.0393701 // inch/mm
 #define RADIANS_DEGREE 0.01744444444 // radians/degree
 #define DRIVE_WIDTH 12
 double xPos = 0;
@@ -34,6 +35,7 @@ const int MR_PORT = 9;
 const int BR_PORT = 10;
 const int VODOM_PORT = 18;
 const int HODOM_PORT = 17;
+const int DODOM_PORT = 15;
 
 const int INT_PORT = 7; // intake
 const int INTF_PORT = 6;
@@ -61,16 +63,15 @@ const char TIP_PORT = 'E'; // tipper
 pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
-Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT);
-Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTP_PORT);
+Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT, DODOM_PORT);
+Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTD_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
-pros::Distance intDistance(INTD_PORT);
 
 // pid
-Pid liftPID(0, 1.5, 0.05, 10, 100000, 6000, 12000, 0);
+Pid liftPID(0, 2, 0.075, 10, 90000, 3000, 12000, 0);
 // Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
 Pid movePID(0, 30, 0.125, 50, 400, 7.5, 0, 0);
 Pid movePID2(0, 30, 0.1, 15, 200, 7.5, 0, 0); // with mogo

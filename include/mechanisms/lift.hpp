@@ -20,6 +20,8 @@ public:
     {
         LFTRotation.set_position(0);
         LFTRotation.set_reversed(true);
+
+        LFTRotation.set_data_rate(10);
     }
 
     // telemetry

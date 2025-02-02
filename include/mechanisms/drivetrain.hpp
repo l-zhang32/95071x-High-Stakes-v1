@@ -18,14 +18,21 @@ public:
     double lastHOdom = 0;
     double lastVOdom = 0;
 
+    bool reset = false;
+    double resetX = 0;
+    double resetY = 0;
+    double resetH = 0;
+
     pros::IMU imu1;
     pros::IMU imu2;
 
     pros::Rotation hOdom;
     pros::Rotation vOdom;
+    
+    pros::Distance dOdom;
 
     // constructor
-    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU1_PORT, int IMU2_PORT, int HODOM_PORT, int VODOM_PORT) : 
+    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU1_PORT, int IMU2_PORT, int HODOM_PORT, int VODOM_PORT, int DODOM_PORT) : 
     FLMotor(FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MLMotor(ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BLMotor(BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
@@ -33,7 +40,7 @@ public:
     MRMotor(-MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BRMotor(-BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     imu1(IMU1_PORT),imu2(IMU2_PORT),
-    hOdom(HODOM_PORT), vOdom(VODOM_PORT)
+    hOdom(HODOM_PORT), vOdom(VODOM_PORT), dOdom(DODOM_PORT)
     {
         FLMotor.set_voltage_limit(12000);
         FLMotor.set_current_limit(2500);
@@ -51,6 +58,11 @@ public:
         vOdom.reset_position();
         hOdom.reverse();
         vOdom.reverse();
+
+        imu1.set_data_rate(10);
+        imu2.set_data_rate(10);
+        hOdom.set_data_rate(10);
+        vOdom.set_data_rate(10);
     }
 
     double sign(double input) {
@@ -79,6 +91,11 @@ public:
 
     double getPositionRight() {
         return (FRMotor.get_position() + MRMotor.get_position() + BRMotor.get_position()) / 3;
+    }
+
+    // gets distance sensor reading in mm
+    double getDistance() {
+        return (double)(dOdom.get_distance()-15);
     }
 
     int getVelocityLeft() {
