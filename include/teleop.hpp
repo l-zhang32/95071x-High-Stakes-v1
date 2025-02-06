@@ -141,19 +141,24 @@ void moveDrive() {
 
 	leftVelocity = (1 * power + 0.75 * turn) * 600 / 127;
 	rightVelocity = (1 * power - 0.75 * turn) * 600 / 127;
+	if (leftVelocity > 600 || rightVelocity > 600) {
+		leftVelocity /= fmax(leftVelocity, rightVelocity);
+		rightVelocity /= fmax(leftVelocity, rightVelocity);
+	}
   
-	// if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
+	if (holdDrive) drive.hold();
+	else drive.coast();
 	// if (controller.get_digital(DIGITAL_RIGHT)) {
 	// 	move(1, movePID3, turnPID, 1000, 0, 0.1);
 	// 	intake.setTarget(600);
 	// 	pros::delay(750);
 	// }
-	if (holdDrive) drive.hold();
-	else drive.coast();
 
-	drive.moveVelocityLeft(leftVelocity);
-	drive.moveVelocityRight(rightVelocity);
+	drive.moveVoltageLeft(leftVelocity);
+	drive.moveVoltageRight(rightVelocity);
+	// drive.moveVelocityLeft(leftVelocity);
+	// drive.moveVelocityRight(rightVelocity);
 }
 
 void moveTankDrive() {

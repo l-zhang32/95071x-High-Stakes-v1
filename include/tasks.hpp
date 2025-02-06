@@ -711,6 +711,24 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
   return false;
 }
 
+// delays until the robot tilted
+bool untilDriveTilt(double angle, int timeout = 0, bool antiStall = false, int stallStates = 10, double tX = targetX, double tY = targetY) {
+  if (timeout <= 0) timeout = 9999999;
+  int time = 0;
+  int stalledStates = 0;
+  while (fabs(drive.imu1.get_roll()) < angle && time < timeout) {
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.04) && time > 500) stalledStates++;
+    else stalledStates = 0;
+    if (stalledStates > stallStates && antiStall) return false;
+    time += 10;
+    pros::delay(10);
+  }
+	untilKeyPress();
+  if (time < timeout) return true;
+  // botMove((driveMode*2-3)*5, 300);
+  return false;
+}
+
 // delays for the specified time
 bool untilDelay(double delay, bool halt = true) {
   if (halt) {
