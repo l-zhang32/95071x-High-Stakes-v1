@@ -18,6 +18,7 @@
 #define INCH_MM 0.0393701 // inch/mm
 #define RADIANS_DEGREE 0.01744444444 // radians/degree
 #define DRIVE_WIDTH 12
+#define K_FRICTION 0.5
 double xPos = 0;
 double yPos = 0;
 int selectedAlliance = 0;
@@ -73,12 +74,12 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 // pid
 Pid liftPID(0, 2, 0.075, 10, 90000, 3000, 12000, 0);
 // Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
-Pid movePID(0, 30, 0.125, 50, 400, 7.5, 0, 0);
-Pid movePID2(0, 30, 0.1, 15, 200, 7.5, 0, 0); // with mogo
+Pid movePID(0, 45, 0.75, 750, 150, 7.5, 0, 0);
+Pid movePID2(0, 40, 0.5, 750, 150, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake
 // Pid turnPID(0, 17.5, 0.8, 300, 200, 600, 0, 10);
-Pid turnPID(0, 20, 1.25, 200, 200, 10, 0, 0);
-Pid turnPID2(0, 15, 0.75, 150, 300, 7.5, 0, 0); // with mogo
+Pid turnPID(0, 23.5, 1.25, 225, 150, 10, 0, 0);
+Pid turnPID2(0, 20, 1, 200, 150, 7.5, 0, 0); // with mogo
 Pid swervePID(0, 2.15, 0.000, 0.5, 10000, 600, 0, 0);
 
 #endif

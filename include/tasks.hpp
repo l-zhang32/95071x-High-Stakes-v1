@@ -15,7 +15,7 @@ double modabs(double value, double mod) {
 
 // selects auton on the controller
 std::vector<std::string> alliance{"Red", "Blue", "Skills"};
-std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "Pos Elim", "Neg Elim"};
+std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "AWP", "Pos Elim", "Neg Elim"};
 void autonSelector() {
 	while (true) {
 		controller.print(0, 0, "%s                             ", alliance[selectedAlliance].c_str());
@@ -143,7 +143,7 @@ void liftTask() {
       lift.moveVoltage(8000);
       pros::delay(250);
       if (fabs(lift.getVelocity()) < 50) {
-        lift.resetPosition(-1250);
+        lift.resetPosition(-750);
         lift.reset = true;
       }
     }
@@ -166,7 +166,7 @@ void intakeTask() {
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
     
     if (intake.conveyorTarget > 0) {
-      if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
+      if (intake.intakeSort && intake.intakeSortMode == 0 && (liftMode == 0 || liftMode == 2)) {
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(6000, intake.floatingTarget*20);
@@ -193,6 +193,21 @@ void intakeTask() {
               intake.moveVoltage(-10000, intake.floatingTarget*20);
               pros::delay(500);
             }
+          }
+        }
+      } else if (intake.intakeSort && intake.intakeSortMode == 1) {
+        if (selectedAlliance == 0) {
+          if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
+            intake.moveVoltage(-12000, intake.floatingTarget*20);
+            pros::delay(750);
+            intake.coast();
+          }
+        }
+        if (selectedAlliance == 1) {
+          if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
+            intake.moveVoltage(-12000, intake.floatingTarget*20);
+            pros::delay(750);
+            intake.coast();
           }
         }
       }
@@ -372,9 +387,12 @@ void driveAutoTask() {
     }
 
     // make sure robot does not skid
-    double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
-    double maxSlipSpeed = sqrt(0.5 * radius*(9.81*39.3701))*60/(3.25*M_PI)*600/450;
-    power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
+    // double radius = fabs(positionError(chainX, chainY)/2 / sin(headingError(chainX, chainY) * RADIANS_DEGREE));
+    // double maxSlipSpeed = sqrt(K_FRICTION * radius*(9.81*39.3701))*60/(3.25*M_PI)*600/450;
+    if (fabs(turn) > 5) {
+      double maxSlipSpeed = (K_FRICTION*(9.81*39.3701)/fabs(turn/(60/(3.25*M_PI)*600/450)) * DRIVE_WIDTH/2)*60/(3.25*M_PI)*600/450;
+      power = fmin(fmax(power, -maxSlipSpeed), maxSlipSpeed);
+    }
 
     // prioritize angular movement over lateral movement
     // double overturn = fabs(turn) + fabs(power) - maxMotorSpeed;

@@ -55,23 +55,23 @@ void moveClamp() {
     }
 }
 
-bool doinkerUp = true;
+// bool doinkerUp = true;
 void moveDoinker() {
     if (controller.get_digital(DIGITAL_B) && !BMode) {
+		doinker.doinkerToggle();
         
-        doinkerUp = !doinkerUp;
-        if (doinkerUp) {
-            doinker.doinkerUp();
-        } else {
-            doinker.doinkerDown();
-        }
+        // doinkerUp = !doinkerUp;
+        // if (doinkerUp) {
+        //     doinker.doinkerUp();
+        // } else {
+        //     doinker.doinkerDown();
+        // }
     }
 }
 
 bool tipperDown = true;
 void moveTipper() {
     if (controller.get_digital(DIGITAL_Y) && !YMode) {
-        
         tipperDown = !tipperDown;
         if (tipperDown) {
             tipper.tipperDown();
@@ -141,10 +141,12 @@ void moveDrive() {
 
 	leftVelocity = (1 * power + 0.75 * turn) * 600 / 127;
 	rightVelocity = (1 * power - 0.75 * turn) * 600 / 127;
-	if (leftVelocity > 600 || rightVelocity > 600) {
-		leftVelocity /= fmax(leftVelocity, rightVelocity);
-		rightVelocity /= fmax(leftVelocity, rightVelocity);
-	}
+
+    double ratio = fmax(fabs(leftVelocity), fabs(rightVelocity))/600;
+    if (ratio > 1) {
+      leftVelocity /= ratio;
+      rightVelocity /= ratio;
+    }
   
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (holdDrive) drive.hold();
@@ -155,10 +157,10 @@ void moveDrive() {
 	// 	pros::delay(750);
 	// }
 
-	drive.moveVoltageLeft(leftVelocity);
-	drive.moveVoltageRight(rightVelocity);
-	// drive.moveVelocityLeft(leftVelocity);
-	// drive.moveVelocityRight(rightVelocity);
+	// drive.moveVoltageLeft(leftVelocity*20);
+	// drive.moveVoltageRight(rightVelocity*20);
+	drive.moveVelocityLeft(leftVelocity);
+	drive.moveVelocityRight(rightVelocity);
 }
 
 void moveTankDrive() {

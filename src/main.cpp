@@ -97,6 +97,8 @@ void autonomous() {
 	// drive.odomPiston.set_value(false);
 
 	// drive.imu.set_heading(autoHeading);
+	intake.intakeSort = true;
+	intake.intakeSortMode = 0;
     if (selectedAlliance == 0) { // red
         switch (selectedAuton) {
             case 0:
@@ -108,10 +110,13 @@ void autonomous() {
 			case 2:
 			negativeRedAuton();
 			break;
-			case 3:
+            case 3:
+            AWPRedAuton();
+            break;
+			case 4:
 			positiveRedElimsAuton();
 			break;
-			case 4:
+			case 5:
 			negativeRedElimsAuton();
 			break;
         }
@@ -127,9 +132,12 @@ void autonomous() {
             negativeBlueAuton();
             break;
             case 3:
+            AWPBlueAuton();
+            break;
+            case 4:
             positiveBlueElimsAuton();
             break;
-			case 4:
+			case 5:
 			negativeBlueElimsAuton();
 			break;
         }
@@ -160,6 +168,7 @@ void opcontrol() {
 	// intake.antiStall = false;
 
 	while (true) {
+		intake.intakeSortMode = 1;
 		moveDrive();
 		// weightedDrive();
 		// moveTankDrive();
@@ -185,6 +194,8 @@ void opcontrol() {
 					intake.antiStall = true;
 					// drive.odomPiston.set_value(false);
 					// drive.imu.set_heading(autoHeading);
+					intake.intakeSort = true;
+					intake.intakeSortMode = 0;
 					if (selectedAlliance == 0) { // red
 						switch (selectedAuton) {
 							case 0:
@@ -197,9 +208,12 @@ void opcontrol() {
 							negativeRedAuton();
 							break;
 							case 3:
-							positiveRedElimsAuton();
+							AWPRedAuton();
 							break;
 							case 4:
+							positiveRedElimsAuton();
+							break;
+							case 5:
 							negativeRedElimsAuton();
 							break;
 						}
@@ -215,9 +229,12 @@ void opcontrol() {
 							negativeBlueAuton();
 							break;
 							case 3:
-							positiveBlueElimsAuton();
+							AWPBlueAuton();
 							break;
 							case 4:
+							positiveBlueElimsAuton();
+							break;
+							case 5:
 							negativeBlueElimsAuton();
 							break;
 						}
