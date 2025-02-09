@@ -6,7 +6,7 @@
 class Doinker {
 public:
     pros::ADIDigitalOut DoinkerPiston;
-    bool down = true;
+    bool down = false;
 
     // constructor
     Doinker (int EXP_PORT, char DNK_PORT) : 

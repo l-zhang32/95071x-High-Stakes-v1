@@ -616,13 +616,13 @@ void negativeBlueAuton() {
     odomMPID.setTo(movePID);
     odomTPID.setTo(turnPID);
 
-    boomerAng = false;
-    lift.target = 48000;
-    botMove(8, 200, false, false);
-    driveDisabled = true;
-    untilLFTPos(5000, 750);
+    // boomerAng = false;
+    // lift.target = 48000;
+    // botMove(8, 200, false, false);
+    // driveDisabled = true;
+    // untilLFTPos(5000, 750);
     lift.target = 0;
-    driveDisabled = false;
+    // driveDisabled = false;
 
     driveMode = 2;
     boomerAng = true;
@@ -1432,7 +1432,7 @@ void negativeRedElimsAuton() {
     driveMode = 1;
     boomerAng = true;
     doinker.doinkerDown();
-    setTargetPos(144-(5*24-3), 12, -105);
+    setTargetPos(5*24-3, 12, 105);
     maxMoveSpeed = 600;
     untilTargetPos(24, 2000);
     intake.setTarget(0);

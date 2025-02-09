@@ -111,7 +111,7 @@ void skillsAuton() {
     maxMoveSpeed = 600;
     untilTargetPos(5, 1000);
     setTargetPos(5*24-2, 4*24); // intake ring 1-2
-    maxMoveSpeed = 300;
+    maxMoveSpeed = 0;
     untilTargetH(15, 2000);
     maxMoveSpeed = 600;
     untilTargetPos(3, 2000);

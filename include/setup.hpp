@@ -53,7 +53,7 @@ const int IMU2_PORT = 20; // imu
 
 const int EXP_PORT = 30; // 3 wire expander
 
-const char CLP_PORT = 'A'; // clamp
+const char CLP_PORT = 'D'; // clamp
 
 const char DNK_PORT = 'G'; // doinker
 

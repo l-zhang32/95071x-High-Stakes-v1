@@ -183,7 +183,7 @@ void opcontrol() {
 		if (controller.get_digital(DIGITAL_UP)) { // for testing auton
 			if (controller.get_digital(DIGITAL_LEFT) && selectedAlliance == 2) {
 				drive_auto_task.resume();
-				skillsMacro();
+				skillsAuton();
 				drive_auto_task.suspend();
 			} else {
 				pros::delay(500);
