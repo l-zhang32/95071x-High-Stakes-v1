@@ -36,7 +36,8 @@ const int MR_PORT = 9;
 const int BR_PORT = 10;
 const int VODOM_PORT = 18;
 const int HODOM_PORT = 17;
-const int DODOM_PORT = 15;
+const int DODOMR_PORT = 15;
+const int DODOML_PORT = 21;
 
 const int INT_PORT = 7; // intake
 const int INTF_PORT = 6;
@@ -64,7 +65,7 @@ const char TIP_PORT = 'E'; // tipper
 pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
-Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT, DODOM_PORT);
+Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT, DODOMR_PORT, DODOML_PORT);
 Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTD_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT);

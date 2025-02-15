@@ -165,7 +165,6 @@ void opcontrol() {
 	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.suspend();
-	// intake.antiStall = false;
 
 	while (true) {
 		intake.intakeSortMode = 1;

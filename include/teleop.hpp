@@ -222,13 +222,13 @@ void moveLift() {
 			// }
 			break;
 		case 1:
-			if (liftcount < 50) {
+			// if (liftcount < 50) {
 				lift.target = 5000;
 				lift.hold();
-			} else {
-				lift.target = 9500;
-				lift.hold();
-			}
+			// } else {
+			// 	lift.target = 9500;
+			// 	lift.hold();
+			// }
 			break;
 		case 2:
 			lift.target = 48000;

@@ -29,10 +29,11 @@ public:
     pros::Rotation hOdom;
     pros::Rotation vOdom;
     
-    pros::Distance dOdom;
+    pros::Distance dOdomR;
+    pros::Distance dOdomL;
 
     // constructor
-    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU1_PORT, int IMU2_PORT, int HODOM_PORT, int VODOM_PORT, int DODOM_PORT) : 
+    Drivetrain (int FL_PORT, int ML_PORT, int BL_PORT, int FR_PORT, int MR_PORT, int BR_PORT, int IMU1_PORT, int IMU2_PORT, int HODOM_PORT, int VODOM_PORT, int DODOMR_PORT, int DODOML_PORT) : 
     FLMotor(FL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     MLMotor(ML_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BLMotor(BL_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
@@ -40,7 +41,7 @@ public:
     MRMotor(-MR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     BRMotor(-BR_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
     imu1(IMU1_PORT),imu2(IMU2_PORT),
-    hOdom(HODOM_PORT), vOdom(VODOM_PORT), dOdom(DODOM_PORT)
+    hOdom(HODOM_PORT), vOdom(VODOM_PORT), dOdomR(DODOMR_PORT), dOdomL(DODOML_PORT)
     {
         FLMotor.set_voltage_limit(12000);
         FLMotor.set_current_limit(2500);
@@ -94,8 +95,11 @@ public:
     }
 
     // gets distance sensor reading in mm
-    double getDistance() {
-        return (double)(dOdom.get_distance()-15);
+    double getDistanceR() {
+        return (double)(dOdomR.get_distance()-20);
+    }
+    double getDistanceL() {
+        return (double)(dOdomL.get_distance()-20);
     }
 
     int getVelocityLeft() {
@@ -162,7 +166,6 @@ public:
     }
 
     void moveVoltageLeft(int voltage) {
-        // voltage = fmin(fmax(voltage, -6000), 6000); // limits voltage to max/min
         voltage = fmin(fmax(voltage, -12000), 12000); // limits voltage to max/min
         // voltage += 1200*sign(voltage);
 
@@ -172,7 +175,6 @@ public:
     }
 
     void moveVoltageRight(int voltage) {
-        // voltage = fmin(fmax(voltage, -6000), 6000); // limits voltage to max/min
         voltage = fmin(fmax(voltage, -12000), 12000); // limits voltage to max/min
         // voltage += 1200*sign(voltage);
 

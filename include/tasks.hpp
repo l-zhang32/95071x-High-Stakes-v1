@@ -132,7 +132,7 @@ void printTask() {
 void liftTask() {
   lift.reset = false;
 	while (true) {
-    if (lift.target != 0 || lift.getPosition() > 2500) {
+    if (lift.target != 0 || lift.getPosition() > 1500) {
       lift.reset = false;
       liftPID.update(-(lift.target-lift.getPosition()));
       lift.moveVoltage(liftPID.calculateOut());
@@ -152,13 +152,23 @@ void liftTask() {
 	}
 }
 
+bool untilLFTDist(int timeout = 0) {
+  if (timeout <= 0) timeout = 9999999;
+  int time = 0;
+  while (!(intake.getIntakeDist() < 200 && intake.getIntakeDist() > 5) && time < timeout) {
+    time += 10;
+    pros::delay(10);
+  }
+  if (time < timeout) return true;
+  return false;
+}
 void intakeTask() {
   while (true) {
-    if ((intake.getVelocity() < 2 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStall) {
+    if ((fabs(intake.getVelocity()) == 0 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStall) {
       intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       pros::delay(100);
-      if ((intake.getVelocity() == 0 && intake.conveyorTarget > 0) && liftMode != 1) {
-        intake.moveVoltage(-intake.conveyorTarget*20, intake.floatingTarget*20);
+      if ((fabs(intake.getVelocity()) == 0 && intake.conveyorTarget > 0) && liftMode != 1) {
+        intake.moveVoltage(-4000, intake.floatingTarget*20);
         pros::delay(200);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
         pros::delay(100);
@@ -167,31 +177,37 @@ void intakeTask() {
     
     if (intake.conveyorTarget > 0) {
       if (intake.intakeSort && intake.intakeSortMode == 0 && (liftMode == 0 || liftMode == 2)) {
+        // if (intake.getIntakeDist() < 100 && intake.getIntakeDist() > 5) {
+        //   intake.hold();
+        //   intake.moveVoltage(0);
+        //   pros::delay(1000);
+        //   intake.coast();
+        // }
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(6000, intake.floatingTarget*20);
+            intake.moveVoltage(12000, intake.floatingTarget*20);
             intake.hold();
-            pros::delay(80);
+            untilLFTDist(1000);
             intake.moveVoltage(0, intake.floatingTarget*20);
-            pros::delay(300);
+            pros::delay(250);
             intake.coast();
             if ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200)) {
-              intake.moveVoltage(-10000, intake.floatingTarget*20);
-              pros::delay(500);
+              intake.moveVoltage(-12000, intake.floatingTarget*20);
+              pros::delay(750);
             }
           }
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(6000, intake.floatingTarget*20);
+            intake.moveVoltage(12000, intake.floatingTarget*20);
             intake.hold();
-            pros::delay(80);
+            untilLFTDist(500);
             intake.moveVoltage(0, intake.floatingTarget*20);
-            pros::delay(300);
+            pros::delay(250);
             intake.coast();
             if ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200)) {
-              intake.moveVoltage(-10000, intake.floatingTarget*20);
-              pros::delay(500);
+              intake.moveVoltage(-12000, intake.floatingTarget*20);
+              pros::delay(750);
             }
           }
         }
@@ -292,8 +308,8 @@ void odometryTask() {
       drive.reset = false;
     }
 
-		xPos+=fmax(-1, fmin(1, localLength*sin(global_polar_angle))); // adds the relative changes to the actual positions
-		yPos+=fmax(-1, fmin(1, localLength*cos(global_polar_angle)));
+		xPos+=fmax(-2, fmin(2, localLength*sin(global_polar_angle))); // adds the relative changes to the actual positions
+		yPos+=fmax(-2, fmin(2, localLength*cos(global_polar_angle)));
 		deltaX=localLength*sin(global_polar_angle); // adds the relative changes to the actual positions
 		deltaY=localLength*cos(global_polar_angle);
     deltaH = heading - drive.lastHeading;
@@ -314,6 +330,7 @@ double maxTurnSpeed = 600;
 double maxMotorSpeed = 600;
 bool driveDisabled = true;
 bool boomerAng = false;
+bool velocityControl = false;
 int driveMode = 0; // 0-both, 1-forwards, 2-backwards
 Pid odomMPID(0, 30, 0.001, 15, 2000, 6, 0, 0);
 Pid odomTPID(0, 20, 1, 200, 200, 5, 0, 0);
@@ -406,8 +423,13 @@ void driveAutoTask() {
       rightVelocity /= ratio;
     }
     if (!driveDisabled) {
-      drive.moveVoltageLeft(leftVelocity*20);
-      drive.moveVoltageRight(rightVelocity*20);
+      if (velocityControl) {
+        drive.moveVelocityLeft(leftVelocity);
+        drive.moveVelocityRight(rightVelocity);
+      } else {
+        drive.moveVoltageLeft(leftVelocity*20);
+        drive.moveVoltageRight(rightVelocity*20);
+      }
     }
 
     pros::delay(10);
@@ -430,7 +452,7 @@ pros::Task intake_task(intakeTask);
 pros::Task drive_auto_task(driveAutoTask);
 pros::Task print_task(printTask);
 
-void setPos(double x, double y, double heading = drive.getHeading()) {
+void setPos(double x = xPos, double y = yPos, double heading = drive.getHeading()) {
   drive.resetX = x;
   drive.resetY = y;
   drive.resetH = heading;
@@ -701,15 +723,36 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
 bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
-  while (!(intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && time < timeout) {
-    time += 10;
-    pros::delay(10);
+  // while (!(intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && time < timeout) {
+  //   time += 10;
+  //   pros::delay(10);
+  // }
+  if (selectedAlliance == 0 || selectedAlliance == 2) {
+    while (!(intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && time < timeout) {
+      time += 10;
+      pros::delay(10);
+    }
+  } else {
+    while (!(intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && time < timeout) {
+      time += 10;
+      pros::delay(10);
+    }
   }
 	untilKeyPress();
   if (time < timeout) return true;
-  // botMove((driveMode*2-3)*5, 300);
   return false;
 }
+// bool untilLFTDist(int timeout = 0) {
+//   if (timeout <= 0) timeout = 9999999;
+//   int time = 0;
+//   while (!(intake.getIntakeDist() < 200) && time < timeout) {
+//     time += 10;
+//     pros::delay(10);
+//   }
+// 	untilKeyPress();
+//   if (time < timeout) return true;
+//   return false;
+// }
 
 // delays until the lift is close to the target position
 bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool antiStall = false, int stallStates = 10, double t = lift.target) {
@@ -717,7 +760,7 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
   int time = 0;
   int stalledStates = 0;
   while (fabs(lift.getPosition() - lift.target) > tolerance && time < timeout) {
-    if ((lift.getVelocity() < 5) && time > 500) stalledStates++;
+    if ((lift.getVelocity() < 2) && time > 500) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
