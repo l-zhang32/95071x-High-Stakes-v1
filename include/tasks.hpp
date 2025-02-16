@@ -185,9 +185,9 @@ void intakeTask() {
         // }
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(12000, intake.floatingTarget*20);
+            intake.moveVoltage(12000, 0);
             intake.hold();
-            untilLFTDist(1000);
+            untilLFTDist(750);
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
@@ -199,9 +199,9 @@ void intakeTask() {
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(12000, intake.floatingTarget*20);
+            intake.moveVoltage(12000, 0);
             intake.hold();
-            untilLFTDist(500);
+            untilLFTDist(750);
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
@@ -214,15 +214,15 @@ void intakeTask() {
       } else if (intake.intakeSort && intake.intakeSortMode == 1) {
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(-12000, intake.floatingTarget*20);
-            pros::delay(500);
+            intake.moveVoltage(-12000, 0);
+            pros::delay(750);
             intake.coast();
           }
         }
         if (selectedAlliance == 1) {
           if (intake.getColor() > 0 && intake.getColor() < 40 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(-12000, intake.floatingTarget*20);
-            pros::delay(500);
+            intake.moveVoltage(-12000, 0);
+            pros::delay(750);
             intake.coast();
           }
         }

@@ -1325,7 +1325,7 @@ void negativeRedElimsAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(1*24+8, 3*24-9, -90);
+    setTargetPos(1*24+8, 3*24-9.5, -90);
     maxMoveSpeed = 0;
     untilTargetH(15, 750);
     intake.setTarget(600);
@@ -1333,7 +1333,7 @@ void negativeRedElimsAuton() {
     untilTargetPos(5, 1000);
     // untilDelay(500, false);
     boomerAng = true;
-    setTargetPos(1*24-6, 3*24-9, -90);
+    setTargetPos(1*24-6, 3*24-9.5, -90);
     maxMoveSpeed = 200;
     untilTargetPos(4, 1000);
     untilDelay(250, false);
@@ -1361,8 +1361,10 @@ void negativeRedElimsAuton() {
     // turn(-135, turnPID2, 500, 0, 2.5);
     botMove(10, 150);
     intake.setTarget(600);
-    botMove(-4, 100);
-    botMove(-3, 25);
+    // botMove(-4, 100);
+    // botMove(-3, 25);
+    maxMoveSpeed = 100;
+    move(-6, odomMPID, odomTPID, 1000, 0, 0.25);
     intake.intakeUp();
     untilDelay(100, true);
     intake.setTarget(600, 0);
@@ -1373,7 +1375,7 @@ void negativeRedElimsAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(3*24+2, 24-3, 90);
+    setTargetPos(3*24+2, 24-1, 90);
     maxMoveSpeed = 0;
     untilTargetH(15, 1000);
     maxMoveSpeed = 600;
@@ -1408,8 +1410,6 @@ void negativeBlueElimsPreauton() {
     drive.setHeading(180);
     driveDisabled = false;
     setPos(144-(2*24+7), 1*24-7);
-    odomMPID.setTo(movePID2);
-    odomTPID.setTo(turnPID2);
     
     maxMoveSpeed = 300;
     move(-12, movePID, turnPID, 0, 500, 0.1);
@@ -1461,7 +1461,7 @@ void negativeBlueElimsAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(144-(1*24+8), 3*24-9, 90);
+    setTargetPos(144-(1*24+8), 3*24-9.5, 90);
     maxMoveSpeed = 0;
     untilTargetH(15, 750);
     intake.setTarget(600);
@@ -1469,14 +1469,14 @@ void negativeBlueElimsAuton() {
     untilTargetPos(5, 1000);
     // untilDelay(500, false);
     boomerAng = true;
-    setTargetPos(144-(1*24-6), 3*24-9, 90);
+    setTargetPos(144-(1*24-6), 3*24-9.5, 90);
     maxMoveSpeed = 200;
     untilTargetPos(4, 1000);
     untilDelay(250, false);
 
     driveMode = 2;
     boomerAng = false;
-    setTargetPos(144-(2*24), 2*24);
+    setTargetPos(2*24, 2*24);
     maxMoveSpeed = 600;
     untilTargetPos(5, 750);
 
@@ -1494,11 +1494,13 @@ void negativeBlueElimsAuton() {
     untilTargetPos(24, 1000, true);
     intake.setTarget(600, 0);
     untilTargetPos(5, 1250);
-    // turn(-135, turnPID2, 500, 0, 2.5);
+    // turn(135, turnPID2, 500, 0, 2.5);
     botMove(10, 150);
     intake.setTarget(600);
-    botMove(-4, 100);
-    botMove(-3, 25);
+    // botMove(-4, 100);
+    // botMove(-3, 25);
+    maxMoveSpeed = 100;
+    move(-6, odomMPID, odomTPID, 1000, 0, 0.25);
     intake.intakeUp();
     untilDelay(100, true);
     intake.setTarget(600, 0);
@@ -1519,7 +1521,7 @@ void negativeBlueElimsAuton() {
     maxMoveSpeed = 300;
     untilTargetPos(5, 1000);
     intake.intakeDown();
-    setTargetPos(144-(5*24+4), 8, -90);
+    setTargetPos(144-(5*24+4), 12, -115);
     maxMoveSpeed = 600;
     untilTargetPos(24, 1000);
     doinker.doinkerDown();
