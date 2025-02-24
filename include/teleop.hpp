@@ -223,7 +223,7 @@ void moveLift() {
 			break;
 		case 1:
 			// if (liftcount < 50) {
-				lift.target = 5000;
+				lift.target = 10000;
 				lift.hold();
 			// } else {
 			// 	lift.target = 9500;
@@ -231,7 +231,7 @@ void moveLift() {
 			// }
 			break;
 		case 2:
-			lift.target = 48000;
+			lift.target = 67000;
 			lift.coast();
 			break;
 	}

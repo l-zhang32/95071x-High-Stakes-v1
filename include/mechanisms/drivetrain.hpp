@@ -18,9 +18,11 @@ public:
     double lastHOdom = 0;
     double lastVOdom = 0;
 
-    bool reset = false;
+    bool updateX = false;
     double resetX = 0;
+    bool updateY = false;
     double resetY = 0;
+    bool updateH = false;
     double resetH = 0;
 
     pros::IMU imu1;

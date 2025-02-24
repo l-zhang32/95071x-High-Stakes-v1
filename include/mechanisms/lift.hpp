@@ -15,11 +15,11 @@ public:
 
     // constructor
     Lift (int LFT_PORT, int LFTRot_PORT, int LFTO_PORT) : 
-    LFTMotor(-LFT_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
+    LFTMotor(LFT_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
     LFTRotation(LFTRot_PORT), LFTOptical(LFTO_PORT)
     {
         LFTRotation.set_position(0);
-        LFTRotation.set_reversed(true);
+        LFTRotation.set_reversed(false);
 
         LFTRotation.set_data_rate(10);
     }

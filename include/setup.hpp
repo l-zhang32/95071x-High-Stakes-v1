@@ -19,6 +19,8 @@
 #define RADIANS_DEGREE 0.01744444444 // radians/degree
 #define DRIVE_WIDTH 12
 #define K_FRICTION 0.5
+// #define TILE 23.41666
+#define TILE 24.0
 double xPos = 0;
 double yPos = 0;
 int selectedAlliance = 0;
@@ -28,37 +30,37 @@ int intakeMode = 0;
 int liftMode = 0;
 
 // ports
-const int FL_PORT = 1; // drive
-const int ML_PORT = 2;
-const int BL_PORT = 3;
-const int FR_PORT = 8;
-const int MR_PORT = 9;
-const int BR_PORT = 10;
-const int VODOM_PORT = 18;
-const int HODOM_PORT = 17;
-const int DODOMR_PORT = 15;
+const int FL_PORT = 3; // drive
+const int ML_PORT = 6;
+const int BL_PORT = 7;
+const int FR_PORT = 13;
+const int MR_PORT = 12;
+const int BR_PORT = 18;
+const int VODOM_PORT = 2;
+const int HODOM_PORT = 8;
+const int DODOMR_PORT = 9;
 const int DODOML_PORT = 21;
 
-const int INT_PORT = 7; // intake
-const int INTF_PORT = 6;
-const int INTO_PORT = 11;
-const int INTD_PORT = 14;
-const char INTP_PORT = 'H';
+const int INT_PORT = 17; // intake
+const int INTF_PORT = 16;
+const int INTO_PORT = 10;
+const int INTD_PORT = 11;
+const char INTP_PORT = 'E';
 
 const int LFT_PORT = 4; // lift
-const int LFTRot_PORT = 5;
+const int LFTRot_PORT = 14;
 const int LFTO_PORT = 30;
 
-const int IMU1_PORT = 16; // imu
-const int IMU2_PORT = 20; // imu
+const int IMU1_PORT = 1; // imu
+const int IMU2_PORT = 5;
 
 const int EXP_PORT = 30; // 3 wire expander
 
 const char CLP_PORT = 'D'; // clamp
 
-const char DNK_PORT = 'G'; // doinker
+const char DNK_PORT = 'H'; // doinker
 
-const char TIP_PORT = 'E'; // tipper
+const char TIP_PORT = 'G'; // tipper
 
 
 // controller

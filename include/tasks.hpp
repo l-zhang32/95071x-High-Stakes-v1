@@ -94,7 +94,7 @@ void getPosition() {
 }
 
 void getLiftPosition() {
-  controller.print(2, 0, "%d                           ", lift.getPosition());
+  controller.print(1, 0, "%d %0f                          ", lift.getPosition(), lift.getVelocity());
 }
 
 void getIntakeColor() {
@@ -113,10 +113,10 @@ void printTask() {
 			getAverageTemperature();
 		}
 		if (printNum == 1) {
-			getMaxTemperature();
+			// getMaxTemperature();
+			getLiftPosition();
 		}
 		if (printNum == 2) {
-			// getLiftPosition();
       getPosition();
       // getIntakeColor();
       // getMotorEncoders();
@@ -134,13 +134,13 @@ void liftTask() {
 	while (true) {
     if (lift.target != 0 || lift.getPosition() > 1500) {
       lift.reset = false;
-      liftPID.update(-(lift.target-lift.getPosition()));
+      liftPID.update(lift.target-lift.getPosition());
       lift.moveVoltage(liftPID.calculateOut());
     } else if (lift.reset == true) {
-      liftPID.update(-(lift.target-lift.getPosition()));
+      liftPID.update(lift.target-lift.getPosition());
       lift.moveVoltage(liftPID.calculateOut());
     } else {
-      lift.moveVoltage(8000);
+      lift.moveVoltage(-12000);
       pros::delay(250);
       if (fabs(lift.getVelocity()) < 50) {
         lift.resetPosition(-750);
@@ -176,7 +176,8 @@ void intakeTask() {
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
     
     if (intake.conveyorTarget > 0) {
-      if (intake.intakeSort && intake.intakeSortMode == 0 && (liftMode == 0 || liftMode == 2)) {
+      // if (intake.intakeSort && intake.intakeSortMode == 0 && (liftMode == 0 || liftMode == 2)) {
+      if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
         // if (intake.getIntakeDist() < 100 && intake.getIntakeDist() > 5) {
         //   intake.hold();
         //   intake.moveVoltage(0);
@@ -211,21 +212,21 @@ void intakeTask() {
             }
           }
         }
-      } else if (intake.intakeSort && intake.intakeSortMode == 1) {
-        if (selectedAlliance == 0) {
-          if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(-12000, 0);
-            pros::delay(750);
-            intake.coast();
-          }
-        }
-        if (selectedAlliance == 1) {
-          if (intake.getColor() > 0 && intake.getColor() < 40 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(-12000, 0);
-            pros::delay(750);
-            intake.coast();
-          }
-        }
+      // } else if (intake.intakeSort && intake.intakeSortMode == 1) {
+      //   if (selectedAlliance == 0) {
+      //     if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
+      //       intake.moveVoltage(-12000, 0);
+      //       pros::delay(750);
+      //       intake.coast();
+      //     }
+      //   }
+      //   if (selectedAlliance == 1) {
+      //     if (intake.getColor() > 0 && intake.getColor() < 40 && intake.INTOpt.get_proximity() > 100) {
+      //       intake.moveVoltage(-12000, 0);
+      //       pros::delay(750);
+      //       intake.coast();
+      //     }
+      //   }
       }
     }
 
@@ -299,13 +300,19 @@ void odometryTask() {
 		float global_polar_angle = localHeading - (heading + drive.lastHeading)/2;
 
     // recallibrate position
-    if (drive.reset) {
+    if (drive.resetX) {
       xPos = drive.resetX;
+      drive.resetX = false;
+    }
+    if (drive.resetY) {
       yPos = drive.resetY;
+      drive.resetY = false;
+    }
+    if (drive.resetH) {
       drive.setHeading(drive.resetH);
       heading = (90-(drive.resetH+90)) * RADIANS_DEGREE;
       drive.lastHeading = heading;
-      drive.reset = false;
+      drive.resetH = false;
     }
 
 		xPos+=fmax(-2, fmin(2, localLength*sin(global_polar_angle))); // adds the relative changes to the actual positions
@@ -453,10 +460,18 @@ pros::Task drive_auto_task(driveAutoTask);
 pros::Task print_task(printTask);
 
 void setPos(double x = xPos, double y = yPos, double heading = drive.getHeading()) {
-  drive.resetX = x;
-  drive.resetY = y;
-  drive.resetH = heading;
-  drive.reset = true;
+  if (fabs(x-xPos) > 0.1) {
+    drive.resetX = x;
+    drive.updateX = true;
+  }
+  if (fabs(y-yPos) > 0.1) {
+    drive.resetY = y;
+    drive.updateY = true;
+  }
+  if (headingError(heading) < 0.5) {
+    drive.resetH = heading;
+    drive.updateH = true;
+  }
 
   // odom_task.suspend();
   // pros::delay(20);
