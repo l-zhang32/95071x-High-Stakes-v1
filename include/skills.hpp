@@ -120,7 +120,7 @@ void skillsAuton() {
     setTargetPos(5*TILE+8, 5*TILE-1, 0); // intake ring w1-1
     maxMoveSpeed = 600;
     untilTargetPos(8, 1500);
-	lift.target = 10000;
+	lift.target = 4500;
     intake.setTarget(600, 600);
     untilTargetPos(3, 750);
     untilDelay(250, true);
@@ -174,7 +174,7 @@ void skillsAuton() {
     untilLFTPos(500, 1000, 0, true, 25);
     drive.moveVoltageLeft(0);
     drive.moveVoltageRight(0);
-    lift.target = 11000;
+    lift.target = 11250;
     untilLFTPos(12000, 1000, 0);
     if (!(intake.getIntakeDist() < 100)) {
         intake.setTarget(600, 600); // intake ring w1-2
@@ -276,7 +276,7 @@ void skillsAuton() {
     intake.setTarget(600);
     maxMoveSpeed = 600;
     untilTargetPos(8, 1500);
-	lift.target = 10000;
+	lift.target = 4500;
     intake.setTarget(600, 600);
     untilTargetPos(3, 750);
     untilDelay(250, true);
@@ -335,7 +335,7 @@ void skillsAuton() {
     untilLFTPos(500, 1000, 0, true, 25);
     drive.moveVoltageLeft(0);
     drive.moveVoltageRight(0);
-    lift.target = 11000;
+    lift.target = 11250;
     untilLFTPos(12000, 1000, 0);
     if (!(intake.getIntakeDist() < 100)) {
         intake.setTarget(600, 600); // intake ring w2-2
