@@ -109,20 +109,17 @@ void positiveRedAuton() {
     driveMode = 2;
     boomerAng = true;
     setTargetPos(144-(2*24), 2*24+2, 15);
-    maxMoveSpeed = 450;
-    untilTargetPos(24, 750);
-    // velocityControl = true;
-    maxMoveSpeed = 200;
-    untilTargetPos(2, 1000);
-    maxTurnSpeed = 0;
-    clamp.clampDown();
     maxMoveSpeed = 300;
-    untilDelay(250, false);
+    untilClampProx(3000);
+    botMove(-5, 300);
+    clamp.clampDown();
+    // untilDelay(125, true);
     maxTurnSpeed = 600;
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
 
     intake.setTarget(600);
+    tipper.tipperUp();
     driveMode = 1;
     setTargetPos(3*24, 1*24, -135);
     maxMoveSpeed = 0;
@@ -150,7 +147,6 @@ void positiveRedAuton() {
     maxMoveSpeed = 600;
     untilTargetPos(5, 1000);
 
-    tipper.tipperUp();
     driveMode = 1;
     boomerAng = true;
     setTargetPos(144-(12), 12, 135);
@@ -467,22 +463,34 @@ void negativeRedAuton() {
     lift.target = 0;
     driveDisabled = false;
 
+    // driveMode = 2;
+    // boomerAng = true;
+    // setTargetPos(2*24, 2*24+2, -15);
+    // maxMoveSpeed = 450;
+    // untilTargetPos(24, 750);
+    // maxMoveSpeed = 200;
+    // untilTargetPos(2, 1000);
+    // maxTurnSpeed = 0;
+    // clamp.clampDown();
+    // maxMoveSpeed = 300;
+    // untilDelay(250, false);
+    // maxTurnSpeed = 600;
+    // odomMPID.setTo(movePID2);
+    // odomTPID.setTo(turnPID2);
+
     driveMode = 2;
-    boomerAng = true;
-    setTargetPos(2*24, 2*24+2, -15);
-    maxMoveSpeed = 450;
-    untilTargetPos(24, 750);
-    // velocityControl = true;
-    maxMoveSpeed = 200;
-    untilTargetPos(2, 1000);
-    maxTurnSpeed = 0;
-    clamp.clampDown();
+    boomerAng = false;
+    setTargetPos(2*24, 2*24);
     maxMoveSpeed = 300;
-    untilDelay(250, false);
+    untilTargetPos(16, 1500);
+    untilClampProx(1500);
+    clamp.clampDown();
+    botMove(-3, 600);
+    // maxMoveSpeed = 300;
+    untilDelay(250, true);
     maxTurnSpeed = 600;
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
-    // velocityControl = false;
 
     driveMode = 1;
     boomerAng = true;
@@ -758,20 +766,15 @@ void AWPRedAuton() {
 
     driveMode = 2;
     boomerAng = true;
-    setTargetPos(2*24, 2*24+2, -15);
-    maxMoveSpeed = 450;
-    untilTargetPos(24, 750);
-    // velocityControl = true;
-    maxMoveSpeed = 200;
-    untilTargetPos(2, 1000);
-    maxTurnSpeed = 0;
-    clamp.clampDown();
+    setTargetPos(2*24, 2*24+4, -15);
     maxMoveSpeed = 300;
-    untilDelay(250, false);
+    untilClampProx(3000);
+    botMove(-5, 300);
+    clamp.clampDown();
+    // untilDelay(125, true);
     maxTurnSpeed = 600;
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
-    // velocityControl = false;
 
     driveMode = 1;
     boomerAng = true;
@@ -782,9 +785,15 @@ void AWPRedAuton() {
     maxMoveSpeed = 200;
     untilTargetPos(5, 1000);
     boomerAng = true;
-    setTargetPos(1*24-6, 3*24-9.5, -90);
+    setTargetPos(1*24-6, 3*24-10.5, -90);
     maxMoveSpeed = 200;
-    untilTargetPos(4, 1000);
+    untilTargetPos(4, 1500);
+
+    // driveMode = 1;
+    // boomerAng = true;
+    // setTargetPos(1*24, 2*24, 135);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(3, 2000);
 
     driveMode = 2;
     boomerAng = false;
@@ -802,7 +811,7 @@ void AWPRedAuton() {
     intake.intakeSortMode = 0;
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(4*24, 24-2, 90);
+    setTargetPos(4*24+6, 24-2, 90);
     maxMoveSpeed = 300;
     untilTargetH(15, 1000);
     maxMoveSpeed = 600;
@@ -814,24 +823,25 @@ void AWPRedAuton() {
     untilINTHopper(1000, 0);
     intake.setTarget(0, 600);
 
-    // odomMPID.setTo(movePID);
-    // odomTPID.setTo(turnPID);
-    // move(12, odomMPID, odomTPID, 1000);
-    // intake.intakeSortMode = 1;
+    // driveMode = 1;
+    // boomerAng = false;
+    // untilDelay(500, true);
+    // setTargetPos(xPos-200, yPos);
+    // maxMoveSpeed = 0;
+    // untilTargetH(15, 1000);
+    // untilDelay(500, true);
+    // clamp.clampUp();
 
     driveMode = 2;
     boomerAng = true;
     setTargetPos(4*24, 2*24+4, 0);
     maxMoveSpeed = 0;
     untilTargetH(15, 1000);
-    maxMoveSpeed = 450;
-    untilTargetPos(24, 750);
-    maxMoveSpeed = 200;
-    untilTargetPos(4, 1000);
-    maxTurnSpeed = 0;
-    clamp.clampDown();
     maxMoveSpeed = 300;
-    untilDelay(250, false);
+    untilClampProx(3000);
+    botMove(-5, 300);
+    clamp.clampDown();
+    // untilDelay(125, true);
     maxTurnSpeed = 600;
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
@@ -846,9 +856,15 @@ void AWPRedAuton() {
     intake.setTarget(600);
     untilTargetPos(5, 2000);
 
+    // driveMode = 2;
+    // boomerAng = true;
+    // setTargetPos(4*24-3, 2*24+3, -45);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(3, 2000);
+    // // botMove(15, 450);
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(4*24-12, 2*24, -90);
+    setTargetPos(4*24, 2*24, -90);
     maxMoveSpeed = 600;
     untilTargetPos(7.5, 2000);
     botMove(15, 450);

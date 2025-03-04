@@ -6,12 +6,13 @@
 class Clamp {
 public:
     pros::ADIDigitalOut ClampPiston;
+    pros::Optical clampOptical;
 
     bool down = false;
 
     // constructor
-    Clamp (int EXP_PORT, char CLP_PORT) : 
-    ClampPiston(CLP_PORT, false)
+    Clamp (int EXP_PORT, char CLP_PORT, int CLPO_PORT) : 
+    ClampPiston(CLP_PORT, false), clampOptical(CLPO_PORT)
     {}
 
     // control
@@ -27,6 +28,10 @@ public:
         if (down) ClampPiston.set_value(false);
         else ClampPiston.set_value(true);
         down = !down;
+    }
+
+    int getProx() {
+        return clampOptical.get_proximity();
     }
 };
 

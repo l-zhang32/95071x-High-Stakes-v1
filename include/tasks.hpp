@@ -96,6 +96,9 @@ void getPosition() {
 void getLiftPosition() {
   controller.print(1, 0, "%d %0f                          ", lift.getPosition(), lift.getVelocity());
 }
+void getClampProx() {
+  controller.print(1, 0, "%d                          ", clamp.getProx());
+}
 
 void getIntakeColor() {
   controller.print(2, 0, "%2f                           ", intake.getColor());
@@ -114,7 +117,8 @@ void printTask() {
 		}
 		if (printNum == 1) {
 			// getMaxTemperature();
-			getLiftPosition();
+			// getLiftPosition();
+      getClampProx();
 		}
 		if (printNum == 2) {
       getPosition();
@@ -188,7 +192,8 @@ void intakeTask() {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(12000, 0);
             intake.hold();
-            untilLFTDist(750);
+            untilLFTDist(1000);
+            pros::delay(20);
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
@@ -202,7 +207,8 @@ void intakeTask() {
           if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(12000, 0);
             intake.hold();
-            untilLFTDist(750);
+            untilLFTDist(1000);
+            pros::delay(20);
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
@@ -802,6 +808,18 @@ bool untilDriveTilt(double angle, int timeout = 0, bool antiStall = false, int s
 	untilKeyPress();
   if (time < timeout) return true;
   // botMove((driveMode*2-3)*5, 300);
+  return false;
+}
+
+bool untilClampProx(int timeout = 0) {
+  if (timeout <= 0) timeout = 9999999;
+  int time = 0;
+  while ((clamp.getProx() < 240) && time < timeout) {
+    time += 10;
+    pros::delay(10);
+  }
+	untilKeyPress();
+  if (time < timeout) return true;
   return false;
 }
 

@@ -56,6 +56,7 @@ const int IMU2_PORT = 5;
 
 const int EXP_PORT = 30; // 3 wire expander
 
+const int CLPO_PORT = 19;
 const char CLP_PORT = 'D'; // clamp
 
 const char DNK_PORT = 'H'; // doinker
@@ -70,7 +71,7 @@ pros::Controller controller(CONTROLLER_MASTER);
 Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT, DODOMR_PORT, DODOML_PORT);
 Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTD_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
-Clamp clamp(EXP_PORT, CLP_PORT);
+Clamp clamp(EXP_PORT, CLP_PORT, CLPO_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
