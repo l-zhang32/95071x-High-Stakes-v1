@@ -201,6 +201,7 @@ void moveIntake() {
 }
 
 int liftcount = 0;
+bool liftLoad2 = false;
 void moveLift() {
     if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
 		liftMode = (liftMode + 1) % 3;
@@ -209,6 +210,9 @@ void moveLift() {
 
 	if (intake.getIntakeDist() < 200) liftcount++;
 	else liftcount = 0;
+
+	if (liftcount > 50 && intake.conveyorTarget == 0) liftLoad2 = true;
+	else if (liftcount < 50) liftLoad2 = false;
 	switch (liftMode) {
 		case 0:
 			lift.target = 0;
@@ -222,7 +226,7 @@ void moveLift() {
 			// }
 			break;
 		case 1:
-			if (liftcount < 50) {
+			if (!liftLoad2) {
 				lift.target = 6000;
 				lift.hold();
 			} else {
