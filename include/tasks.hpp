@@ -136,7 +136,7 @@ void printTask() {
 void liftTask() {
   lift.reset = false;
 	while (true) {
-    if (lift.target != 0 || lift.getPosition() > 1500) {
+    if (lift.target != 0 || lift.getPosition() > 4000) {
       lift.reset = false;
       liftPID.update(lift.target-lift.getPosition());
       lift.moveVoltage(liftPID.calculateOut());
@@ -146,8 +146,8 @@ void liftTask() {
     } else {
       lift.moveVoltage(-12000);
       pros::delay(250);
-      if (fabs(lift.getVelocity()) < 50) {
-        lift.resetPosition(-750);
+      if (fabs(lift.getVelocity()) < 50.0) {
+        lift.resetPosition(-1000);
         lift.reset = true;
       }
     }
@@ -172,8 +172,10 @@ void intakeTask() {
       intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       pros::delay(100);
       if ((fabs(intake.getVelocity()) == 0 && intake.conveyorTarget > 0) && liftMode != 1) {
-        intake.moveVoltage(-4000, intake.floatingTarget*20);
-        pros::delay(200);
+        intake.moveVoltage(-4000, -150*20);
+        pros::delay(100);
+        // intake.moveVoltage(-4000, 0);
+        pros::delay(100);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
         pros::delay(100);
       }
@@ -197,7 +199,8 @@ void intakeTask() {
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
-            if ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200)) {
+            // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
+            if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
               intake.moveVoltage(-12000, intake.floatingTarget*20);
               pros::delay(750);
             }
@@ -212,7 +215,8 @@ void intakeTask() {
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
-            if ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200)) {
+            // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
+            if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
               intake.moveVoltage(-12000, intake.floatingTarget*20);
               pros::delay(750);
             }
