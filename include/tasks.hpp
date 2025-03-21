@@ -684,7 +684,7 @@ bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, i
   int time = 0;
   int stalledStates = 0;
   while (positionError(tX, tY) > tolerance && time < timeout) {
-    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.04) && time > 500) stalledStates++;
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 500) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
@@ -703,7 +703,7 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
   int stalledStates = 0;
   if (driveMode == 0) {
     while (fmin(fabs(headingError(tX, tY)), fabs(headingError(heading(tX, tY) + 180))) > tolerance && time < timeout) {
-      if (fabs(deltaH) < 0.05 && time > 500) stalledStates++;
+      if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
       else stalledStates = 0;
       if (stalledStates > stallStates && antiStall) return false;
       time += 10;
@@ -711,7 +711,7 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
     }
   } else if (driveMode == 1) {
     while (fabs(headingError(tX, tY)) > tolerance && time < timeout) {
-      if (fabs(deltaH) < 0.05 && time > 500) stalledStates++;
+      if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
       else stalledStates = 0;
       if (stalledStates > stallStates && antiStall) return false;
       time += 10;
@@ -719,7 +719,7 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
     }
   } else if (driveMode == 2) {
     while (fabs(headingError(heading(tX, tY) + 180)) > tolerance && time < timeout) {
-      if (fabs(deltaH) < 0.05 && time > 500) stalledStates++;
+      if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
       else stalledStates = 0;
       if (stalledStates > stallStates && antiStall) return false;
       time += 10;
@@ -803,7 +803,7 @@ bool untilDriveTilt(double angle, int timeout = 0, bool antiStall = false, int s
   int time = 0;
   int stalledStates = 0;
   while (fabs(drive.imu1.get_roll()) < angle && time < timeout) {
-    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.04) && time > 500) stalledStates++;
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 500) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
