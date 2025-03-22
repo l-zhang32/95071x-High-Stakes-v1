@@ -47,7 +47,7 @@ const int INTO_PORT = 30;
 const int INTD_PORT = 30;
 const char INTP_PORT = 'E';
 
-const int LFT_PORT = 30; // lift
+const int LFT_PORT = 9; // lift
 const int LFTRot_PORT = 10;
 const int LFTO_PORT = 30;
 
@@ -76,8 +76,8 @@ Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
-Pid liftPID(0, 2, 0.075, 10, 90000, 3000, 12000, 0);
-// Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
+// Pid liftPID(0, 2, 0.00, 10, 25000, 3000, 6000, 0);
+Pid liftPID(0, 1, 0.05, 5, 20000, 5000, 8000, 0);
 Pid movePID(0, 45, 0.75, 750, 150, 7.5, 0, 0);
 Pid movePID2(0, 40, 0.5, 750, 150, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake

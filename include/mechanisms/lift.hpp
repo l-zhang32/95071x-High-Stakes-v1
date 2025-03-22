@@ -19,7 +19,9 @@ public:
     LFTRotation(LFTRot_PORT), LFTOptical(LFTO_PORT)
     {
         LFTRotation.set_position(0);
-        LFTRotation.set_reversed(false);
+        LFTRotation.set_reversed(true);
+        LFTMotor.set_voltage_limit(12000);
+        LFTMotor.set_current_limit(2500);
 
         LFTRotation.set_data_rate(10);
     }

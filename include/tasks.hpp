@@ -117,8 +117,8 @@ void printTask() {
 		}
 		if (printNum == 1) {
 			// getMaxTemperature();
-			// getLiftPosition();
-      getClampProx();
+			getLiftPosition();
+      // getClampProx();
 		}
 		if (printNum == 2) {
       getPosition();
@@ -136,21 +136,21 @@ void printTask() {
 void liftTask() {
   lift.reset = false;
 	while (true) {
-    if (lift.target != 0 || lift.getPosition() > 4000) {
+    // if (lift.target != 0 || lift.getPosition() > 4000) {
       lift.reset = false;
       liftPID.update(lift.target-lift.getPosition());
       lift.moveVoltage(liftPID.calculateOut());
-    } else if (lift.reset == true) {
-      liftPID.update(lift.target-lift.getPosition());
-      lift.moveVoltage(liftPID.calculateOut());
-    } else {
-      lift.moveVoltage(-12000);
-      pros::delay(250);
-      if (fabs(lift.getVelocity()) < 50.0) {
-        lift.resetPosition(-1000);
-        lift.reset = true;
-      }
-    }
+    // } else if (lift.reset == true) {
+    //   liftPID.update(lift.target-lift.getPosition());
+    //   lift.moveVoltage(liftPID.calculateOut());
+    // } else {
+    //   lift.moveVoltage(-12000);
+    //   pros::delay(250);
+    //   if (fabs(lift.getVelocity()) < 50.0) {
+    //     lift.resetPosition(-1000);
+    //     lift.reset = true;
+    //   }
+    // }
 
 		pros::delay(10);
 	}

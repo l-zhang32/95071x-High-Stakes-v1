@@ -69,17 +69,17 @@ void moveDoinker() {
     }
 }
 
-bool tipperDown = true;
-void moveTipper() {
-    if (controller.get_digital(DIGITAL_Y) && !YMode) {
-        tipperDown = !tipperDown;
-        if (tipperDown) {
-            tipper.tipperDown();
-        } else {
-            tipper.tipperUp();
-        }
-    }
-}
+// bool tipperDown = true;
+// void moveTipper() {
+//     if (controller.get_digital(DIGITAL_Y) && !YMode) {
+//         tipperDown = !tipperDown;
+//         if (tipperDown) {
+//             tipper.tipperDown();
+//         } else {
+//             tipper.tipperUp();
+//         }
+//     }
+// }
 
 double leftVelocity = 0;
 double rightVelocity = 0;
@@ -203,20 +203,43 @@ void moveIntake() {
 int liftcount = 0;
 bool liftLoad2 = false;
 void moveLift() {
+	/*
+	* 0- down
+	* 1- load
+	* 2- score
+	* 3- tipper prime
+	* 4- tipper
+	*/
     if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
-		liftMode = (liftMode + 1) % 3;
-		if (liftMode == 2) intakeMode = 0;
+		if (liftMode == 0) liftMode = 1;
+		else if (liftMode == 1) {
+			liftMode = 2;
+			intakeMode = 0;
+		} else if (liftMode == 2) liftMode = 0;
+		else if (liftMode == 3 || liftMode == 4) liftMode = 0;
+		// liftMode = (liftMode + 1) % 3;
+		// if (liftMode == 2) intakeMode = 0;
+	}
+    if (controller.get_digital(DIGITAL_Y) && !YMode) {
+		if (liftMode == 0) liftMode = 1;
+		else if (liftMode == 1) {
+			liftMode = 3;
+			intakeMode = 0;
+		} else if (liftMode == 2) liftMode = 3;
+		else if (liftMode == 3) liftMode = 4;
+		else if (liftMode == 4) liftMode = 0;
 	}
 
-	if (intake.getIntakeDist() < 200) liftcount++;
-	else liftcount = 0;
+	// if (intake.getIntakeDist() < 200) liftcount++;
+	// else liftcount = 0;
 
 	if (liftcount > 50 && intake.conveyorTarget == 0) liftLoad2 = true;
 	else if (liftcount < 50) liftLoad2 = false;
 	switch (liftMode) {
 		case 0:
-			lift.target = 0;
+			lift.target = 500;
 			lift.hold();
+			if ((lift.target-lift.getPosition()) < 0 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4000;
 			// if (intDistance.get_distance() > 200) {
 			// 	lift.target = 1000;
 			// 	lift.coast();
@@ -227,16 +250,30 @@ void moveLift() {
 			break;
 		case 1:
 			// if (!liftLoad2) {
-				lift.target = 4750;
-				lift.coast();
+			lift.target = 2250;
+			lift.hold();
+			if ((lift.target-lift.getPosition()) < 0 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4000;
+			else liftPID.maxLim = 8000;
 			// } else {
 			// 	lift.target = 11250;
 			// 	lift.hold();
 			// }
 			break;
 		case 2:
-			lift.target = 60000;
+			lift.target = 15000;
 			lift.coast();
+			liftPID.maxLim = 12000;
+			break;
+		case 3:
+			lift.target = 16000;
+			lift.hold();
+			if ((lift.target-lift.getPosition()) > 0 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 4000;
+			else liftPID.maxLim = 8000;
+			break;
+		case 4:
+			lift.target = 25000;
+			lift.coast();
+			liftPID.maxLim = 12000;
 			break;
 	}
 }

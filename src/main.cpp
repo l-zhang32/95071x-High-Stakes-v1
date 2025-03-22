@@ -175,7 +175,7 @@ void opcontrol() {
 		moveLift();
 		moveClamp();
 		moveDoinker();
-		moveTipper();
+		// moveTipper();
 		updateButtons();
 		// intake.intakeDown();
 
