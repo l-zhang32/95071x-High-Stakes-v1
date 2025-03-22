@@ -22,13 +22,13 @@ public:
 
     // constructor
     Intake (int INT_PORT, int INTF_PORT, int INTO_PORT, int INTD_PORT, int INTP_PORT) : 
-    INTMotor(-INT_PORT, pros::v5::MotorGears::blue, pros::v5::MotorEncoderUnits::counts), 
+    INTMotor(-INT_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
     INTFMotor(INTF_PORT, pros::v5::MotorGears::green, pros::v5::MotorEncoderUnits::counts), 
     INTOpt(INTO_PORT), INTDist(INTD_PORT), INTPiston(INTP_PORT, false)
     {
         INTOpt.set_led_pwm(100);
-        INTMotor.set_voltage_limit(12000);
-        INTMotor.set_current_limit(2500);
+        // INTMotor.set_voltage_limit(12000);
+        // INTMotor.set_current_limit(2500);
         INTFMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
     }
 
@@ -51,7 +51,7 @@ public:
     void moveVelocity(double velocity) {
         velocity = fmin(fmax(velocity, -600), 600);
 
-        INTMotor.move_velocity(velocity);
+        INTMotor.move_velocity(velocity/3);
         INTFMotor.move_velocity(velocity/3);
     }
     void moveVoltage(double voltage) {
@@ -61,7 +61,7 @@ public:
         INTFMotor.move_voltage(voltage);
     }
     void moveVelocity(double cVelocity, double fVelocity) {
-        cVelocity = fmin(fmax(cVelocity, -600), 600);
+        cVelocity = fmin(fmax(cVelocity, -200), 200);
         fVelocity = fmin(fmax(fVelocity, -200), 200);
 
         INTMotor.move_velocity(cVelocity);

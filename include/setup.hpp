@@ -30,33 +30,33 @@ int intakeMode = 0;
 int liftMode = 0;
 
 // ports
-const int FL_PORT = 3; // drive
-const int ML_PORT = 6;
-const int BL_PORT = 7;
-const int FR_PORT = 13;
-const int MR_PORT = 12;
-const int BR_PORT = 18;
-const int VODOM_PORT = 2;
-const int HODOM_PORT = 8;
-const int DODOMR_PORT = 9;
-const int DODOML_PORT = 21;
+const int FL_PORT = 30; // drive
+const int ML_PORT = 30;
+const int BL_PORT = 30;
+const int FR_PORT = 30;
+const int MR_PORT = 30;
+const int BR_PORT = 30;
+const int VODOM_PORT = 30;
+const int HODOM_PORT = 30;
+const int DODOMR_PORT = 30;
+const int DODOML_PORT = 30;
 
-const int INT_PORT = 17; // intake
-const int INTF_PORT = 16;
-const int INTO_PORT = 10;
-const int INTD_PORT = 11;
+const int INTC_PORT = 7; // intake
+const int INTF_PORT = 8;
+const int INTO_PORT = 30;
+const int INTD_PORT = 30;
 const char INTP_PORT = 'E';
 
-const int LFT_PORT = 4; // lift
-const int LFTRot_PORT = 14;
+const int LFT_PORT = 30; // lift
+const int LFTRot_PORT = 10;
 const int LFTO_PORT = 30;
 
-const int IMU1_PORT = 1; // imu
-const int IMU2_PORT = 5;
+const int IMU1_PORT = 30; // imu
+const int IMU2_PORT = 30;
 
 const int EXP_PORT = 30; // 3 wire expander
 
-const int CLPO_PORT = 19;
+const int CLPO_PORT = 30;
 const char CLP_PORT = 'D'; // clamp
 
 const char DNK_PORT = 'H'; // doinker
@@ -69,7 +69,7 @@ pros::Controller controller(CONTROLLER_MASTER);
 
 // mechanisms
 Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT, IMU2_PORT, HODOM_PORT, VODOM_PORT, DODOMR_PORT, DODOML_PORT);
-Intake intake(INT_PORT, INTF_PORT, INTO_PORT, INTD_PORT, INTP_PORT);
+Intake intake(INTC_PORT, INTF_PORT, INTO_PORT, INTD_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT, LFTO_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT, CLPO_PORT);
 Doinker doinker(EXP_PORT, DNK_PORT);
