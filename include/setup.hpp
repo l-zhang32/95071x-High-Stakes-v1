@@ -30,11 +30,11 @@ int intakeMode = 0;
 int liftMode = 0;
 
 // ports
-const int FL_PORT = 30; // drive
-const int ML_PORT = 30;
+const int FL_PORT = 13; // drive
+const int ML_PORT = 4;
 const int BL_PORT = 30;
-const int FR_PORT = 30;
-const int MR_PORT = 30;
+const int FR_PORT = 11;
+const int MR_PORT = 19;
 const int BR_PORT = 30;
 const int VODOM_PORT = 30;
 const int HODOM_PORT = 30;

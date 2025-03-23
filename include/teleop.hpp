@@ -213,7 +213,7 @@ void moveLift() {
     if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
 		if (liftMode == 0) liftMode = 1;
 		else if (liftMode == 1) {
-			liftMode = 2;
+			liftMode = 3;
 			intakeMode = 0;
 		} else if (liftMode == 2) liftMode = 0;
 		else if (liftMode == 3 || liftMode == 4) liftMode = 0;
@@ -250,7 +250,7 @@ void moveLift() {
 			break;
 		case 1:
 			// if (!liftLoad2) {
-			lift.target = 2250;
+			lift.target = 1750;
 			lift.hold();
 			if ((lift.target-lift.getPosition()) < 0 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4000;
 			else liftPID.maxLim = 8000;
@@ -260,12 +260,12 @@ void moveLift() {
 			// }
 			break;
 		case 2:
-			lift.target = 15000;
+			lift.target = 15500;
 			lift.coast();
 			liftPID.maxLim = 12000;
 			break;
 		case 3:
-			lift.target = 16000;
+			lift.target = 15500;
 			lift.hold();
 			if ((lift.target-lift.getPosition()) > 0 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 4000;
 			else liftPID.maxLim = 8000;
