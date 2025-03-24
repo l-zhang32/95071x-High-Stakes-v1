@@ -78,6 +78,7 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 // pid
 Pid liftPID(0, 2, 0.075, 10, 90000, 3000, 12000, 0);
 // Pid liftPID(0, 1.5, 0, 10, 100000, 2000, 12000, 0);
+Pid noPID(0, 0, 0, 0, 0, 0, 0, 0);
 Pid movePID(0, 45, 0.75, 750, 150, 7.5, 0, 0);
 Pid movePID2(0, 40, 0.5, 750, 150, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake

@@ -196,7 +196,7 @@ void intakeTask() {
             intake.hold();
             untilLFTDist(1000);
             pros::delay(30);
-            intake.moveVoltage(0, intake.floatingTarget*20);
+            intake.moveVoltage(-3000, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
             // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
@@ -212,7 +212,7 @@ void intakeTask() {
             intake.hold();
             untilLFTDist(1000);
             pros::delay(30);
-            intake.moveVoltage(0, intake.floatingTarget*20);
+            intake.moveVoltage(-3000, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
             // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
@@ -497,10 +497,12 @@ void setPos(double x = xPos, double y = yPos, double heading = drive.getHeading(
 
 void untilKeyPress() {
 	// drive_auto_task.suspend();
-	// drive.stop();
-	// while (!controller.get_digital_new_press(DIGITAL_A)) {
-	// 	pros::delay(10);
-	// }
+  driveDisabled = true;
+	drive.stop();
+	while (!controller.get_digital_new_press(DIGITAL_A)) {
+		pros::delay(10);
+	}
+  driveDisabled = false;
 	// drive_auto_task.resume();
 }
 
@@ -542,7 +544,7 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
     // controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionV()*2*M_PI/360), target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
   }
   drive.stop();
-	untilKeyPress();
+	// untilKeyPress();
   driveDisabled = false;
   if (timeout > 0) return true;
   print_task.resume();
@@ -575,7 +577,7 @@ bool turn(double target, Pid tPID = odomTPID, int timeout = 0, double extraTime 
     extraTime -= 10;
   }
   drive.stop();
-	untilKeyPress();
+	// untilKeyPress();
   driveDisabled = false;
   if (timeout > 0) return true;
   return false;
@@ -617,7 +619,7 @@ bool swerve(double tX, double tY, Pid tPID = swervePID, int timeout = 0, double 
     extraTime -= 10;
   }
   drive.stop();
-	untilKeyPress();
+	// untilKeyPress();
   driveDisabled = false;
   if (timeout > 0) return true;
   return false;
@@ -659,7 +661,7 @@ bool swerve(double target, Pid tPID = swervePID, int timeout = 0, double extraTi
     extraTime -= 10;
   }
   drive.stop();
-	untilKeyPress();
+	// untilKeyPress();
   driveDisabled = false;
   if (timeout > 0) return true;
   return false;
@@ -690,7 +692,7 @@ bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, i
     time += 10;
     pros::delay(10);
   }
-	untilKeyPress();
+	// untilKeyPress();
   if (time < timeout) return true;
   // botMove((driveMode*2-3)*5, 300);
   return false;
@@ -727,23 +729,11 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
     }
   }
   pros::delay(extraTime);
-  untilKeyPress();
+  // untilKeyPress();
   if (timeout > 0) return true;
   return false;
 }
 
-// bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
-//   if (timeout <= 0) timeout = 9999999;
-//   int time = 0;
-//   while (!(intake.INTOpt.get_proximity() > 100 && intake.INTOpt.get_proximity() != 0) && ((color == 0 && intake.getColor() > 0 && intake.getColor() < 30) || (color == 1 && intake.getColor() > 210 && intake.getColor() < 240)) && time < timeout) {
-//     time += 10;
-//     pros::delay(10);
-//   }
-// 	untilKeyPress();
-//   if (time < timeout) return true;
-//   // botMove((driveMode*2-3)*5, 300);
-//   return false;
-// }
 // delays until the robot detects a ring on the intake(using the optical sensor)
 bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
   if (timeout <= 0) timeout = 9999999;
@@ -763,21 +753,10 @@ bool untilINTHopper(int timeout = 0, int color = selectedAlliance) {
       pros::delay(10);
     }
   }
-	untilKeyPress();
+	// untilKeyPress();
   if (time < timeout) return true;
   return false;
 }
-// bool untilLFTDist(int timeout = 0) {
-//   if (timeout <= 0) timeout = 9999999;
-//   int time = 0;
-//   while (!(intake.getIntakeDist() < 200) && time < timeout) {
-//     time += 10;
-//     pros::delay(10);
-//   }
-// 	untilKeyPress();
-//   if (time < timeout) return true;
-//   return false;
-// }
 
 // delays until the lift is close to the target position
 bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool antiStall = false, int stallStates = 10, double t = lift.target) {
@@ -791,7 +770,7 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
     time += 10;
     pros::delay(10);
   }
-	untilKeyPress();
+	// untilKeyPress();
   if (time < timeout) return true;
   // botMove((driveMode*2-3)*5, 300);
   return false;
@@ -809,7 +788,7 @@ bool untilDriveTilt(double angle, int timeout = 0, bool antiStall = false, int s
     time += 10;
     pros::delay(10);
   }
-	untilKeyPress();
+	// untilKeyPress();
   if (time < timeout) return true;
   // botMove((driveMode*2-3)*5, 300);
   return false;
@@ -822,7 +801,7 @@ bool untilClampProx(int timeout = 0) {
     time += 10;
     pros::delay(10);
   }
-	untilKeyPress();
+	// untilKeyPress();
   if (time < timeout) return true;
   return false;
 }
