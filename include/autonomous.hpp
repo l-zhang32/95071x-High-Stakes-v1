@@ -11,32 +11,68 @@ void testAuton() {
     drive.stop();
     drive.hold();
     drive.setHeading(0);
-    setPos(0, 0);
+    // setPos(0, 0);
+    setPos(4*TILE-7, 1*TILE-7, 180);
     boomerAng = false;
     driveDisabled = false;
     driveMode = 1;
     maxTurnSpeed = 600;
 
-    tipper.tipperUp();
-    driveMode = 1;
-    maxMoveSpeed = 300;
-    intake.setTarget(600, 0);
-    intake.intakeUp();
-    untilDelay(250, true);
-    setTargetPos(xPos, yPos+200);
-    maxMoveSpeed = 150;
-    untilTargetPos(100, 1000, true);
-    intake.intakeDown();
+
+    untilKeyPress();
+    driveMode = 2;
+    boomerAng = false; // score alliance stake
+    setTargetPos(3*TILE, 0, 0);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 1500, 250);
+    maxMoveSpeed = 450;
+    untilTargetPos(0, 3000, true, 10);
+    driveDisabled = true;
+    drive.coast();
+    drive.moveVoltageLeft(0);
+    drive.moveVoltageRight(-9000);
+    pros::delay(250);
+    drive.moveVoltageLeft(-9000);
+    drive.moveVoltageRight(0);
+    pros::delay(500);
+    maxMoveSpeed = 600;
+    minMoveSpeed = 300;
+    move(1, movePID3, turnPID, 500, 0, 0.05);
+    setTargetPos(3*TILE, 0, 0);
+    // setTargetPos(xPos, yPos-200, 0);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 1000, true, 10);
+    minMoveSpeed = 0;
+    driveDisabled = true;
     intake.setTarget(600);
     untilDelay(750, true);
-    botMove(-8, 100);
-    intake.setTarget(600, 0);
-    setTargetPos(xPos, yPos+200);
-    maxMoveSpeed = 450;
-    untilTargetPos(100, 500, true);
-    intake.setTarget(600);
-    untilDelay(250, true);
-    botMove(-10, 100);
+    intake.setTarget(-300, 0);
+    botMove(9, 450);
+    intake.setTarget(0);
+    driveDisabled = false;
+
+
+
+    // tipper.tipperUp();
+    // driveMode = 1;
+    // maxMoveSpeed = 300;
+    // intake.setTarget(600, 0);
+    // intake.intakeUp();
+    // untilDelay(250, true);
+    // setTargetPos(xPos, yPos+200);
+    // maxMoveSpeed = 150;
+    // untilTargetPos(100, 1000, true);
+    // intake.intakeDown();
+    // intake.setTarget(600);
+    // untilDelay(750, true);
+    // botMove(-8, 100);
+    // intake.setTarget(600, 0);
+    // setTargetPos(xPos, yPos+200);
+    // maxMoveSpeed = 450;
+    // untilTargetPos(100, 500, true);
+    // intake.setTarget(600);
+    // untilDelay(250, true);
+    // botMove(-10, 100);
 
     // turn(5, turnPID, 0, 1000, 0.1);
     // turn(9, turnPID, 0, 1000, 0.1);
