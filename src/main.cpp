@@ -165,6 +165,7 @@ void opcontrol() {
 	intake_task.resume();
 	print_task.resume();
 	drive_auto_task.suspend();
+	tipper.tipperDown();
 
 	while (true) {
 		intake.intakeSortMode = 1;

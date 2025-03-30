@@ -198,7 +198,7 @@ void intakeTask() {
             untilLFTDist(300);
             pros::delay(20);
             intake.moveVoltage(0, intake.floatingTarget*20/2);
-            pros::delay(300);
+            pros::delay(400);
             intake.coast();
             // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
             if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
@@ -215,7 +215,7 @@ void intakeTask() {
             untilLFTDist(300);
             pros::delay(20);
             intake.moveVoltage(0, intake.floatingTarget*20/2);
-            pros::delay(300);
+            pros::delay(400);
             intake.coast();
             // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
             if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
@@ -519,6 +519,7 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
   mPID.resetID();
   tPID.resetID();
   mPID.maxLim = maxMoveSpeed;
+  mPID.minLim = minMoveSpeed;
   tPID.maxLim = maxTurnSpeed;
   if (timeout <= 0) timeout = 9999999;
   // while (fabs(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH) > tolerance && timeout > 0) {
