@@ -358,10 +358,30 @@ double targetY = 0;
 double targetH = 0;
 double chainX = 0;
 double chainY = 0;
-void setTargetPos(double x, double y, double h = targetH) {
+void setTargetPos(double x, double y) {
+  targetX = x;
+  targetY = y;
+  targetH = M_PI/2-heading(x, y)*RADIANS_DEGREE;
+  chainX = x;
+  chainY = y;
+  odomMPID.resetID();
+  odomTPID.resetID();
+  pros::delay(10);
+}
+void setTargetPos(double x, double y, double h) {
   targetX = x;
   targetY = y;
   targetH = M_PI/2-h*RADIANS_DEGREE;
+  chainX = x;
+  chainY = y;
+  odomMPID.resetID();
+  odomTPID.resetID();
+  pros::delay(10);
+}
+void setTargetPos(double x, double y, double tx, double ty) {
+  targetX = x;
+  targetY = y;
+  targetH = M_PI/2-(heading(tx-x+xPos, ty-y+yPos))*RADIANS_DEGREE;
   chainX = x;
   chainY = y;
   odomMPID.resetID();

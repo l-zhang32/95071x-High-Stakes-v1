@@ -10,6 +10,9 @@ void skillsPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(4*TILE-7, 1*TILE-7);
     
     driveMode = 1;
@@ -31,7 +34,8 @@ void skillsPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     selectedAlliance = 2;
 }
@@ -40,8 +44,13 @@ void skillsMacro() {
     selectedAlliance = 0;
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
+    odomMPID.setTo(movePID);
+    odomTPID.setTo(turnPID);
     lift.hold();
 
     driveDisabled = true;
@@ -78,8 +87,13 @@ void skillsAuton() {
     selectedAlliance = 0;
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
+    odomMPID.setTo(movePID);
+    odomTPID.setTo(turnPID);
     lift.hold();
 
     // score close alliance stake
@@ -735,7 +749,8 @@ void skillsAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);

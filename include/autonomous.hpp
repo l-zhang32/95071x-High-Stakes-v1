@@ -16,6 +16,7 @@ void testAuton() {
     boomerAng = false;
     driveDisabled = false;
     driveMode = 1;
+    maxMoveSpeed = 600;
     maxTurnSpeed = 600;
     double horzDist = 47.5;
     
@@ -86,7 +87,8 @@ void testAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend(); 
     drive.stop();
     pros::delay(500);
@@ -223,6 +225,9 @@ void positiveRedPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
@@ -236,13 +241,17 @@ void positiveRedPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void positiveRedAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -365,7 +374,8 @@ void positiveRedAuton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -380,6 +390,9 @@ void positiveBluePreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(2*24+7, 1*24-7);
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
@@ -395,7 +408,8 @@ void positiveBluePreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
@@ -530,6 +544,9 @@ void positiveBlueAuton() {
 void positiveBlueAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -615,7 +632,8 @@ void positiveBlueAuton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -630,6 +648,9 @@ void negativeRedPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(2*24+7, 1*24-7);
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
@@ -645,13 +666,17 @@ void negativeRedPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void negativeRedAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -827,7 +852,8 @@ void negativeRedAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -842,6 +868,9 @@ void negativeBluePreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
@@ -855,13 +884,17 @@ void negativeBluePreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void negativeBlueAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -1021,7 +1054,8 @@ void negativeBlueAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -1036,6 +1070,9 @@ void AWPRedPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(2*24+7, 1*24-7);
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
@@ -1051,13 +1088,17 @@ void AWPRedPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void AWPRedAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -1259,7 +1300,8 @@ void AWPRedAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -1274,6 +1316,9 @@ void AWPBluePreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
@@ -1287,13 +1332,17 @@ void AWPBluePreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void AWPBlueAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -1422,7 +1471,8 @@ void AWPBlueAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -1437,6 +1487,9 @@ void positiveRedElimsPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(4*24-7, 1*24-7);
 
     lift.target = 60000;
@@ -1457,7 +1510,8 @@ void positiveRedElimsPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
@@ -1606,6 +1660,9 @@ void positiveRedElimsAuton() {
 void positiveRedElimsAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
 
@@ -1794,7 +1851,8 @@ void positiveRedElimsAuton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -1809,6 +1867,9 @@ void positiveBlueElimsPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(144-(4*24-7), 1*24-7);
 
     lift.target = 60000;
@@ -1829,13 +1890,17 @@ void positiveBlueElimsPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void positiveBlueElimsAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
 
@@ -2010,7 +2075,8 @@ void positiveBlueElimsAuton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -2025,9 +2091,10 @@ void negativeRedElimsPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(2*24+7, 1*24-7);
-    odomMPID.setTo(movePID2);
-    odomTPID.setTo(turnPID2);
     
     maxMoveSpeed = 300;
     move(-12, movePID, turnPID, 0, 500, 0.1);
@@ -2047,6 +2114,9 @@ void negativeRedElimsPreauton() {
 void negativeRedElimsAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -2168,7 +2238,8 @@ void negativeRedElimsAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
@@ -2183,6 +2254,9 @@ void negativeBlueElimsPreauton() {
     drive.hold();
     drive.setHeading(180);
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     setPos(144-(2*24+7), 1*24-7);
     
     maxMoveSpeed = 300;
@@ -2196,13 +2270,17 @@ void negativeBlueElimsPreauton() {
     
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
 }
 
 void negativeBlueElimsAuton() {
     double start = pros::millis();
     driveDisabled = false;
+    driveMode = 0;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     drive.stop();
     drive.hold();
     odomMPID.setTo(movePID);
@@ -2324,7 +2402,8 @@ void negativeBlueElimsAuton() {
 
     driveDisabled = true;
     driveMode = 0;
-    maxMoveSpeed = 450;
+    maxMoveSpeed = 600;
+    maxTurnSpeed = 600;
     print_task.suspend();
     drive.stop();
     pros::delay(500);
