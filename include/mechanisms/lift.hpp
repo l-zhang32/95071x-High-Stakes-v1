@@ -20,8 +20,8 @@ public:
     {
         LFTRotation.set_position(0);
         LFTRotation.set_reversed(true);
-        LFTMotor.set_voltage_limit(12000);
-        LFTMotor.set_current_limit(2500);
+        LFTMotor.set_voltage_limit(20000);
+        // LFTMotor.set_current_limit(2500);
 
         LFTRotation.set_data_rate(10);
     }
@@ -55,7 +55,7 @@ public:
         LFTMotor.move_voltage(velocity);
     }
     void moveVoltage(double voltage) {
-        voltage = fmin(fmax(voltage, -12000), 12000);
+        voltage = fmin(fmax(voltage, -20000), 20000);
 
         LFTMotor.move_voltage(voltage);
     }

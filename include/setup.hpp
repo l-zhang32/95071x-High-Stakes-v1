@@ -29,26 +29,35 @@ int selectedAuton = 0;
 int intakeMode = 0;
 int liftMode = 0;
 
-// ports
-const int FL_PORT = 13; // drive
+/* const int FL_PORT = 13; // drive
 const int ML_PORT = 4;
 const int BL_PORT = 30;
 const int FR_PORT = 11;
 const int MR_PORT = 19;
-const int BR_PORT = 30;
+const int BR_PORT = 30; */
+
+// New Bot Drive Ports
+const int ML_PORT = 17;
+const int BL_PORT = 19;
+const int FL_PORT = 20;
+const int MR_PORT = 8;
+const int FR_PORT = 7;
+const int BR_PORT = 10;
+
+
 const int VODOM_PORT = 30;
 const int HODOM_PORT = 30;
 const int DODOMR_PORT = 30;
 const int DODOML_PORT = 30;
 
-const int INTC_PORT = 7; // intake
-const int INTF_PORT = 8;
+const int INTC_PORT = 18; // intake
+const int INTF_PORT = 16;
 const int INTO_PORT = 30;
 const int INTD_PORT = 30;
 const char INTP_PORT = 'E';
 
-const int LFT_PORT = 9; // lift
-const int LFTRot_PORT = 10;
+const int LFT_PORT = 6; // lift
+const int LFTRot_PORT = 15;
 const int LFTO_PORT = 30;
 
 const int IMU1_PORT = 30; // imu

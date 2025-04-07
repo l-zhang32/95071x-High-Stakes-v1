@@ -221,7 +221,7 @@ void moveLift() {
 		// if (liftMode == 2) intakeMode = 0;
 	}
     if (controller.get_digital(DIGITAL_Y) && !YMode) {
-		if (liftMode == 0) liftMode = 1;
+		if (liftMode == 0) liftMode = 2;
 		else if (liftMode == 1) {
 			liftMode = 3;
 			intakeMode = 0;
