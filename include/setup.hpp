@@ -66,7 +66,7 @@ const int IMU2_PORT = 30;
 const int EXP_PORT = 30; // 3 wire expander
 
 const int CLPO_PORT = 30;
-const char CLP_PORT = 'D'; // clamp
+const char CLP_PORT = 'B'; // clamp
 
 const char DNK_PORT = 'H'; // doinker
 
@@ -85,8 +85,8 @@ Doinker doinker(EXP_PORT, DNK_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
-// Pid liftPID(0, 2, 0.00, 10, 25000, 3000, 6000, 0);
-Pid liftPID(0, 1, 0.05, 5, 20000, 5000, 8000, 0);
+// Pid liftPID(0, 1, 0.05, 5, 20000, 5000, 8000, 0);
+Pid liftPID(0, 2, 0.05, 10, 10000, 2500, 12000, 0);
 Pid movePID(0, 45, 0.75, 750, 150, 7.5, 0, 0);
 Pid movePID2(0, 40, 0.5, 750, 150, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake
