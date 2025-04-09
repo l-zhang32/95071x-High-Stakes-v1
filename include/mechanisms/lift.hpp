@@ -50,9 +50,9 @@ public:
 
     // control
     void moveVelocity(double velocity) {
-        velocity = fmin(fmax(velocity, -200), 200);
+        velocity = fmin(fmax(velocity, -100), 100);
 
-        LFTMotor.move_voltage(velocity);
+        LFTMotor.move_velocity(velocity);
     }
     void moveVoltage(double voltage) {
         voltage = fmin(fmax(voltage, -20000), 20000);

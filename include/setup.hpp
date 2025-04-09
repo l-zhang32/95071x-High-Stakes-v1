@@ -37,30 +37,30 @@ const int MR_PORT = 19;
 const int BR_PORT = 30; */
 
 // New Bot Drive Ports
-const int ML_PORT = 17;
-const int BL_PORT = 19;
-const int FL_PORT = 20;
-const int MR_PORT = 8;
+const int FL_PORT = 19;
+const int ML_PORT = 16;
+const int BL_PORT = 18;
 const int FR_PORT = 7;
+const int MR_PORT = 8;
 const int BR_PORT = 10;
 
 
 const int VODOM_PORT = 30;
-const int HODOM_PORT = 30;
+const int HODOM_PORT = 5;
 const int DODOMR_PORT = 30;
 const int DODOML_PORT = 30;
 
-const int INTC_PORT = 18; // intake
-const int INTF_PORT = 16;
-const int INTO_PORT = 30;
+const int INTC_PORT = 17; // intake
+const int INTF_PORT = 15;
+const int INTO_PORT = 13;
 const int INTD_PORT = 30;
 const char INTP_PORT = 'E';
 
 const int LFT_PORT = 6; // lift
-const int LFTRot_PORT = 15;
+const int LFTRot_PORT = 14;
 const int LFTO_PORT = 30;
 
-const int IMU1_PORT = 30; // imu
+const int IMU1_PORT = 20; // imu
 const int IMU2_PORT = 30;
 
 const int EXP_PORT = 30; // 3 wire expander
@@ -86,7 +86,9 @@ Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
 // Pid liftPID(0, 1, 0.05, 5, 20000, 5000, 8000, 0);
-Pid liftPID(0, 2, 0.05, 10, 10000, 2500, 12000, 0);
+Pid noPID(0, 0, 0, 0, 0, 0, 0, 0);
+// Pid liftPID(0, 1.5, 0.1, 10, 8000, 2000, 12000, 0);
+Pid liftPID(0, 0.0075, 0.00005, 0.004, 9000, 2000, 100, 0);
 Pid movePID(0, 45, 0.75, 750, 150, 7.5, 0, 0);
 Pid movePID2(0, 40, 0.5, 750, 150, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake

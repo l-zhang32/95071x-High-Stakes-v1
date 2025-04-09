@@ -239,34 +239,37 @@ void moveLift() {
 		case 0:
 			lift.target = 500;
 			lift.hold();
-			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4500;
-			else liftPID.maxLim = 12000;
+			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4500;
+			// else liftPID.maxLim = 12000;
+			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 40;
+			else liftPID.maxLim = 100;
+			tipper.tipperDown();
 			break;
 		case 1:
 			lift.target = 2250;
 			lift.hold();
-			// liftPID.maxLim = 12000;
-			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -15000) liftPID.maxLim = 4500;
-			else liftPID.maxLim = 12000;
+			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 30;
+			else liftPID.maxLim = 600;
+			tipper.tipperDown();
 			break;
 		case 2:
 			lift.target = 16500;
 			lift.hold();
-			liftPID.maxLim = 12000;
-			// liftPID.maxLim = 12000;
+			liftPID.maxLim = 100;
+			tipper.tipperDown();
 			break;
 		case 3:
 			lift.target = 15500;
 			lift.hold();
-			liftPID.maxLim = 12000;
-			if ((lift.target-lift.getPosition()) > -5000 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 4500;
-			else liftPID.maxLim = 12000;
+			if ((lift.target-lift.getPosition()) > -5000 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 40;
+			else liftPID.maxLim = 100;
+			tipper.tipperDown();
 			break;
 		case 4:
 			lift.target = 25000;
 			lift.coast();
-			liftPID.maxLim = 12000;
-			// liftPID.maxLim = 12000;
+			liftPID.maxLim = 100;
+			tipper.tipperUp();
 			break;
 	}
 }

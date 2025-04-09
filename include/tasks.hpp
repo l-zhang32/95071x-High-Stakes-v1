@@ -138,11 +138,17 @@ void liftTask() {
 	while (true) {
     if (lift.target > 1000 || lift.getPosition() > 1000) {
       lift.reset = false;
-      liftPID.update(lift.target-lift.getPosition());
-      lift.moveVoltage(liftPID.calculateOut());
+      if (fabs(lift.target-lift.getPosition()) > 50) {
+        liftPID.update(lift.target-lift.getPosition());
+        // lift.moveVoltage(liftPID.calculateOut());
+        lift.moveVelocity(liftPID.calculateOut());
+      } else lift.moveVoltage(0);
     } else if (lift.reset == true) {
-      liftPID.update(lift.target-lift.getPosition());
-      lift.moveVoltage(liftPID.calculateOut());
+      if (fabs(lift.target-lift.getPosition()) > 50) {
+        liftPID.update(lift.target-lift.getPosition());
+        // lift.moveVoltage(liftPID.calculateOut());
+        lift.moveVelocity(liftPID.calculateOut());
+      } else lift.moveVoltage(0);
     } else {
       lift.moveVoltage(-4500);
       pros::delay(250);
@@ -173,23 +179,16 @@ void intakeTask() {
       pros::delay(100);
       if ((fabs(intake.getVelocity()) == 0 && intake.conveyorTarget > 0) && liftMode != 1) {
         intake.moveVoltage(-4000, -150*20);
-        pros::delay(100);
+        pros::delay(250);
         // intake.moveVoltage(-4000, 0);
-        pros::delay(100);
+        // pros::delay(100);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
         pros::delay(100);
       }
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
     
     if (intake.conveyorTarget > 0) {
-      // if (intake.intakeSort && intake.intakeSortMode == 0 && (liftMode == 0 || liftMode == 2)) {
-      if (intake.intakeSort && (liftMode == 0 || liftMode == 2)) {
-        // if (intake.getIntakeDist() < 100 && intake.getIntakeDist() > 5) {
-        //   intake.hold();
-        //   intake.moveVoltage(0);
-        //   pros::delay(1000);
-        //   intake.coast();
-        // }
+      if (intake.intakeSort && (liftMode != 1)) {
         if (selectedAlliance == 0) {
           if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(12000, 0);
@@ -199,7 +198,6 @@ void intakeTask() {
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
-            // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
             if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
               intake.moveVoltage(-12000, intake.floatingTarget*20);
               pros::delay(750);
@@ -215,28 +213,12 @@ void intakeTask() {
             intake.moveVoltage(0, intake.floatingTarget*20);
             pros::delay(250);
             intake.coast();
-            // if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && ((intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) || (intake.getIntakeDist() < 200))) {
             if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
               intake.moveVoltage(-12000, intake.floatingTarget*20);
               pros::delay(750);
             }
           }
         }
-      // } else if (intake.intakeSort && intake.intakeSortMode == 1) {
-      //   if (selectedAlliance == 0) {
-      //     if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-      //       intake.moveVoltage(-12000, 0);
-      //       pros::delay(750);
-      //       intake.coast();
-      //     }
-      //   }
-      //   if (selectedAlliance == 1) {
-      //     if (intake.getColor() > 0 && intake.getColor() < 40 && intake.INTOpt.get_proximity() > 100) {
-      //       intake.moveVoltage(-12000, 0);
-      //       pros::delay(750);
-      //       intake.coast();
-      //     }
-      //   }
       }
     }
 
@@ -356,10 +338,30 @@ double targetY = 0;
 double targetH = 0;
 double chainX = 0;
 double chainY = 0;
-void setTargetPos(double x, double y, double h = targetH) {
+void setTargetPos(double x, double y) {
+  targetX = x;
+  targetY = y;
+  targetH = M_PI/2-heading(x, y)*RADIANS_DEGREE;
+  chainX = x;
+  chainY = y;
+  odomMPID.resetID();
+  odomTPID.resetID();
+  pros::delay(10);
+}
+void setTargetPos(double x, double y, double h) {
   targetX = x;
   targetY = y;
   targetH = M_PI/2-h*RADIANS_DEGREE;
+  chainX = x;
+  chainY = y;
+  odomMPID.resetID();
+  odomTPID.resetID();
+  pros::delay(10);
+}
+void setTargetPos(double x, double y, double tx, double ty) {
+  targetX = x;
+  targetY = y;
+  targetH = M_PI/2-(heading(tx-x+xPos, ty-y+yPos))*RADIANS_DEGREE;
   chainX = x;
   chainY = y;
   odomMPID.resetID();
