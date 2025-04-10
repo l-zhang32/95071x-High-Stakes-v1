@@ -211,6 +211,7 @@ void moveLift() {
 	* 4- tipper
 	*/
     if (controller.get_digital(DIGITAL_L2) && !L2Mode) {
+		liftPID.resetID();
 		if (liftMode == 0) liftMode = 1;
 		else if (liftMode == 1) {
 			liftMode = 2;
@@ -221,6 +222,7 @@ void moveLift() {
 		// if (liftMode == 2) intakeMode = 0;
 	}
     if (controller.get_digital(DIGITAL_Y) && !YMode) {
+		liftPID.resetID();
 		if (liftMode == 0) liftMode = 3;
 		else if (liftMode == 1) {
 			liftMode = 3;
@@ -241,15 +243,15 @@ void moveLift() {
 			lift.hold();
 			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4500;
 			// else liftPID.maxLim = 12000;
-			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 40;
+			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 20;
 			else liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 1:
-			lift.target = 2250;
+			lift.target = 2300;
 			lift.hold();
-			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 30;
-			else liftPID.maxLim = 600;
+			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 10;
+			else liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 2:
@@ -261,7 +263,7 @@ void moveLift() {
 		case 3:
 			lift.target = 15500;
 			lift.hold();
-			if ((lift.target-lift.getPosition()) > -5000 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 40;
+			if ((lift.target-lift.getPosition()) > -2500 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 10;
 			else liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;

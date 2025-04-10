@@ -10,13 +10,14 @@ public:
 
     pros::Motor LFTMotor;
     pros::Rotation LFTRotation;
-    pros::Distance LFTOptical;
+    // pros::Distance LFTOptical;
     // pros::Rotation LFTRRotation;
 
     // constructor
-    Lift (int LFT_PORT, int LFTRot_PORT, int LFTO_PORT) : 
+    Lift (int LFT_PORT, int LFTRot_PORT) : 
     LFTMotor(LFT_PORT, pros::v5::MotorGears::red, pros::v5::MotorEncoderUnits::counts), 
-    LFTRotation(LFTRot_PORT), LFTOptical(LFTO_PORT)
+    LFTRotation(LFTRot_PORT)
+    // , LFTOptical(LFTO_PORT)
     {
         LFTRotation.set_position(0);
         LFTRotation.set_reversed(true);

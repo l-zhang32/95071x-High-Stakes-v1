@@ -41,6 +41,7 @@ public:
   // Update pid error
   void update(double inVal) {
     error = tVal + inVal;
+    if (getSign(error) != getSign(integral)) integral = 0;
     if (fabs(error) < iInterval) integral += error;
     else integral = 0;
     derivative = error - lasterror;

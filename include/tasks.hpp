@@ -138,17 +138,17 @@ void liftTask() {
 	while (true) {
     if (lift.target > 1000 || lift.getPosition() > 1000) {
       lift.reset = false;
-      if (fabs(lift.target-lift.getPosition()) > 50) {
+      if (fabs(lift.target-lift.getPosition()) > 25) {
         liftPID.update(lift.target-lift.getPosition());
         // lift.moveVoltage(liftPID.calculateOut());
         lift.moveVelocity(liftPID.calculateOut());
-      } else lift.moveVoltage(0);
+      } else lift.moveVelocity(0);
     } else if (lift.reset == true) {
-      if (fabs(lift.target-lift.getPosition()) > 50) {
+      if (fabs(lift.target-lift.getPosition()) > 25) {
         liftPID.update(lift.target-lift.getPosition());
         // lift.moveVoltage(liftPID.calculateOut());
         lift.moveVelocity(liftPID.calculateOut());
-      } else lift.moveVoltage(0);
+      } else lift.moveVelocity(0);
     } else {
       lift.moveVoltage(-4500);
       pros::delay(250);
@@ -187,40 +187,40 @@ void intakeTask() {
       }
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
     
-    if (intake.conveyorTarget > 0) {
-      if (intake.intakeSort && (liftMode != 1)) {
-        if (selectedAlliance == 0) {
-          if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(12000, 0);
-            intake.hold();
-            untilLFTDist(1000);
-            pros::delay(30);
-            intake.moveVoltage(0, intake.floatingTarget*20);
-            pros::delay(250);
-            intake.coast();
-            if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
-              intake.moveVoltage(-12000, intake.floatingTarget*20);
-              pros::delay(750);
-            }
-          }
-        }
-        if (selectedAlliance == 1) {
-          if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
-            intake.moveVoltage(12000, 0);
-            intake.hold();
-            untilLFTDist(1000);
-            pros::delay(30);
-            intake.moveVoltage(0, intake.floatingTarget*20);
-            pros::delay(250);
-            intake.coast();
-            if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
-              intake.moveVoltage(-12000, intake.floatingTarget*20);
-              pros::delay(750);
-            }
-          }
-        }
-      }
-    }
+    // if (intake.conveyorTarget > 0) {
+    //   if (intake.intakeSort && (liftMode != 1)) {
+    //     if (selectedAlliance == 0) {
+    //       if (intake.getColor() > 205 && intake.getColor() < 245 && intake.INTOpt.get_proximity() > 100) {
+    //         intake.moveVoltage(12000, 0);
+    //         intake.hold();
+    //         untilLFTDist(1000);
+    //         pros::delay(30);
+    //         intake.moveVoltage(0, intake.floatingTarget*20);
+    //         pros::delay(250);
+    //         intake.coast();
+    //         if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
+    //           intake.moveVoltage(-12000, intake.floatingTarget*20);
+    //           pros::delay(750);
+    //         }
+    //       }
+    //     }
+    //     if (selectedAlliance == 1) {
+    //       if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
+    //         intake.moveVoltage(12000, 0);
+    //         intake.hold();
+    //         untilLFTDist(1000);
+    //         pros::delay(30);
+    //         intake.moveVoltage(0, intake.floatingTarget*20);
+    //         pros::delay(250);
+    //         intake.coast();
+    //         if ((intake.intakeSort && (liftMode == 0 || liftMode == 2)) && (intake.getIntakeDist() < 200)) {
+    //           intake.moveVoltage(-12000, intake.floatingTarget*20);
+    //           pros::delay(750);
+    //         }
+    //       }
+    //     }
+    //   }
+    // }
 
     pros::delay(10);
   }
