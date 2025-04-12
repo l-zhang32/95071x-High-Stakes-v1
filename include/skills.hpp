@@ -577,7 +577,7 @@ void skillsAuton() {
     setTargetPos(3*TILE, 5*TILE-6, -90);
     maxMoveSpeed = 0;
     untilTargetH(15, 1500);
-    doinker.doinkerUp();
+    doinkerRight.doinkerUp();
     maxMoveSpeed = 600;
     untilTargetPos(24, 1000);
     driveMode = 1;
@@ -598,7 +598,7 @@ void skillsAuton() {
     setTargetPos(xPos+75, yPos+200);
     maxMoveSpeed = 0;
     untilTargetH(30, 500);
-    doinker.doinkerDown();
+    doinkerRight.doinkerDown();
 
     // set goal 3 in corner
     driveMode = 2;
@@ -609,7 +609,7 @@ void skillsAuton() {
     setTargetPos(0, 6*TILE-5);
     maxMoveSpeed = 0;
     untilTargetH(5, 1500);
-    doinker.doinkerUp();
+    doinkerRight.doinkerUp();
     // botMove(16, 450);
     clamp.clampUp();
     botMove(-20, 300);

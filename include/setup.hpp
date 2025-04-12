@@ -54,7 +54,7 @@ const int INTC_PORT = 17; // intake
 const int INTF_PORT = 15;
 const int INTO_PORT = 13;
 const int INTD_PORT = 12;
-const char INTP_PORT = 'I';
+const char INTP_PORT = 'D';
 
 const int LFT_PORT = 6; // lift
 const int LFTRot_PORT = 14;
@@ -68,9 +68,10 @@ const int EXP_PORT = 30; // 3 wire expander
 const int CLPO_PORT = 2;
 const char CLP_PORT = 'B'; // clamp
 
-const char DNK_PORT = 'I'; // doinker
+const char DNKL_PORT = 'C'; // doinker
+const char DNKR_PORT = 'E';
 
-const char TIP_PORT = 'I'; // tipper
+const char TIP_PORT = 'A'; // tipper
 
 
 // controller
@@ -81,14 +82,16 @@ Drivetrain drive(FL_PORT, ML_PORT, BL_PORT, FR_PORT, MR_PORT, BR_PORT, IMU1_PORT
 Intake intake(INTC_PORT, INTF_PORT, INTO_PORT, INTD_PORT, INTP_PORT);
 Lift lift(LFT_PORT, LFTRot_PORT);
 Clamp clamp(EXP_PORT, CLP_PORT, CLPO_PORT);
-Doinker doinker(EXP_PORT, DNK_PORT);
+Doinker doinkerLeft(EXP_PORT, DNKL_PORT);
+Doinker doinkerRight(EXP_PORT, DNKR_PORT);
 Tipper tipper(EXP_PORT, TIP_PORT);
 
 // pid
 // Pid liftPID(0, 1, 0.05, 5, 20000, 5000, 8000, 0);
 Pid noPID(0, 0, 0, 0, 0, 0, 0, 0);
-// Pid liftPID(0, 1.5, 0.1, 10, 8000, 2000, 12000, 0);
-Pid liftPID(0, 0.0075, 0.00005, 0.004, 9000, 2000, 100, 0);
+// Pid liftPID(0, 1.5, 0.05, 7.5, 15000, 1000, 12000, 0);
+// Pid liftPID(0, 0.0075, 0.00005, 0.004, 9000, 1000, 100, 0);
+Pid liftPID(0, 0.006, 0.000005, 0.006, 9000, 1000, 100, 0);
 Pid movePID(0, 45, 0.75, 750, 150, 7.5, 0, 0);
 Pid movePID2(0, 40, 0.5, 750, 150, 7.5, 0, 0); // with mogo
 Pid movePID3(0, 60, 0.25, 100, 400, 7.5, 0, 0); // for alliance stake

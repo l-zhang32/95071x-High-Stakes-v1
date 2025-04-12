@@ -58,14 +58,10 @@ void moveClamp() {
 // bool doinkerUp = true;
 void moveDoinker() {
     if (controller.get_digital(DIGITAL_B) && !BMode) {
-		doinker.doinkerToggle();
-        
-        // doinkerUp = !doinkerUp;
-        // if (doinkerUp) {
-        //     doinker.doinkerUp();
-        // } else {
-        //     doinker.doinkerDown();
-        // }
+		doinkerRight.doinkerToggle();
+    }
+    if (controller.get_digital(DIGITAL_DOWN) && !DOWNMode) {
+		doinkerLeft.doinkerToggle();
     }
 }
 
@@ -126,18 +122,10 @@ void moveDrive() {
 	double power1 = controller.get_analog(ANALOG_LEFT_Y);
 	// if (fabs(power1) > 125) power1 = 0;
 	double turn2 = controller.get_analog(ANALOG_RIGHT_X);
+	// double power2 = controller.get_analog(ANALOG_RIGHT_Y);
 
 	double power = driveCurve(power1, 1.35, 3.5);
 	double turn = driveCurve(turn2, 1.35, 3.5);
-	// if (fabs(power1) < 5) power1 = 0;
-	// if (fabs(turn2) < 5) turn2 = 0;
-	// double p = 1; // constants
-	// double t = 7;
-	// power1 = (pow(M_E, -p/10) + pow(M_E, (fabs(power1)-127)/10) * (1-pow(M_E, -p/10))) * power1; // just the pilons drive curves
-	// turn2 = (pow(M_E, -t/10) + pow(M_E, (fabs(turn2)-127)/10) * (1-pow(M_E, -t/10))) * turn2; 
-
-	// double turn = turn2;
-	// double power = power1;
 
 	leftVelocity = (1 * power + 0.75 * turn) * 600 / 127;
 	rightVelocity = (1 * power - 0.75 * turn) * 600 / 127;
@@ -151,14 +139,7 @@ void moveDrive() {
 	if (controller.get_digital(DIGITAL_X) && controller.get_digital(DIGITAL_A) && (!XMode || !AMode)) holdDrive = !holdDrive;
 	if (holdDrive) drive.hold();
 	else drive.coast();
-	// if (controller.get_digital(DIGITAL_RIGHT)) {
-	// 	move(1, movePID3, turnPID, 1000, 0, 0.1);
-	// 	intake.setTarget(600);
-	// 	pros::delay(750);
-	// }
 
-	// drive.moveVoltageLeft(leftVelocity*20);
-	// drive.moveVoltageRight(rightVelocity*20);
 	drive.moveVelocityLeft(leftVelocity);
 	drive.moveVelocityRight(rightVelocity);
 }
@@ -182,16 +163,14 @@ void moveIntake() {
 		else intakeMode = 2;
 	}
 
-	if (controller.get_digital(DIGITAL_DOWN) && !DOWNMode) intake.intakeSort = !intake.intakeSort;
-	if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) intake.intakePToggle();
+	if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) intake.intakeSort = !intake.intakeSort;
+	// if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) intake.intakePToggle();
 
 	switch (intakeMode) {
 		case 0:
 			intake.setTarget(0);
 			break;
 		case 1:
-			// if (intake.intakeSort) intake.setTarget(500, 600);
-			// else intake.setTarget(600);
 			intake.setTarget(600);
 			break;
 		case 2:
@@ -218,8 +197,6 @@ void moveLift() {
 			intakeMode = 0;
 		} else if (liftMode == 2) liftMode = 0;
 		else if (liftMode == 3 || liftMode == 4) liftMode = 0;
-		// liftMode = (liftMode + 1) % 3;
-		// if (liftMode == 2) intakeMode = 0;
 	}
     if (controller.get_digital(DIGITAL_Y) && !YMode) {
 		liftPID.resetID();
@@ -241,36 +218,34 @@ void moveLift() {
 		case 0:
 			lift.target = 500;
 			lift.hold();
-			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 4500;
-			// else liftPID.maxLim = 12000;
-			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 20;
-			else liftPID.maxLim = 100;
+			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 20;
+			// else liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 1:
 			lift.target = 2300;
 			lift.hold();
-			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 10;
-			else liftPID.maxLim = 100;
+			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 10;
+			// else liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 2:
 			lift.target = 16500;
 			lift.hold();
-			liftPID.maxLim = 100;
+			// liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 3:
-			lift.target = 15500;
+			lift.target = 15000;
 			lift.hold();
-			if ((lift.target-lift.getPosition()) > -2500 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 10;
-			else liftPID.maxLim = 100;
+			// if ((lift.target-lift.getPosition()) > -2500 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 10;
+			// else liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 4:
 			lift.target = 25000;
 			lift.coast();
-			liftPID.maxLim = 100;
+			// liftPID.maxLim = 100;
 			tipper.tipperUp();
 			break;
 	}

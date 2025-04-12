@@ -59,7 +59,7 @@ public:
         BRMotor.set_current_limit(2500);
         hOdom.reset_position();
         vOdom.reset_position();
-        hOdom.reverse();
+        // hOdom.reverse();
         vOdom.reverse();
 
         imu1.set_data_rate(10);
