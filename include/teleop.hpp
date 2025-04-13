@@ -240,10 +240,10 @@ void moveLift() {
 			lift.hold();
 			// if ((lift.target-lift.getPosition()) > -2500 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 10;
 			// else liftPID.maxLim = 100;
-			tipper.tipperDown();
+			tipper.tipperUp();
 			break;
 		case 4:
-			lift.target = 25000;
+			lift.target = 30000;
 			lift.coast();
 			// liftPID.maxLim = 100;
 			tipper.tipperUp();
