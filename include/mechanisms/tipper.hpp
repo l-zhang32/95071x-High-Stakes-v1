@@ -14,7 +14,7 @@ public:
 
     // control
     void tipperUp() {
-        // TipperPiston.set_value(true);
+        TipperPiston.set_value(true);
     }
 
     void tipperDown() {
