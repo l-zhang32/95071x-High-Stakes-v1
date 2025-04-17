@@ -27,9 +27,11 @@ public:
     INTOpt(INTO_PORT), INTDist(INTD_PORT), INTPiston(INTP_PORT, false)
     {
         INTOpt.set_led_pwm(100);
+        INTOpt.set_integration_time(10);
         // INTMotor.set_voltage_limit(12000);
         // INTMotor.set_current_limit(2500);
         INTFMotor.set_brake_mode(MOTOR_BRAKE_HOLD);
+
     }
 
     // telemetry

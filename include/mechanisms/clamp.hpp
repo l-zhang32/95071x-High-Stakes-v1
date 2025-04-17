@@ -13,7 +13,10 @@ public:
     // constructor
     Clamp (int EXP_PORT, char CLP_PORT, int CLPO_PORT) : 
     ClampPiston(CLP_PORT, false), clampOptical(CLPO_PORT)
-    {}
+    {
+        clampOptical.set_integration_time(10);
+        clampOptical.set_led_pwm(100);
+    }
 
     // control
     void clampDown() {

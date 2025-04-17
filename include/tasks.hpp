@@ -195,7 +195,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(50);
+              pros::delay(75);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
@@ -212,7 +212,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(50);
+              pros::delay(75);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
