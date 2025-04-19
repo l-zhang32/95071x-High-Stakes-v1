@@ -42,7 +42,7 @@ public:
   void update(double inVal) {
     error = tVal + inVal;
     if (getSign(error) != getSign(integral)) integral = 0;
-    if (fabs(error) < iInterval) integral += error;
+    if (fabs(error) < iInterval) integral += (lasterror+error)/2;
     else integral = 0;
     derivative = error - lasterror;
     lasterror = error;

@@ -207,7 +207,7 @@ void intakeTask() {
           }
         }
         if (selectedAlliance == 1) {
-          if (intake.getColor() > 0 && intake.getColor() < 15 && intake.INTOpt.get_proximity() > 100) {
+          if (intake.getColor() > 0 && intake.getColor() < 30 && intake.INTOpt.get_proximity() > 100) {
             intake.moveVoltage(12000, intake.floatingTarget*20);
             // pros::delay(100);
             intake.hold();
