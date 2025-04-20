@@ -216,24 +216,25 @@ void moveLift() {
 	else if (liftcount < 50) liftLoad2 = false;
 	switch (liftMode) {
 		case 0:
-			lift.target = 0;
+			lift.target = 500;
 			lift.hold();
 			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 20;
 			// else liftPID.maxLim = 100;
-			tipper.tipperDown();
+			liftPID.maxLim = 100;
+			if (lift.getPosition() < 15000) tipper.tipperDown();
 			break;
 		case 1:
-			lift.target = 2300;
+			lift.target = 2150;
 			if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0)) lift.coast();
 			else lift.hold();
-			// if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 10;
-			// else liftPID.maxLim = 100;
-			tipper.tipperDown();
+			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 50;
+			else liftPID.maxLim = 100;
+			if (lift.getPosition() < 15000) tipper.tipperDown();
 			break;
 		case 2:
 			lift.target = 16500;
 			lift.hold();
-			// liftPID.maxLim = 100;
+			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 3:
@@ -241,12 +242,13 @@ void moveLift() {
 			lift.hold();
 			// if ((lift.target-lift.getPosition()) > -2500 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 10;
 			// else liftPID.maxLim = 100;
+			liftPID.maxLim = 100;
 			tipper.tipperUp();
 			break;
 		case 4:
 			lift.target = 30000;
 			lift.coast();
-			// liftPID.maxLim = 100;
+			liftPID.maxLim = 100;
 			tipper.tipperUp();
 			break;
 	}

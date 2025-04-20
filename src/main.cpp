@@ -166,6 +166,8 @@ void opcontrol() {
 	print_task.resume();
 	drive_auto_task.suspend();
 
+	intake.intakeDown();
+
 	while (true) {
 		intake.intakeSortMode = 1;
 		moveDrive();
