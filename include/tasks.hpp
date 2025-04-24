@@ -185,6 +185,14 @@ void intakeTask() {
         pros::delay(150);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       }
+    // } else if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode == 1 && intake.antiStall) {
+    //   intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
+    //   pros::delay(50);
+    //   if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode == 1) {
+    //     intake.moveVoltage(0, intake.floatingTarget*20);
+    //     pros::delay(200);
+    //     intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
+    //   }
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
     
     if (intake.conveyorTarget > 0) {
@@ -195,7 +203,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(75);
+              pros::delay(35);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
@@ -212,7 +220,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(75);
+              pros::delay(35);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
