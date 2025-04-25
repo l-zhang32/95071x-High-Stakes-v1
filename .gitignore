@@ -17,4 +17,6 @@ temp.errors
 .d/
 
 # Misc, shouldn't break anything...right?
-.pros
+*.pros
+*.a
+*.ld
