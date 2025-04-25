@@ -15,7 +15,7 @@ double modabs(double value, double mod) {
 
 // selects auton on the controller
 std::vector<std::string> alliance{"Red", "Blue", "Skills"};
-std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "AWP", "Pos Elim", "Neg Elim"};
+std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "AWP", "Pos Elim", "Pos Rush", "Neg Elim"};
 void autonSelector() {
 	while (true) {
 		controller.print(0, 0, "%s                             ", alliance[selectedAlliance].c_str());
@@ -203,7 +203,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(35);
+              pros::delay(50);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
@@ -220,7 +220,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(35);
+              pros::delay(50);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
@@ -841,7 +841,7 @@ bool untilDriveTilt(double angle, int timeout = 0, bool antiStall = false, int s
 bool untilClampProx(int timeout = 0) {
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
-  while ((clamp.getProx() < 150) && time < timeout) {
+  while ((clamp.getProx() < 200) && time < timeout) {
     time += 10;
     pros::delay(10);
   }

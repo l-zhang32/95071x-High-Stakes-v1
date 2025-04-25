@@ -117,6 +117,9 @@ void autonomous() {
 			positiveRedElimsAuton();
 			break;
 			case 5:
+			positiveRedRushAuton();
+			break;
+			case 6:
 			negativeRedElimsAuton();
 			break;
         }
@@ -137,7 +140,10 @@ void autonomous() {
             case 4:
             positiveBlueElimsAuton();
             break;
-			case 5:
+            case 5:
+            positiveBlueRushAuton();
+            break;
+			case 6:
 			negativeBlueElimsAuton();
 			break;
         }
@@ -215,6 +221,9 @@ void opcontrol() {
 							positiveRedElimsAuton();
 							break;
 							case 5:
+							positiveRedRushAuton();
+							break;
+							case 6:
 							negativeRedElimsAuton();
 							break;
 						}
@@ -236,6 +245,9 @@ void opcontrol() {
 							positiveBlueElimsAuton();
 							break;
 							case 5:
+							positiveBlueRushAuton();
+							break;
+							case 6:
 							negativeBlueElimsAuton();
 							break;
 						}
