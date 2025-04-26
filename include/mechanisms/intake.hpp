@@ -15,9 +15,8 @@ public:
     double floatingTarget = 0;
     bool intakeSort = true;
     int intakeSortMode = 0;
-    bool sortRed;
-    bool sortBlue;
     bool antiStall = true;
+    int antiStallMode = 0;
     bool down = true;
 
     // constructor

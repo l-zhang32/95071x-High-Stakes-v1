@@ -197,8 +197,10 @@ void moveLift() {
 			intakeMode = 0;
 		} else if (liftMode == 2) liftMode = 0;
 		else if (liftMode == 3 || liftMode == 4) liftMode = 0;
+		else if (liftMode > 4) liftMode = 0;
+		else liftMode = 0;
 	}
-    if (controller.get_digital(DIGITAL_Y) && !YMode) {
+    if (controller.get_digital(DIGITAL_Y) && !YMode && !controller.get_digital(DIGITAL_L2)) {
 		liftPID.resetID();
 		if (liftMode == 0) liftMode = 3;
 		else if (liftMode == 1) {
@@ -207,13 +209,24 @@ void moveLift() {
 		} else if (liftMode == 2) liftMode = 4;
 		else if (liftMode == 3) liftMode = 4;
 		else if (liftMode == 4) liftMode = 0;
+		else if (liftMode > 4) liftMode = 4;
+		else liftMode = 0;
+	}
+    if (controller.get_digital(DIGITAL_Y) && !YMode && controller.get_digital(DIGITAL_L2)) {
+		liftPID.resetID();
+		if (liftMode == 0 || liftMode == 1 || liftMode == 3 || liftMode == 4) liftMode = 6;
+		else if (liftMode == 2) liftMode = 6;
+		// else if (liftMode == 6) liftMode = 7;
+		// else if (liftMode == 7) liftMode = 8;
+		// else if (liftMode == 8) liftMode = 9;
+		else liftMode == 0;
 	}
 
 	// if (intake.getIntakeDist() < 200) liftcount++;
 	// else liftcount = 0;
 
-	if (liftcount > 50 && intake.conveyorTarget == 0) liftLoad2 = true;
-	else if (liftcount < 50) liftLoad2 = false;
+	// if (liftcount > 50 && intake.conveyorTarget == 0) liftLoad2 = true;
+	// else if (liftcount < 50) liftLoad2 = false;
 	switch (liftMode) {
 		case 0:
 			lift.target = 500;
@@ -251,6 +264,30 @@ void moveLift() {
 			lift.coast();
 			liftPID.maxLim = 100;
 			tipper.tipperUp();
+			break;
+		case 6:
+			lift.target = 15000;
+			lift.hold();
+			liftPID.maxLim = 100;
+			tipper.tipperDown();
+			break;
+		case 7:
+			lift.target = 16500;
+			lift.hold();
+			liftPID.maxLim = 100;
+			tipper.tipperDown();
+			break;
+		case 8:
+			lift.target = 17500;
+			lift.hold();
+			liftPID.maxLim = 100;
+			tipper.tipperDown();
+			break;
+		case 9:
+			lift.target = 18500;
+			lift.hold();
+			liftPID.maxLim = 100;
+			tipper.tipperDown();
 			break;
 	}
 }

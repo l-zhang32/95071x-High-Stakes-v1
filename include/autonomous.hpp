@@ -1910,28 +1910,18 @@ void positiveRedElimsAuton() {
 
 void positiveBlueElimsPreauton() {
     drive.hold();
-    drive.setHeading(180);
     driveDisabled = false;
     driveMode = 0;
     maxMoveSpeed = 600;
     maxTurnSpeed = 600;
-    setPos(144-(4*24-6.5), 1*24-7.5);
+    setPos(2*24+6.5, 1*24-7.5, 180);
 
-    lift.target = 60000;
-    driveMode = 1;
-    setTargetPos(144-(4*24+6), 23);
-    boomerAng = false;
-    maxMoveSpeed = 0;
-    untilTargetH(3, 2000, 1000);
-    maxMoveSpeed = 3000;
-    untilTargetPos(3, 2000);
-    untilDelay(500, true);
+    lift.target = 10000;
+    untilDelay(250, true);
+    move(-16, odomMPID, odomTPID, 1000, 500);
+    turn(heading(2*24+16, 2*24+10), odomTPID, 2000, 500);
     lift.target = 0;
-    
-    driveMode = 1;
-    setTargetPos(144-(5*24+3), 3*24, 0);
-    maxMoveSpeed = 0;
-    untilTargetH(3, 2000, 2000);
+    move(-10, odomMPID, odomTPID, 1000, 500);
     
     driveDisabled = true;
     driveMode = 0;
@@ -1949,174 +1939,150 @@ void positiveBlueElimsAuton() {
     drive.stop();
     drive.hold();
 
-    lift.reset = false;
-    intake.setTarget(0, 600);
-    intake.intakeUp();
-    driveMode = 1;
-    boomerAng = true;
-    tipper.tipperUp();
-    move(positionError(1*24-3, 3*24)-6, odomMPID, odomTPID, 1250, 0, 10);
-    tipper.tipperDown();
-    untilDelay(250, true);
-    intake.intakeDown();
-
-    driveMode = 2;
-    boomerAng = false;
-    setTargetPos(2*24-10, 1*24+6, 150);
-    maxMoveSpeed = 600;
-    minMoveSpeed = 300;
-    untilTargetPos(5);
-    tipper.tipperUp();
-    maxMoveSpeed = 600;
-    minMoveSpeed = 300;
-    move(-6, movePID, turnPID, 1000, 0, 3);
-    minMoveSpeed = 0;
-    move(-7.5, movePID, turnPID, 1000, 0, 1);
-
-
-    double h = drive.getHeading() + 180;
-    bool clamped = false;
-    turn(-90, turnPID, 2000);
+    // doink + disrupt center rings
+    move(positionError(2*24+16, 2*24+10), odomMPID, odomTPID, 2000, 0, 3);
+    turn(35, odomTPID, 500, 0, 5);
+    doinkerLeft.doinkerDown();
     untilDelay(125, true);
-    setPos(xPos, (7+drive.getDistanceL()*INCH_MM)*cos(headingError(-90)*RADIANS_DEGREE));
-    untilDelay(125, true);
-    turn(h, turnPID, 2000);
-    // untilDelay(125, true);
-    // setPos((7+drive.getDistanceR())*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
-    // untilDelay(125, true);
-    driveDisabled = true;
-    drive.moveVoltageLeft(-6000);
-    drive.moveVoltageRight(-6000);
-    untilClampProx(800);
-    if (clamp.getProx() > 240) {
-        clamped = true;
-        pros::delay(200);
-        clamp.clampDown();
-        minMoveSpeed = 0;
-        drive.moveVoltageLeft(-6000);
-        drive.moveVoltageRight(-6000);
-        pros::delay(50);
-        driveDisabled = false;
-        maxTurnSpeed = 600;
-        odomMPID.setTo(movePID2);
-        odomTPID.setTo(turnPID2);
+    turn(105, odomTPID, 500, 0, 15);
+    maxTurnSpeed = 450;
 
-        intake.setTarget(600);
-        boomerAng = true;
-        driveMode = 1;
-        setTargetPos(2*24, 1*24-8, 30);
-        maxMoveSpeed = 450;
-        untilTargetPos(5, 2000);
-        clamp.clampUp();
-        intake.setTarget(0);
-        botMove(5, 200);
-    } else {
-        move(8, odomMPID, odomTPID, 1000, 0, 2);
-    }
-
+    // clamp goal
     driveDisabled = false;
     driveMode = 2;
     boomerAng = false;
-    setTargetPos(2*24, 2*24+1, 0);
-    maxMoveSpeed = 0;
-    untilTargetH(5, 2000);
-    maxMoveSpeed = 300;
-    minMoveSpeed = 300;
-    untilDelay(500, false);
-    driveDisabled = true;
-    drive.moveVoltageLeft(-6000);
-    drive.moveVoltageRight(-6000);
+    setTargetPos(2*24, 2*24, 0);
+    maxMoveSpeed = 400;
+    minMoveSpeed = 400;
     untilClampProx(1000);
+    lift.target = 500;
     driveDisabled = true;
-    pros::delay(50);
-    drive.moveVoltageLeft(-6000);
-    drive.moveVoltageRight(-6000);
-    pros::delay(150);
+    drive.moveVoltageLeft(-8000);
+    drive.moveVoltageRight(-8000);
+    pros::delay(100);
     clamp.clampDown();
     minMoveSpeed = 0;
-    drive.moveVoltageLeft(-6000);
-    drive.moveVoltageRight(-6000);
+    drive.moveVoltageLeft(-8000);
+    drive.moveVoltageRight(-8000);
     pros::delay(50);
     driveDisabled = false;
     maxTurnSpeed = 600;
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
 
-    tipper.tipperUp();
-    driveMode = 1;
-    boomerAng = true;
-    setTargetPos(24, 24, -135);
-    maxMoveSpeed = 0;
-    untilTargetH(5, 2000);
+    boomerAng = false;
+    driveMode = 2;
+    setTargetPos(2*24, 16);
+    maxMoveSpeed = 600;
+    untilTargetPos(7.5, 2000);
+    turn(-75, odomTPID, 1000, 0, 5);
     intake.setTarget(600);
-    maxMoveSpeed = 300;
-    untilTargetPos(3, 2000);
-    untilDelay(250, true);
-    // if (clamped) {
-        boomerAng = false;
-        intake.setTarget(600, 0);
-        setTargetPos(0, 0, -135);
-        maxMoveSpeed = 300;
-        minMoveSpeed = 300;
-        untilDelay(250, false);
-        maxTurnSpeed = 0;
-        untilTargetPos(1, 500, true, 5);
-        intake.setTarget(0, 600);
-        maxMoveSpeed = 450;
-        minMoveSpeed = 450;
-        untilDelay(750, false);
-        maxTurnSpeed = 600;
-        minMoveSpeed = 0;
-        maxMoveSpeed = 100;
-        move(-10, odomMPID, odomTPID, 3000, 0, 3);
-    // } else {
-    //     boomerAng = false;
-    //     setTargetPos(0, 0, -135);
-    //     intake.setTarget(600, 0);
-    //     intake.intakeUp();
-    //     maxMoveSpeed = 300;
-    //     minMoveSpeed = 300;
-    //     untilDelay(250, false);
-    //     maxTurnSpeed = 0;
-    //     untilTargetPos(1, 500, true, 5);
-    //     maxTurnSpeed = 600;
-    //     turn(135, odomTPID, 750, 0, 0.5);
-    //     intake.intakeDown();
-    //     intake.setTarget(600);
-    //     untilDelay(750, true);
-    //     maxTurnSpeed = 600;
-    //     minMoveSpeed = 0;
-    //     maxMoveSpeed = 150;
-    //     move(-10, odomMPID, odomTPID, 3000, 0, 3);
+    doinkerLeft.doinkerUp();
+    maxTurnSpeed = 600;
+    untilDelay(125, true);
+    turn(-100, odomTPID, 500, 0, 5);
+    move(24, odomMPID, odomTPID, 1000, 0, 7.5);
 
-    //     intake.setTarget(600, 0);
-    //     setTargetPos(0, 0, -135);
-    //     maxMoveSpeed = 300;
-    //     minMoveSpeed = 300;
-    //     maxTurnSpeed = 0;
-    //     untilTargetPos(1, 500, true, 5);
-    //     intake.setTarget(0, 600);
-    //     maxMoveSpeed = 450;
-    //     minMoveSpeed = 450;
-    //     untilDelay(250, false);
-    //     maxTurnSpeed = 600;
-    //     minMoveSpeed = 0;
-    //     maxMoveSpeed = 100;
-    //     move(-10, odomMPID, odomTPID, 3000, 0, 3);
-    // }
+    // driveMode = 2;
+    // setTargetPos(2*24, 1*24+16, 180);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(6, 1000);
+    // intake.setTarget(600);
 
+    // driveMode = 1;
+    // turn(heading(1*24, 2*24)+15, odomTPID, 1000, 0, 5);
+    // doinkerLeft.doinkerUp();
+    // untilDelay(125, true);
+    // turn(heading(1*24, 2*24), odomTPID, 1000, 0, 5);
+    
+    // driveDisabled = false;
+    // boomerAng = true;
+    // driveMode = 1;
+    // setTargetPos(1*24, 2*24);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(3, 1000);
+
+    // corner rings
+    lift.target = 18500;
     driveMode = 1;
     boomerAng = false;
-    setTargetPos(24-6, 2*24+6);
+    setTargetPos(3, 3, -135);
     maxMoveSpeed = 0;
-    untilTargetH(45, 1000);
-    doinkerRight.doinkerUp();
-    untilTargetH(15, 1000);
+    untilTargetH(5, 1000);
+    maxMoveSpeed = 450;
+    untilTargetPos(15, 1000);
+    // intake.setTarget(600, 0);
+    untilTargetPos(7.5, 500);
+    turn(-135, odomTPID, 1000, 0, 10);
+    maxMoveSpeed = 300;
+    minMoveSpeed = 300;
+    maxTurnSpeed = 0;
+    untilTargetPos(1, 500, true);
+    minMoveSpeed = 0;
+    maxTurnSpeed = 600;
+    intake.setTarget(600);
+    untilDelay(250, true);
+    move(-4.5, odomMPID, odomTPID, 500, 0.5);
+    untilDelay(250, true);
+
+    intake.intakeUp();
+    untilDelay(50, true);
+    intake.setTarget(600, 0);
+    maxMoveSpeed = 600;
+    minMoveSpeed = 600;
+    maxTurnSpeed = 0;
+    untilTargetPos(1, 250, true);
+    minMoveSpeed = 0;
+    maxTurnSpeed = 600;
+    intake.setTarget(600);
+    intake.intakeDown();
+    untilDelay(250, true);
+    // intake.antiStall = false;
+    move(-17.5, odomMPID, odomTPID, 500, 0, 5);
+    lift.target = 6000;
+    doinkerLeft.doinkerDown(); // corner clear
+    move(15, odomMPID, noPID, 500, 0, 3, true);
+    turn(-60, turnPID2, 1000, 0, 30);
+    doinkerLeft.doinkerUp();
+    // untilDelay(125, true);
+    turn(-105, turnPID2, 250, 0, 15);
+    intake.setTarget(600, -600);
+
+    boomerAng = false;
+    driveMode = 1;
+    setTargetPos(1*24, 2*24, -45);
+    maxMoveSpeed = 0;
+    untilTargetH(15, 2000);
     intake.setTarget(600);
     maxMoveSpeed = 600;
-    untilTargetPos(24, 2000);
-    // tipper.tipperDown();
-    untilTargetPos(3, 2000);
+    lift.target = 2150;
+    untilTargetPos(12, 1000);
+    untilTargetPos(3, 1000);
+    clamp.clampUp();
+    odomMPID.setTo(movePID);
+    odomTPID.setTo(turnPID);
+
+    boomerAng = true;
+    setTargetPos(8, 2*24+16, -45);
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
+    intake.antiStallMode = 1;
+    maxMoveSpeed = 600;
+    untilTargetPos(16, 2000);
+    maxMoveSpeed = 300;
+    untilTargetPos(3, 1000);
+    untilDelay(500, true);
+    turn(-45, odomTPID, 1000, 0, 2.5);
+    // lift.target = 11000;
+    intake.setTarget(0);
+    lift.target = 14500;
+    move(3, odomMPID, odomTPID, 500, 0);
+    lift.target = 15000;
+    liftMode = 2;
+    turn(-55, odomTPID, 1000, 0, 5);
+    turn(-35, odomTPID, 1000, 0, 5);
+    turn(-55, odomTPID, 1000, 0, 5);
+    turn(-35, odomTPID, 1000, 0, 5);
     
     driveDisabled = true;
     driveMode = 0;
@@ -2125,13 +2091,12 @@ void positiveBlueElimsAuton() {
     print_task.suspend();
     drive.stop();
     pros::delay(500);
-    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start-500));
     pros::delay(500);
     controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);
     print_task.resume();
 }
-
 
 void positiveRedRushPreauton() {
     drive.hold();

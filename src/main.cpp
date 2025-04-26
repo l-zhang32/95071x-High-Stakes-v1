@@ -173,6 +173,8 @@ void opcontrol() {
 	drive_auto_task.suspend();
 
 	intake.intakeDown();
+	intake.antiStall = true;
+	intake.intakeSort = true;
 
 	while (true) {
 		intake.intakeSortMode = 1;
