@@ -51,7 +51,8 @@
         "cinttypes": "cpp",
         "typeinfo": "cpp",
         "iomanip": "cpp",
-        "sstream": "cpp"
+        "sstream": "cpp",
+        "format": "cpp"
     },
     "makefile.configureOnOpen": false
 }

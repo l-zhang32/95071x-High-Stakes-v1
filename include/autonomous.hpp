@@ -5,6 +5,7 @@
 #include "tasks.hpp"
 #include "teleop.hpp"
 #include "skills.hpp"
+#include "testautons.hpp"
 
 void testAuton() {
     double start = pros::millis();
