@@ -179,9 +179,9 @@ void intakeTask() {
       intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       pros::delay(50);
       if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode != 1) {
-        intake.moveVoltage(-4000, -4000);
+        intake.moveVoltage(-4000, -2000);
         pros::delay(50);
-        intake.moveVoltage(-4000, 0);
+        intake.moveVoltage(-4000, intake.floatingTarget*20);
         pros::delay(150);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       }
@@ -203,7 +203,8 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(50);
+              pros::delay(70);
+              // pros::delay(250);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
@@ -220,7 +221,7 @@ void intakeTask() {
             // pros::delay(100);
             intake.hold();
             if (untilLFTDist(500)) {
-              pros::delay(50);
+              pros::delay(70);
               intake.moveVoltage(-4000, intake.floatingTarget*20);
               pros::delay(250);
             }
@@ -528,7 +529,7 @@ void untilKeyPressDebug() {
 }
 
 // moves forward using pid
-bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 0.5) {
+bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 0.5, bool antiStall = false, int stallStates = 10) {
   driveDisabled = true;
   print_task.suspend();
 
@@ -540,24 +541,29 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
   mPID.maxLim = maxMoveSpeed;
   tPID.maxLim = maxTurnSpeed;
   if (timeout <= 0) timeout = 9999999;
-  // while (fabs(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH) > tolerance && timeout > 0) {
-  //   mPID.update(target+(double)(drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH);
-  while (fabs(target-(double)(drive.vOdom.get_position()*2*M_PI/36000)) > tolerance && timeout > 0) {
+
+  int time = 0;
+  int stalledStates = 0;
+  while (fabs(target-(double)(drive.vOdom.get_position()*2*M_PI/36000)) > tolerance && time < timeout) {
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 500) stalledStates++;
+    else stalledStates = 0;
+    if (stalledStates > stallStates && antiStall) return false;
+
     mPID.update(target-(double)(drive.vOdom.get_position()*2*M_PI/36000));
     tPID.update(headingError(initialT));
-    // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
-    // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
     drive.moveVoltageLeft((mPID.calculateOut() + tPID.calculateOut())*20);
     drive.moveVoltageRight((mPID.calculateOut() - tPID.calculateOut())*20);
     pros::delay(10);
-    timeout -= 10;
+    time += 10;
     // controller.print(0, 0, "T%.1f C%.1f E%.1f                 ", target, (double)(drive.getPositionV()*2*M_PI/360), target+(double)((drive.getPositionLeft()+drive.getPositionRight())/2/TICKS_INCH));
   }
   while (extraTime > 0) {
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08)) stalledStates++;
+    else stalledStates = 0;
+    if (stalledStates > stallStates && antiStall) return false;
+
     mPID.update(target-(double)(drive.vOdom.get_position()*2*M_PI/36000));
     tPID.update(headingError(initialT));
-    // drive.moveVelocityLeft(mPID.calculateOut() + tPID.calculateOut());
-    // drive.moveVelocityRight(mPID.calculateOut() - tPID.calculateOut());
     drive.moveVoltageLeft((mPID.calculateOut() + tPID.calculateOut())*20);
     drive.moveVoltageRight((mPID.calculateOut() - tPID.calculateOut())*20);
     pros::delay(10);
@@ -573,25 +579,32 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
 }
 
 // turns using pid
-bool turn(double target, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 1) {
+bool turn(double target, Pid tPID = odomTPID, int timeout = 0, double extraTime = 0, double tolerance = 1, bool antiStall = false, int stallStates = 10) {
   driveDisabled = true;
 
   tPID.resetID();
   tPID.maxLim = maxTurnSpeed;
   if (timeout <= 0) timeout = 9999999;
-  while (fabs(headingError(target)) > tolerance && timeout > 0) {
+
+  int time = 0;
+  int stalledStates = 0;
+  while (fabs(headingError(target)) > tolerance && time < timeout) {
+    if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
+    else stalledStates = 0;
+    if (stalledStates > stallStates && antiStall) return false;
+
     tPID.update(headingError(target));
-    // drive.moveVelocityLeft(tPID.calculateOut());
-    // drive.moveVelocityRight(-tPID.calculateOut());
     drive.moveVoltageLeft(tPID.calculateOut()*20);
     drive.moveVoltageRight(-tPID.calculateOut()*20);
     pros::delay(10);
-    timeout -= 10;
+    time += 10;
   }
   while (extraTime > 0) {
+    if (fabs(deltaH) < 0.1) stalledStates++;
+    else stalledStates = 0;
+    if (stalledStates > stallStates && antiStall) return false;
+    
     tPID.update(headingError(target));
-    // drive.moveVelocityLeft(tPID.calculateOut());
-    // drive.moveVelocityRight(-tPID.calculateOut());
     drive.moveVoltageLeft(tPID.calculateOut()*20);
     drive.moveVoltageRight(-tPID.calculateOut()*20);
     pros::delay(10);
