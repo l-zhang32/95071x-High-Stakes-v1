@@ -1,22 +1,36 @@
+# Prerequisites
+*.d
+
 # Compiled Object files
+*.slo
+*.lo
 *.o
 *.obj
 
-# Executables
-*.bin
-*.elf
+# Precompiled Headers
+*.gch
+*.pch
 
-# PROS
-bin/
-.vscode/
-.cache/
-compile_commands.json
-temp.log
-temp.errors
-*.ini
-.d/
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
 
-# Misc, shouldn't break anything...right?
-*.pros
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
 *.a
-*.ld
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Misc
+*.json
+*.elf
