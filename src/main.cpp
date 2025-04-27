@@ -175,6 +175,7 @@ void opcontrol() {
 	intake.intakeDown();
 	intake.antiStall = true;
 	intake.intakeSort = true;
+	intake.antiStallMode = 0;
 
 	while (true) {
 		intake.intakeSortMode = 1;
