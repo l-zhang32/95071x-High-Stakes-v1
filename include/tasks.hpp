@@ -178,15 +178,15 @@ void intakeTask() {
     if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStall) {
       intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       pros::delay(50);
-      if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode != 1 && intake.intakeSortMode == 0) {
+      if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStallMode == 0) {
         intake.moveVoltage(-4000, -2000);
         pros::delay(50);
         intake.moveVoltage(-4000, intake.floatingTarget*20);
         pros::delay(150);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
-      } else if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && intake.intakeSortMode == 1) {
+      } else if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && intake.antiStallMode == 1) {
         intake.moveVoltage(0, intake.floatingTarget*20);
-        pros::delay(250);
+        pros::delay(150);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       }
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);

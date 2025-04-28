@@ -1705,8 +1705,8 @@ void positiveRedElimsAuton() {
     setTargetPos(144-(9), 2*24+14, 45);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
-    // intake.antiStallMode = 1;
-    intake.antiStall = false;
+    intake.antiStallMode = 1;
+    // intake.antiStall = false;
     maxMoveSpeed = 600;
     untilTargetPos(16, 2000);
     maxMoveSpeed = 300;
@@ -1896,8 +1896,8 @@ void positiveBlueElimsAuton() {
     setTargetPos(9, 2*24+14, -45);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000);
-    // intake.antiStallMode = 1;
-    intake.antiStall = false;
+    intake.antiStallMode = 1;
+    // intake.antiStall = false;
     maxMoveSpeed = 600;
     untilTargetPos(16, 2000);
     maxMoveSpeed = 300;
