@@ -177,6 +177,7 @@ void opcontrol() {
 	intake.intakeSort = true;
 	intake.antiStallMode = 0;
 
+	timer = 0;
 	while (true) {
 		intake.intakeSortMode = 1;
 		moveDrive();
@@ -265,5 +266,6 @@ void opcontrol() {
 		}
 		
 		pros::delay(10);
+		timer += 10;
 	}
 }

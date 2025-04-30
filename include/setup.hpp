@@ -26,6 +26,8 @@ double yPos = 0;
 int selectedAlliance = 0;
 int selectedAuton = 0;
 
+long long timer = 0;
+
 int intakeMode = 0;
 int liftMode = 0;
 

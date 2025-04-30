@@ -4,6 +4,7 @@
 #include "main.h"
 #include "setup.hpp"
 #include <iomanip>
+#include <queue>
 double sign(double input) {
 	if (input == 0) return 1;
 	return fabs(input) / input;
@@ -64,11 +65,11 @@ void autonSelector() {
 	pros::delay(500);
 }
 
-void getAverageTemperature() {
-	controller.print(0, 0, "Dr%.0f In%.0f Li%.0f                            ", drive.getAvgTemp(), intake.getTemperature(), lift.getAvgTemp());
+void getAverageTemperature(int line = 0) {
+	controller.print(line, 0, "Dr%.0f In%.0f Li%.0f                            ", drive.getAvgTemp(), intake.getTemperature(), lift.getAvgTemp());
 }
 
-void getMaxTemperature() {
+void getMaxTemperature(int line = 0) {
 	std::vector<double> temps;
 	std::vector<std::string> motor{"Dr", "In", "Li"};
 	temps.push_back(drive.getMaxTemp());
@@ -82,46 +83,52 @@ void getMaxTemperature() {
 		}
 	}
 
-	controller.print(1, 0, "Max: %s %.0f                            ", motor[max], temps[max]);
+	controller.print(line, 0, "Max: %s %.0f                            ", motor[max], temps[max]);
 }
 
-void getAuton() {
-	controller.print(2, 0, "%s %s                           ", alliance[selectedAlliance].c_str(), autons[selectedAuton].c_str());
+void getAuton(int line = 0) {
+	controller.print(line, 0, "%s %s                           ", alliance[selectedAlliance].c_str(), autons[selectedAuton].c_str());
 }
 
-void getPosition() {
-  controller.print(2, 0, "%.1f/%.1f/%.1f                 ", xPos, yPos, drive.getHeading());
+void getPosition(int line = 0) {
+  controller.print(line, 0, "%.1f/%.1f/%.1f                 ", xPos, yPos, drive.getHeading());
 }
 
-void getLiftPosition() {
-  controller.print(1, 0, "%d %0f                          ", lift.getPosition(), lift.getVelocity());
+void getLiftPosition(int line = 0) {
+  controller.print(line, 0, "%d %0f                          ", lift.getPosition(), lift.getVelocity());
 }
-void getClampProx() {
-  controller.print(1, 0, "%d                          ", clamp.getProx());
-}
-
-void getIntakeColor() {
-  controller.print(2, 0, "%2f                           ", intake.getColor());
+void getClampProx(int line = 0) {
+  controller.print(line, 0, "%d                          ", clamp.getProx());
 }
 
-void getMotorEncoders() {
-  controller.print(2, 0, "%.1f                          ", (double)(drive.vOdom.get_position()/36000*2*M_PI));
+void getIntakeColor(int line = 0) {
+  controller.print(line, 0, "%2f                           ", intake.getColor());
+}
+
+void getMotorEncoders(int line = 0) {
+  controller.print(line, 0, "%.1f                          ", (double)(drive.vOdom.get_position()/36000*2*M_PI));
 }
 
 // task for printing data to the controller and terminal
+std::queue<std::string> rumbleQueue{};
 void printTask() {
 	int printNum = 0;
 	while (true) {
-		if (printNum == 0) {
-			getAverageTemperature();
-		}
-		if (printNum == 1) {
+    if (rumbleQueue.size() > 0) {
+      controller.rumble(rumbleQueue.front().c_str());
+      rumbleQueue.pop();
+      for (; rumbleQueue.size() > 4;) {
+        rumbleQueue.pop();
+      }
+    } else if (printNum == 0) {
+			getAverageTemperature(printNum);
+		} else if (printNum == 1) {
 			// getMaxTemperature();
 			// getLiftPosition();
-      getClampProx();
-		}
-		if (printNum == 2) {
-      getPosition();
+      // getClampProx();
+      getAuton(printNum);
+		} else if (printNum == 2) {
+      getPosition(printNum);
       // getIntakeColor();
       // getMotorEncoders();
 		}

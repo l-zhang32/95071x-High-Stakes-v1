@@ -20,28 +20,23 @@ void testAuton() {
     maxTurnSpeed = 600;
     double horzDist = 47.5;
 
-    // botMove(10, 450);
-    // // move(5, odomMPID, odomTPID, 1000);
-    // intake.setTarget(600);
-    // untilDelay(250, true);
-    // move(-4, odomMPID, odomTPID, 500);
-    // untilDelay(250, true);
-    // intake.intakeUp();
-    // untilDelay(125, true);
-    // // intake.setTarget(600, 0);
-    // move(5, odomMPID, odomTPID, 500);
-    // intake.setTarget(600);
-    // intake.intakeDown();
-    // untilDelay(250, true);
-    // move(-14, odomMPID, odomTPID, 1000);
+    intake.setTarget(600);
+    untilDelay(500, true);
+    move(15, odomMPID, odomTPID, 1000, 0, 0.5, true);
+    move(-2, odomMPID, odomTPID, 250, 0, 0.5, true);
+    untilDelay(500, true);
+    intake.intakeUp();
+    untilDelay(125, true);
+    move(-30, odomMPID, odomTPID, 2000);
+    intake.intakeDown();
 
-    turn(180, odomTPID, 0, 500, 0.1);
-    turn(270, odomTPID, 0, 500, 0.1);
-    turn(315, odomTPID, 0, 500, 0.1);
-    turn(345, odomTPID, 0, 500, 0.1);
-    turn(355, odomTPID, 0, 500, 0.1);
-    turn(357.5, odomTPID, 0, 500, 0.1);
-    turn(0, odomTPID, 0, 500, 0.1);
+    // turn(180, odomTPID, 0, 500, 0.1);
+    // turn(270, odomTPID, 0, 500, 0.1);
+    // turn(315, odomTPID, 0, 500, 0.1);
+    // turn(345, odomTPID, 0, 500, 0.1);
+    // turn(355, odomTPID, 0, 500, 0.1);
+    // turn(357.5, odomTPID, 0, 500, 0.1);
+    // turn(0, odomTPID, 0, 500, 0.1);
 
     // move(48, odomMPID, odomTPID, 0, 500, 0.1);
     // move(-24, odomMPID, odomTPID, 0, 500, 0.1);

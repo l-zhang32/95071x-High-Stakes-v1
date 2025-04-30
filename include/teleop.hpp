@@ -46,6 +46,11 @@ bool clampUp = true;
 void moveClamp() {
     if (!controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_L1) && !L1Mode) {
         clamp.toggle();
+		if (clamp.down) {
+			rumbleQueue.push("-");
+		} else {
+			rumbleQueue.push(".");
+		}
         // clampUp = !clampUp;
         // if (clampUp) {
         //     clamp.clampUp();
@@ -163,7 +168,17 @@ void moveIntake() {
 		else intakeMode = 2;
 	}
 
-	if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) intake.intakeSort = !intake.intakeSort;
+	if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) {
+		intake.intakeSort = !intake.intakeSort;
+		if (!intake.intakeSort) {
+			rumbleQueue.push("-");
+		} else {
+			rumbleQueue.push(".");
+		}
+	}
+	if (!intake.intakeSort && (timer % 2000 == 0)) {
+		rumbleQueue.push("-");
+	}
 	// if (controller.get_digital(DIGITAL_RIGHT) && !RIGHTMode) intake.intakePToggle();
 
 	switch (intakeMode) {
@@ -216,9 +231,9 @@ void moveLift() {
 		liftPID.resetID();
 		if (liftMode == 0 || liftMode == 1 || liftMode == 3 || liftMode == 4) liftMode = 6;
 		else if (liftMode == 2) liftMode = 6;
-		// else if (liftMode == 6) liftMode = 7;
-		// else if (liftMode == 7) liftMode = 8;
-		// else if (liftMode == 8) liftMode = 9;
+		else if (liftMode == 6) liftMode = 7;
+		else if (liftMode == 7) liftMode = 8;
+		else if (liftMode == 8) liftMode = 9;
 		else liftMode == 0;
 	}
 
@@ -246,7 +261,7 @@ void moveLift() {
 			if (lift.getPosition() < 15000) tipper.tipperDown();
 			break;
 		case 2:
-			lift.target = 16500;
+			lift.target = 15000;
 			lift.hold();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
@@ -266,25 +281,26 @@ void moveLift() {
 			tipper.tipperUp();
 			break;
 		case 6:
-			lift.target = 15000;
-			lift.hold();
-			liftPID.maxLim = 100;
-			tipper.tipperDown();
-			break;
-		case 7:
+			// lift.target = 15000;
 			lift.target = 16500;
 			lift.hold();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
-		case 8:
+		case 7:
 			lift.target = 17500;
 			lift.hold();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
+		case 8:
+			lift.target = 18750;
+			lift.hold();
+			liftPID.maxLim = 100;
+			tipper.tipperDown();
+			break;
 		case 9:
-			lift.target = 18500;
+			lift.target = 19250;
 			lift.hold();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
