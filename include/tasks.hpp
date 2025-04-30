@@ -37,13 +37,13 @@ void autonSelector() {
 
 	controller.rumble("-");
 	pros::delay(500);
-	controller.clear();
-	pros::delay(500);
+	// controller.clear();
+	// pros::delay(500);
 
   if (selectedAlliance == 2) return;
 
 	while (true) {
-		controller.print(0, 0, "%s                             ", autons[selectedAuton].c_str());
+		controller.print(1, 0, "%s                             ", autons[selectedAuton].c_str());
 
 		if (controller.get_digital_new_press(DIGITAL_RIGHT)) {
 			selectedAuton = (selectedAuton + 1) % autons.size();
@@ -193,7 +193,7 @@ void intakeTask() {
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       } else if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && intake.antiStallMode == 1) {
         intake.moveVoltage(0, intake.floatingTarget*20);
-        pros::delay(150);
+        pros::delay(100);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       }
     } else intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
@@ -548,7 +548,7 @@ bool move(double target, Pid mPID = odomMPID, Pid tPID = odomTPID, int timeout =
   int time = 0;
   int stalledStates = 0;
   while (fabs(target-(double)(drive.vOdom.get_position()*2*M_PI/36000)) > tolerance && time < timeout) {
-    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 500) stalledStates++;
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
 
@@ -592,7 +592,7 @@ bool turn(double target, Pid tPID = odomTPID, int timeout = 0, double extraTime 
   int time = 0;
   int stalledStates = 0;
   while (fabs(headingError(target)) > tolerance && time < timeout) {
-    if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
+    if (fabs(deltaH) < 0.1 && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
 
@@ -723,7 +723,7 @@ bool untilTargetPos(double tolerance, int timeout = 0, bool antiStall = false, i
   int time = 0;
   int stalledStates = 0;
   while (positionError(tX, tY) > tolerance && time < timeout) {
-    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 500) stalledStates++;
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
@@ -750,7 +750,7 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
     }
   } else if (driveMode == 1) {
     while (fabs(headingError(tX, tY)) > tolerance && time < timeout) {
-      if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
+      if (fabs(deltaH) < 0.1 && time > 125) stalledStates++;
       else stalledStates = 0;
       if (stalledStates > stallStates && antiStall) return false;
       time += 10;
@@ -758,7 +758,7 @@ bool untilTargetH(double tolerance, int timeout = 0, double extraTime = 0, bool 
     }
   } else if (driveMode == 2) {
     while (fabs(headingError(heading(tX, tY) + 180)) > tolerance && time < timeout) {
-      if (fabs(deltaH) < 0.1 && time > 500) stalledStates++;
+      if (fabs(deltaH) < 0.1 && time > 125) stalledStates++;
       else stalledStates = 0;
       if (stalledStates > stallStates && antiStall) return false;
       time += 10;
@@ -824,7 +824,7 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
   int time = 0;
   int stalledStates = 0;
   while (fabs(lift.getPosition() - lift.target) > tolerance && time < timeout) {
-    if ((lift.getVelocity() < 2) && time > 500) stalledStates++;
+    if ((lift.getVelocity() < 2) && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
@@ -842,7 +842,7 @@ bool untilDriveTilt(double angle, int timeout = 0, bool antiStall = false, int s
   int time = 0;
   int stalledStates = 0;
   while (fabs(drive.imu1.get_roll()) < angle && time < timeout) {
-    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 500) stalledStates++;
+    if ((sqrt(deltaX*deltaX+deltaY*deltaY) < 0.08) && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
