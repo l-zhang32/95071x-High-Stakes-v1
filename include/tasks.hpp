@@ -122,8 +122,8 @@ void printTask() {
       }
     } else if (printNum == 0) {
 			getAverageTemperature(printNum);
+			// getMaxTemperature(printNum);
 		} else if (printNum == 1) {
-			// getMaxTemperature();
 			// getLiftPosition();
       // getClampProx();
       getAuton(printNum);
@@ -182,7 +182,7 @@ bool untilLFTDist(int timeout = 0) {
 
 void intakeTask() {
   while (true) {
-    if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStall) {
+    if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && intake.antiStall) {
       intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       pros::delay(50);
       if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && liftMode != 1 && intake.antiStallMode == 0) {
@@ -824,7 +824,7 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
   int time = 0;
   int stalledStates = 0;
   while (fabs(lift.getPosition() - lift.target) > tolerance && time < timeout) {
-    if ((lift.getVelocity() < 2) && time > 125) stalledStates++;
+    if ((lift.getVelocity() < 5) && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
