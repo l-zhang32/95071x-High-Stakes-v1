@@ -111,15 +111,18 @@ void autonomous() {
 			negativeRedAuton();
 			break;
             case 3:
-            AWPRedAuton();
+            positiveRedAWPAuton();
             break;
-			case 4:
-			positiveRedElimsAuton();
-			break;
+            case 4:
+            RedAWPAuton();
+            break;
 			case 5:
 			positiveRedRushAuton();
 			break;
 			case 6:
+			positiveRedElimsAuton();
+			break;
+			case 7:
 			negativeRedElimsAuton();
 			break;
         }
@@ -128,22 +131,25 @@ void autonomous() {
             case 0:
             noAuton();
             break;
-            case 1:
-            positiveBlueAuton();
-            break;
-            case 2:
-            negativeBlueAuton();
-            break;
+			case 1:
+			positiveBlueAuton();
+			break;
+			case 2:
+			negativeBlueAuton();
+			break;
             case 3:
-            AWPBlueAuton();
+            positiveBlueAWPAuton();
             break;
             case 4:
-            positiveBlueElimsAuton();
+            BlueAWPAuton();
             break;
-            case 5:
-            positiveBlueRushAuton();
-            break;
+			case 5:
+			positiveBlueRushAuton();
+			break;
 			case 6:
+			positiveBlueElimsAuton();
+			break;
+			case 7:
 			negativeBlueElimsAuton();
 			break;
         }
@@ -219,15 +225,18 @@ void opcontrol() {
 							negativeRedAuton();
 							break;
 							case 3:
-							AWPRedAuton();
+							positiveRedAWPAuton();
 							break;
 							case 4:
-							positiveRedElimsAuton();
+							RedAWPAuton();
 							break;
 							case 5:
 							positiveRedRushAuton();
 							break;
 							case 6:
+							positiveRedElimsAuton();
+							break;
+							case 7:
 							negativeRedElimsAuton();
 							break;
 						}
@@ -243,15 +252,18 @@ void opcontrol() {
 							negativeBlueAuton();
 							break;
 							case 3:
-							AWPBlueAuton();
+							positiveBlueAWPAuton();
 							break;
 							case 4:
-							positiveBlueElimsAuton();
+							BlueAWPAuton();
 							break;
 							case 5:
 							positiveBlueRushAuton();
 							break;
 							case 6:
+							positiveBlueElimsAuton();
+							break;
+							case 7:
 							negativeBlueElimsAuton();
 							break;
 						}

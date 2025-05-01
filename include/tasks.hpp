@@ -16,7 +16,7 @@ double modabs(double value, double mod) {
 
 // selects auton on the controller
 std::vector<std::string> alliance{"Red", "Blue", "Skills"};
-std::vector<std::string> autons{"None", "Pos Corner", "Neg Corner", "AWP", "Pos Elim", "Pos Rush", "Neg Elim"};
+std::vector<std::string> autons{"None", "Pos", "Neg", "Pos AWP", "AWP", "Pos Rush", "Pos Elim", "Neg Elim"};
 void autonSelector() {
 	while (true) {
 		controller.print(0, 0, "%s                             ", alliance[selectedAlliance].c_str());
@@ -114,7 +114,7 @@ std::queue<std::string> rumbleQueue{};
 void printTask() {
 	int printNum = 0;
 	while (true) {
-    if (rumbleQueue.size() > 0) {
+    if (!rumbleQueue.empty()) {
       controller.rumble(rumbleQueue.front().c_str());
       rumbleQueue.pop();
       for (; rumbleQueue.size() > 4;) {
