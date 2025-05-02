@@ -823,8 +823,8 @@ bool untilLFTPos(double tolerance, int timeout = 0, double extraTime = 0, bool a
   if (timeout <= 0) timeout = 9999999;
   int time = 0;
   int stalledStates = 0;
-  while (fabs(lift.getPosition() - lift.target) > tolerance && time < timeout) {
-    if ((lift.getVelocity() < 5) && time > 125) stalledStates++;
+  while (fabs(lift.getPosition() - t) > tolerance && time < timeout) {
+    if (fabs(lift.getVelocity() < 5) && time > 125) stalledStates++;
     else stalledStates = 0;
     if (stalledStates > stallStates && antiStall) return false;
     time += 10;
