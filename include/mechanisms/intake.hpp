@@ -62,10 +62,10 @@ public:
         INTFMotor.move_voltage(voltage);
     }
     void moveVelocity(double cVelocity, double fVelocity) {
-        cVelocity = fmin(fmax(cVelocity, -200), 200);
-        fVelocity = fmin(fmax(fVelocity, -200), 200);
+        cVelocity = fmin(fmax(cVelocity, -600), 600);
+        fVelocity = fmin(fmax(fVelocity, -600), 600);
 
-        INTMotor.move_velocity(cVelocity);
+        INTMotor.move_velocity(cVelocity/3);
         INTFMotor.move_velocity(fVelocity/3);
     }
     void moveVoltage(double cVoltage, double fVoltage) {
