@@ -195,7 +195,7 @@ void intakeTask() {
         pros::delay(150);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
       } else if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0) && intake.antiStallMode == 1 && intakeStalled < 5) {
-        intakeStalled++;
+        if (liftMode == 1) intakeStalled++;
         intake.moveVoltage(0, intake.floatingTarget*20);
         pros::delay(50);
         intake.moveVoltage(intake.conveyorTarget*20, intake.floatingTarget*20);
