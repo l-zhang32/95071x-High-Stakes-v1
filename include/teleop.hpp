@@ -247,6 +247,7 @@ void moveLift() {
 			lift.target = 500;
 			lift.hold();
 			intake.antiStallMode = 0;
+			intake.intakeDown();
 			if (lift.getPosition() > 16750) liftPID.maxLim = 50;
 			else liftPID.maxLim = 100;
 			// liftPID.maxLim = 100;
@@ -256,6 +257,7 @@ void moveLift() {
 			lift.target = 2450;
 			lift.hold();
 			intake.antiStallMode = 1;
+			intake.intakeDown();
 			// if ((fabs(intake.getVelocity()) < 5 && intake.conveyorTarget > 0)) lift.coast();
 			// else lift.hold();
 			if ((lift.target-lift.getPosition()) < 500 && (lift.target-lift.getPosition()) > -10000) liftPID.maxLim = 50;
@@ -266,6 +268,7 @@ void moveLift() {
 			lift.target = 15000;
 			lift.hold();
 			intake.antiStallMode = 0;
+			intake.intakeDown();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
@@ -273,6 +276,7 @@ void moveLift() {
 			lift.target = 15000;
 			lift.hold();
 			intake.antiStallMode = 0;
+			intake.intakeUp();
 			// if ((lift.target-lift.getPosition()) > -2500 && (lift.target-lift.getPosition()) < 10000) liftPID.maxLim = 10;
 			// else liftPID.maxLim = 100;
 			liftPID.maxLim = 100;
@@ -282,6 +286,7 @@ void moveLift() {
 			lift.target = 30000;
 			lift.coast();
 			intake.antiStallMode = 0;
+			intake.intakeUp();
 			liftPID.maxLim = 100;
 			tipper.tipperUp();
 			break;
@@ -290,6 +295,7 @@ void moveLift() {
 			lift.target = 16500;
 			lift.hold();
 			intake.antiStallMode = 0;
+			intake.intakeDown();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
@@ -297,6 +303,7 @@ void moveLift() {
 			lift.target = 17750;
 			lift.hold();
 			intake.antiStallMode = 0;
+			intake.intakeDown();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
@@ -304,12 +311,15 @@ void moveLift() {
 			lift.target = 19000;
 			lift.hold();
 			intake.antiStallMode = 0;
+			intake.intakeDown();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;
 		case 9:
 			lift.target = 19750;
 			lift.hold();
+			intake.antiStallMode = 0;
+			intake.intakeDown();
 			liftPID.maxLim = 100;
 			tipper.tipperDown();
 			break;

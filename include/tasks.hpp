@@ -124,7 +124,7 @@ void printTask() {
 			getAverageTemperature(printNum);
 			// getMaxTemperature(printNum);
 		} else if (printNum == 1) {
-			// getLiftPosition();
+			// getLiftPosition(printNum);
       // getClampProx();
       getAuton(printNum);
 		} else if (printNum == 2) {
