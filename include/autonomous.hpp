@@ -777,7 +777,6 @@ void negativeRedPreauton() {
     drive.stop();
 }
 
-// test
 void negativeRedAuton() {
     double start = pros::millis();
     driveDisabled = false;
@@ -1789,23 +1788,26 @@ void RedAWPAuton() {
     // center stack
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(3*24+12, 24, 90);
+    setTargetPos(3*24, 24, 5*24, 12);
     maxMoveSpeed = 600;
     untilTargetPos(30, 1000);
     maxMoveSpeed = 200;
     minMoveSpeed = 200;
     untilTargetPos(5, 1000);
 
-    setTargetPos(5*24, 24, 90);
+    setTargetPos(5*24-4, 8, 144, 0);
     maxMoveSpeed = 450;
     untilTargetPos(3, 2000);
+    // untilDelay(2000, true);
 
     // corner rings
     lift.target = 18500;
     driveMode = 1;
     boomerAng = false;
-    turn(heading(144, 0), odomTPID, 500, 0, 5);
-    setTargetPos(144, 0, -135);
+    turn(135, odomTPID, 500, 0, 5);
+    setTargetPos(144, 0, 135);
+    // maxMoveSpeed = 0;
+    // untilTargetH(5, 500);
     maxMoveSpeed = 600;
     untilTargetPos(15, 1000);
     minMoveSpeed = 450;
@@ -1813,24 +1815,26 @@ void RedAWPAuton() {
     maxMoveSpeed = 300;
     minMoveSpeed = 0;
     turn(135, odomTPID, 500, 0, 5);
-    // move(-2, odomMPID, odomTPID, 500, 0, 0.5);
     untilDelay(250, true);
     intake.intakeUp();
-    untilDelay(50, true);
-    doinkerRight.doinkerDown(); // corner clear
-    move(15, odomMPID, noPID, 500, 0, 3, true);
-    turn(45, turnPID2, 1000, 0, 30);
-    turn(-45, turnPID2, 250, 0, 15);
-    doinkerRight.doinkerUp();
-    clamp.clampUp();
-    odomMPID.setTo(movePID);
-    odomTPID.setTo(turnPID);
-    move(-10, odomMPID, noPID, 500, 0, 3, true);
-    lift.target = 10000;
+    // move(-17.5, odomMPID, odomTPID, 500, 0, 0.5);
+    // doinkerRight.doinkerDown(); // corner clear
+    // move(15, odomMPID, noPID, 500, 0, 3, true);
+    // turn(45, turnPID2, 1000, 0, 30);
+    // turn(-45, turnPID2, 250, 0, 15, true);
+    // doinkerRight.doinkerUp();
+    // clamp.clampUp();
+    // odomMPID.setTo(movePID);
+    // odomTPID.setTo(turnPID);
+    move(-5, odomMPID, noPID, 250, 0, 3, true);
+    // lift.target = 10000;
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(4*24, 1*24, -120);
+    setTargetPos(4*24, 1*24, -90);
+    maxMoveSpeed = 0;
+    untilTargetH(30, 2000);
+    clamp.clampUp();
     maxMoveSpeed = 600;
     untilTargetPos(7.5, 2000);
 
@@ -1862,7 +1866,7 @@ void RedAWPAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(5*24+12, 2*24, 90);
+    setTargetPos(5*24, 2*24-6, 90);
     maxMoveSpeed = 0;
     untilTargetH(15, 2000);
     intake.intakeDown();
@@ -1873,7 +1877,7 @@ void RedAWPAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(3*24+12, 2*24, -90);
+    setTargetPos(4*24, 2*24+12, -90);
     // intake.setTarget(0, 600);
     maxMoveSpeed = 600;
     untilTargetPos(3, 1000);
