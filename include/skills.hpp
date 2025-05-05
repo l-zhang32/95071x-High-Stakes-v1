@@ -27,7 +27,7 @@ void skillsPreauton() {
     maxMoveSpeed = 300;
     // turn(heading(3*24, 0.5), odomTPID, 2000, 500, 0.5);
     lift.target = 0;
-    move(6, odomMPID, odomTPID, 2000, 500, 0.05);
+    move(8, odomMPID, odomTPID, 2000, 500, 0.05);
     driveMode = 1;
     setTargetPos(3*TILE, 0.5);
     maxMoveSpeed = 0;
@@ -175,16 +175,18 @@ void skillsAuton() {
     intake.setTarget(600, 600);
     untilTargetPos(5, 1500);
     untilDelay(250, true);
-    // setPos(144-(7+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    lift.target = 2450; // Moved here to avoid missing loading
+    liftMode = 1;
+    setPos(144-(6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
     intake.antiStallMode = 1;
 
     driveMode = 2; // wall stakes 1
     odomTPID.setTo(turnPID);
     boomerAng = false;
-    setTargetPos(4*TILE+14, 3*TILE);
+    setTargetPos(4*TILE+18, 3*TILE);
     maxMoveSpeed = 450;
     untilTargetPos(48, 1000);
-	lift.target = 2450;
+	// lift.target = 2450; // Moved earlier to avoid missing loading
     untilTargetPos(24, 1000);
     // intake.setTarget(600, -600);
     untilTargetPos(5, 1500);
@@ -201,29 +203,39 @@ void skillsAuton() {
     minMoveSpeed = 0;
 
     driveDisabled = true;
-    drive.moveVoltageLeft(10000);
-    drive.moveVoltageRight(10000);
+    // drive.moveVoltageLeft(10000);
+    // drive.moveVoltageRight(10000);
+    drive.hold();
     intake.setTarget(0, 600);
     lift.target = 15000;
-    untilLFTPos(1000, 750, 0, true, 5);
+    liftMode = 3;
+    untilLFTPos(2000, 750, 0, true, 5);
+    drive.moveVoltageLeft(10000);
+    drive.moveVoltageRight(10000);
+    untilDelay(125, true);
     maxMoveSpeed = 600;
-    drive.moveVoltageLeft(0);
-    drive.moveVoltageRight(0);
-    move(-14, odomMPID, noPID, 500, 0, 1);
+    // drive.moveVoltageLeft(0);
+    // drive.moveVoltageRight(0);
+    move(-14, odomMPID, noPID, 500, 0, 3);
     lift.target = 2450;
+    liftMode = 1;
     driveDisabled = true;
 
-    untilLFTPos(1000, 1000, 0);
+    untilLFTPos(3000, 1000, 0);
     intake.setTarget(600, 600); // intake ring w1-2
     untilDelay(500);
     move(20, odomMPID, noPID, 1000, 0, 5, true);
     driveDisabled = true;
     intake.setTarget(0);
-    drive.moveVoltageLeft(12000);
-    drive.moveVoltageRight(12000);
+    // drive.moveVoltageLeft(12000);
+    // drive.moveVoltageRight(12000);
     // pros::delay(250);
     lift.target = 15000;
-    untilLFTPos(1000, 750, 0, true, 5);
+    liftMode = 3;
+    untilLFTPos(2000, 750, 0, true, 5);
+    drive.moveVoltageLeft(10000);
+    drive.moveVoltageRight(10000);
+    untilDelay(125, true);
     intake.setTarget(600);
     maxMoveSpeed = 600;
     driveDisabled = false;
@@ -243,7 +255,7 @@ void skillsAuton() {
     // untilLFTPos(5000, 1000, 0);
     intake.setTarget(600);
     untilDelay(125, false);
-    // setPos(144-(7+drive.getDistanceL()*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
+    setPos(144-(6.5+drive.getDistanceL()*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
     untilDelay(125, false);
     boomerAng = true;
     setTargetPos(5*TILE+1, 2*TILE, 180); // intake ring 1-3
@@ -268,7 +280,7 @@ void skillsAuton() {
     maxMoveSpeed = 450;
     untilTargetPos(3, 1000, true);
     untilDelay(250, true);
-    // setPos(6*TILE-(7+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    setPos(6*TILE-(6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
     untilDelay(250, true);
 
     // set goal 1 in corner
@@ -285,17 +297,17 @@ void skillsAuton() {
     odomMPID.setTo(movePID);
     odomTPID.setTo(turnPID);
     maxMoveSpeed = 600;
-    move(positionError(5*TILE, 24)+3, movePID, turnPID, 1000, 0, 5);
+    move(positionError(5*TILE, 24)+3, movePID, turnPID, 1000, 0, 7.5);
 
     // clamp goal 2
     driveMode = 2;
     boomerAng = false;
-    setTargetPos(2*24-8, 1*24-2, 0);
+    setTargetPos(2*24-8, 1*24-4, 0);
     maxMoveSpeed = 450;
     minMoveSpeed = 300;
     untilDelay(250, false);
     maxTurnSpeed = 600;
-    untilClampProx(3000);
+    untilClampProx(3500);
     driveDisabled = true;
     drive.moveVoltageLeft(-6000);
     drive.moveVoltageRight(-6000);
@@ -310,7 +322,7 @@ void skillsAuton() {
     lift.target = 500;
     odomMPID.setTo(movePID2);
     odomTPID.setTo(turnPID2);
-    move(8, movePID, turnPID, 1000, 0, 3);
+    move(12, movePID, turnPID, 1000, 0, 3);
     
     driveMode = 1;
     intake.setTarget(600);
@@ -319,39 +331,50 @@ void skillsAuton() {
     maxMoveSpeed = 0;
     untilTargetH(15, 1500);
     maxMoveSpeed = 600;
-    minMoveSpeed = 300;
-    untilTargetPos(5, 1000);
-    setTargetPos(1*TILE, 4*TILE, 0); // intake ring 2-2
+    // minMoveSpeed = 300;
+    untilTargetPos(10, 1000);
+    // setTargetPos(1*TILE - 4, 3*TILE, 0); // Extra point to avoid hitting post
+    // maxMoveSpeed = 0;
+    // untilTargetH(5, 2500);
+    // maxMoveSpeed = 600;
+    // untilTargetPos(1, 2000);
+    setTargetPos(1*TILE - 4, 4*TILE, 0); // intake ring 2-2
     maxMoveSpeed = 0;
     untilTargetH(15, 2000);
     maxMoveSpeed = 600;
+    minMoveSpeed = 300;
     untilTargetPos(5, 2000);
-    // setPos(144-(7+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    // setPos(144-(6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
     boomerAng = true;
-    setTargetPos(1*TILE-8, 5*TILE-1, 0); // intake ring w2-1
+    setTargetPos(1*TILE-16, 5*TILE-1); // intake ring w2-1
+    maxMoveSpeed = 0;
+    untilTargetH(5, 2000);
     maxMoveSpeed = 600;
     minMoveSpeed = 0;
     untilTargetPos(24, 1500);
     intake.setTarget(600, 600);
     untilTargetPos(5, 1500);
+    lift.target = 2450; // Moved here to avoid missing loading
+    liftMode = 1;
+    turn(0, odomTPID, 2000, 0, 2);
     untilDelay(250, true);
-    // setPos(144-(7+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    setPos((6.5+drive.getDistanceL()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
     // lift.target = 2450;
     intake.antiStallMode = 1;
 
     driveMode = 2; // wall stakes 2
     odomTPID.setTo(turnPID);
     boomerAng = false;
-    setTargetPos(2*TILE-14, 3*TILE);
+    setTargetPos(2*TILE-18, 3*TILE - 6);
     maxMoveSpeed = 450;
     untilTargetPos(48, 1000);
-	lift.target = 2450;
+	// lift.target = 2450; // Moved earlier to avoid missing loading
     untilTargetPos(24, 1000);
     // intake.setTarget(600, -600);
     untilTargetPos(5, 1500);
     // boomerAng = false;
     driveMode = 1;
-    setTargetPos(0.5, 3*TILE);
+    setTargetPos(0.5, 3*TILE - 6);
     maxMoveSpeed = 0;
     untilTargetH(5, 2000, 125);
     intake.setTarget(600);
@@ -362,30 +385,40 @@ void skillsAuton() {
     minMoveSpeed = 0;
 
     driveDisabled = true;
-    drive.moveVoltageLeft(10000);
-    drive.moveVoltageRight(10000);
+    drive.hold();
+    // drive.moveVoltageLeft(10000);
+    // drive.moveVoltageRight(10000);
     intake.setTarget(0, 600);
     lift.target = 15000;
-    untilLFTPos(1000, 750, 0, true, 5);
+    liftMode = 3;
+    untilLFTPos(2000, 750, 0, true, 5);
+    drive.moveVoltageLeft(10000);
+    drive.moveVoltageRight(10000);
+    untilDelay(125, true);
     maxMoveSpeed = 600;
     drive.moveVoltageLeft(0);
     drive.moveVoltageRight(0);
-    move(-14, odomMPID, noPID, 500, 0, 1);
+    move(-18, odomMPID, noPID, 500, 0, 3);
     lift.target = 2450;
+    liftMode = 1;
     driveDisabled = true;
 
-    untilLFTPos(1000, 1000, 0);
+    untilLFTPos(3000, 1000, 0);
     intake.setTarget(600, 600); // intake ring w2-2
     untilDelay(500);
     move(20, odomMPID, noPID, 1000, 0, 5, true);
     driveDisabled = true;
     intake.setTarget(0);
-    drive.moveVoltageLeft(12000);
-    drive.moveVoltageRight(12000);
+    // drive.moveVoltageLeft(12000);
+    // drive.moveVoltageRight(12000);
     // pros::delay(250);
     lift.target = 15000;
-    untilLFTPos(1000, 750, 0, true, 5);
+    liftMode = 3;
+    untilLFTPos(2000, 750, 0, true, 5);
     intake.setTarget(600);
+    drive.moveVoltageLeft(10000);
+    drive.moveVoltageRight(10000);
+    untilDelay(125, true);
     maxMoveSpeed = 600;
     driveDisabled = false;
     drive.hold();
@@ -404,7 +437,7 @@ void skillsAuton() {
     // untilLFTPos(5000, 1000, 0);
     intake.setTarget(600);
     untilDelay(125, false);
-    // setPos(144-(7+drive.getDistanceL()*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
+    setPos((6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
     untilDelay(125, false);
     boomerAng = true;
     setTargetPos(1*TILE-1, 2*TILE, 180); // intake ring 2-3
@@ -416,7 +449,7 @@ void skillsAuton() {
     setTargetPos(1*TILE-1, 1*TILE, 180); // intake ring 2-4
     maxMoveSpeed = 400;
     untilTargetPos(5, 1000);
-    setTargetPos(1*TILE-1, 12, 180); // intake ring 2-5
+    setTargetPos(1*TILE-1, 8, 180); // intake ring 2-5
     maxMoveSpeed = 300;
     untilTargetPos(3, 1500);
 
@@ -429,7 +462,7 @@ void skillsAuton() {
     maxMoveSpeed = 450;
     untilTargetPos(3, 1000, true);
     untilDelay(250, true);
-    // setPos(6*TILE-(7+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    setPos((6.5+drive.getDistanceL()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
     untilDelay(250, true);
 
     // set goal 2 in corner
@@ -446,7 +479,7 @@ void skillsAuton() {
     odomMPID.setTo(movePID);
     odomTPID.setTo(turnPID);
     maxMoveSpeed = 600;
-    move(positionError(1*TILE, 24)+3, movePID, turnPID, 1000, 0, 5);
+    // move(positionError(1*TILE, 24)+3, movePID, turnPID, 1000, 0, 5);
     driveMode = 1;
     setTargetPos(1*24+6, 1*24, 90);
     maxMoveSpeed = 300;
@@ -457,36 +490,24 @@ void skillsAuton() {
     maxMoveSpeed = 0;
     untilTargetH(5, 1000);
     untilDelay(125, true);
-    // setPos(xPos, (7+drive.getDistanceR()*INCH_MM)*cos(headingError(90)*RADIANS_DEGREE));
+    setPos(xPos, (6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(90)*RADIANS_DEGREE));
     untilDelay(125, true);
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(4*TILE, 4*TILE, 45); // intake ring 3-1 and 3-2
+    setTargetPos(4*TILE+3, 4*TILE+3, 45); // intake ring 3-1 and 3-2
     maxMoveSpeed = 600;
     untilTargetPos(72, 1500);
     intake.setTarget(0, 600);
     untilTargetPos(48, 1000);
-    intake.setTarget(450, 600);
+    maxMoveSpeed = 450;
+    intake.setTarget(200, 600);
     untilINTHopper(1000, 0);
     intake.setTarget(0, 600);
+    maxMoveSpeed = 300;
     untilTargetPos(3, 1500);
+    untilDelay(125, false);
 
-    // driveMode = 2;
-    // boomerAng = false;
-    // lift.target = 0;
-    // setTargetPos(3*TILE-10, 5*TILE+3); // clamp goal 3
-    // maxMoveSpeed = 0;
-    // untilTargetH(15, 1000);
-    // maxMoveSpeed = 300;
-    // untilTargetPos(8, 1000);
-    // maxMoveSpeed = 100;
-    // untilTargetPos(2, 750);
-    // maxTurnSpeed = 0;
-    // clamp.clampDown();
-    // maxMoveSpeed = 300;
-    // untilDelay(250, false);
-    // maxTurnSpeed = 600;
     driveMode = 2;
     boomerAng = false;
     setTargetPos(3*24-6, 5*24, 0);
@@ -539,7 +560,7 @@ void skillsAuton() {
     maxMoveSpeed = 200;
     untilTargetPos(3, 750);
     untilDelay(125, false);
-    // setPos(6*TILE-(7+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
+    setPos(6*TILE-(6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(0)*RADIANS_DEGREE), yPos);
     untilDelay(125, false);
     maxMoveSpeed = 600;
     move(-15, movePID3, odomTPID, 1500, 0, 3);
@@ -625,18 +646,18 @@ void skillsAuton() {
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000);
     // botMove(15, 450);
-    intake.setTarget(450, 600);
-    lift.target = 0;
+    intake.setTarget(200, 600);
+    lift.target = 500;
     odomMPID.setTo(movePID);
     odomTPID.setTo(turnPID);
 
     driveMode = 1;
-    boomerAng = false;
+    boomerAng = true;
     setTargetPos(xPos, yPos-200);
     maxMoveSpeed = 0;
     untilTargetH(5, 1500);
     untilDelay(125, false);
-    // setPos((7+drive.getDistanceR()*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
+    setPos((6.5+drive.getDistanceR()*INCH_MM)*cos(headingError(180)*RADIANS_DEGREE), yPos);
     untilDelay(125, false);
     setTargetPos(2*TILE+3, 4*TILE-3, 135);
     maxMoveSpeed = 0;
@@ -645,7 +666,10 @@ void skillsAuton() {
     untilINTHopper(1500, 0);
     intake.setTarget(0, 600);
     untilTargetPos(3, 750);
-    untilDelay(250, false);
+    // untilDelay(250, false);
+    lift.target = 2450;
+    liftMode = 1;
+    intake.antiStall = false;
 
     // driveMode = 2;
     // boomerAng = false;
@@ -657,58 +681,26 @@ void skillsAuton() {
     // untilKeyPress();
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(3*TILE, 5*TILE-3, 90);
-    maxMoveSpeed = 450;
-    untilTargetPos(5, 2000);
-    driveMode = 2;
-    boomerAng = false;
-    setTargetPos(3*TILE-2, 6*TILE-1, 0);
+    setTargetPos(3*TILE, 6*TILE-12, 0); // Score Alliance stake
     maxMoveSpeed = 0;
-    untilTargetH(5, 1500, 250);
-    lift.target = 60000;
-    maxMoveSpeed = 450;
-    untilTargetPos(0, 1250, true, 10);
-    // untilKeyPress();
-    // botMove(-24, 300);
-    // untilKeyPress();
-    driveDisabled = true;
-    intake.intakeSort = false;
-    drive.coast();
-    // drive.moveVoltageLeft(-2000);
-    // drive.moveVoltageRight(-9000);
-    // pros::delay(200);
-    // drive.moveVoltageLeft(-9000);
-    // drive.moveVoltageRight(-2000);
-    // pros::delay(400);
-    // drive.moveVoltageLeft(1000);
-    // drive.moveVoltageRight(1000);
-    // pros::delay(250);
-    // drive.moveVoltageLeft(-12000);
-    // drive.moveVoltageRight(-12000);
-    // pros::delay(250);
-    // untilTargetPos(0, 1000, true, 10);
-    // untilTargetH(0, 1000, 0, true, 10);
-    maxMoveSpeed = 600;
-    minMoveSpeed = 400;
-    // untilKeyPress();
-    move(0.375, movePID3, turnPID, 750, 0, 0.05);
-    minMoveSpeed = 0;
-    driveDisabled = false;
-    setTargetPos(3*TILE-1, 6*TILE-1, 0);
-    maxMoveSpeed = 0;
-    untilTargetH(5, 1000, true, 5);
-    // untilKeyPress();
-    driveDisabled = true;
+    untilTargetH(15, 2000);
     intake.setTarget(600);
-    untilDelay(750, true);
-    intake.setTarget(-300, 0);
-    botMove(6, 450);
+    maxMoveSpeed = 450;
+    untilTargetPos(3, 2000);
+    turn(heading(3*24, 6*24-0.5), odomTPID, 1000, 0, 10);
+    // Potentially put doinker down
+    //doinkerRight.doinkerDown();
+    move(18, odomMPID, noPID, 1000, 0, 3, true);
+    maxMoveSpeed = 450;
+    lift.target = 30000;
     intake.setTarget(0);
-    driveDisabled = false;
+    move(-8, odomMPID, odomTPID, 1000, 0, 3);
+    lift.target = 20000;
+    move(-10, odomMPID, odomTPID, 1000, 0, 3);
+    lift.target = 30000;
+    // move(6, odomMPID, odomTPID, 1000, 0, 3);
 
     driveMode = 1; // push in goal 4
-    lift.target = 60000;
-    intake.antiStall = false;
     // intake.intakeUp();
     boomerAng = false;
     // setTargetPos(4*TILE, 5*TILE+13);
@@ -737,14 +729,19 @@ void skillsAuton() {
     setTargetPos(3*TILE, 3*TILE, -135);
     maxMoveSpeed = 600;
     untilTargetPos(24, 1000);
+    doinkerLeft.doinkerDown();
+    doinkerRight.doinkerDown();
+    lift.target = 30000;
     intake.setTarget(0);
-    maxMoveSpeed = 350;
-    minMoveSpeed = 350;
+    maxMoveSpeed = 400;
+    minMoveSpeed = 400;
     untilDriveTilt(10, 2000);
     botMove(-3, 600);
+    doinkerLeft.doinkerUp();
+    doinkerRight.doinkerUp();
 
-    lift.target = 0;
-    botMove(2, 600);
+    // lift.target = 0;
+    botMove(8, 600);
 
 
     driveDisabled = true;
@@ -754,7 +751,7 @@ void skillsAuton() {
     print_task.suspend();
     drive.stop();
     pros::delay(500);
-    controller.print(0, 0, "%.0f                             ", (pros::millis() - start));
+    controller.print(0, 0, "%.0f                             ", (pros::millis() - start-500));
     pros::delay(500);
     controller.print(1, 0, "X: %.1f Y: %.1f H: %.1f          ", xPos, yPos, drive.getHeading());
     pros::delay(4000);

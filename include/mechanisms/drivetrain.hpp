@@ -98,10 +98,10 @@ public:
 
     // gets distance sensor reading in mm
     double getDistanceR() {
-        return (double)(dOdomR.get_distance()-20);
+        return (double)(dOdomR.get_distance()-34);
     }
     double getDistanceL() {
-        return (double)(dOdomL.get_distance()-20);
+        return (double)(dOdomL.get_distance()-34);
     }
 
     int getVelocityLeft() {
@@ -130,6 +130,17 @@ public:
         return modabs(imu2.get_heading() + difference/2, 360);
 
         // return imu2.get_heading();
+    }
+
+    std::unordered_map<std::string, bool> getConnectivity() {
+        return {
+            {"FL", !(FLMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},
+            {"ML", !(MLMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},
+            {"BL", !(BLMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},
+            {"FR", !(FRMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},
+            {"MR", !(MRMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},
+            {"BR", !(BRMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)}
+        };
     }
 
     void resetPosition() {

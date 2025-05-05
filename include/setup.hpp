@@ -49,8 +49,8 @@ const int BR_PORT = 10;
 
 const int VODOM_PORT = 3;
 const int HODOM_PORT = 5;
-const int DODOMR_PORT = 30;
-const int DODOML_PORT = 30;
+const int DODOMR_PORT = 1;
+const int DODOML_PORT = 11;
 
 const int INTC_PORT = 17; // intake
 const int INTF_PORT = 15;

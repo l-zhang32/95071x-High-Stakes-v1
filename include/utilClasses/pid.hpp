@@ -49,10 +49,10 @@ public:
   }
   // Check if values are out of range and if they are, put them in range
   void limitCases() {
-    if (fabs(out) > maxLim)
-      out = getSign(out) * maxLim;
     if (fabs(out) < minLim)
       out = getSign(out) * minLim;
+    if (fabs(out) > maxLim)
+      out = getSign(out) * maxLim;
     if (fabs(integral) > iLim)
       integral = getSign(integral) * iLim;
   }
