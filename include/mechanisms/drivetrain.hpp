@@ -132,7 +132,7 @@ public:
         // return imu2.get_heading();
     }
 
-    std::unordered_map<std::string, bool> getConnectivity() {
+    std::unordered_map<std::string, bool> getDTDisconnects() {
         return {
             {"FL", !(FLMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},
             {"ML", !(MLMotor.get_flags() & pros::E_MOTOR_FLAGS_ZERO_POSITION)},

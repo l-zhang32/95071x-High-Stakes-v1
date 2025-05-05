@@ -42,6 +42,17 @@ bool updateButtons() {
 	return false;
 }
 
+std::unordered_map<std::string, bool> getDisconnects() {
+	std::unordered_map<std::string, bool> disconnects = drive.getDTDisconnects();
+	disconnects["LFT"] = lift.connected();
+
+	return disconnects;
+}
+
+double getDisconnectsDouble() {
+	return lift.connected();
+}
+
 bool clampUp = true;
 void moveClamp() {
     if (!controller.get_digital(DIGITAL_L2) && controller.get_digital(DIGITAL_L1) && !L1Mode) {
@@ -176,6 +187,7 @@ void moveIntake() {
 			rumbleQueue.push(".");
 		}
 	}
+
 	if (!intake.intakeSort && (timer % 2000 == 0)) {
 		rumbleQueue.push("-");
 	}
@@ -214,6 +226,12 @@ void moveLift() {
 		else if (liftMode == 3 || liftMode == 4) liftMode = 0;
 		else if (liftMode > 4) liftMode = 0;
 		else liftMode = 0;
+
+		// print_task.suspend();
+		// controller.print(0, 0, "%d                           ", getDisconnectsDouble());
+		// pros::delay(2000);
+		// print_task.resume();
+
 	}
     if (controller.get_digital(DIGITAL_Y) && !YMode && !controller.get_digital(DIGITAL_L2)) {
 		liftPID.resetID();

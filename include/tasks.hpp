@@ -109,10 +109,6 @@ void getMotorEncoders(int line = 0) {
   controller.print(line, 0, "%.1f                          ", (double)(drive.vOdom.get_position()/36000*2*M_PI));
 }
 
-void getConnectivity(int line = 0) {
-  controller.print(line, 0, "%d                           ", drive.getConnectivity().at("Fl"));
-}
-
 // task for printing data to the controller and terminal
 std::queue<std::string> rumbleQueue{};
 void printTask() {
@@ -135,9 +131,9 @@ void printTask() {
       getPosition(printNum);
       // getIntakeColor();
       // getMotorEncoders();
-		} else if(printNum == 3) {
-      getConnectivity(printNum);
-    }
+		} // else if(printNum == 3) {
+    //   getConnectivity(printNum);
+    // }
 		
 		pros::delay(100);
 		printNum = (printNum + 1) % 3;

@@ -49,6 +49,10 @@ public:
         // return LFTOptical.get_distance() < 10;
     }
 
+    double connected() {
+        return LFTMotor.get_position();
+    }
+
     // control
     void moveVelocity(double velocity) {
         velocity = fmin(fmax(velocity, -100), 100);
