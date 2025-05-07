@@ -1254,7 +1254,7 @@ void positiveRedAWPAuton() {
 
     driveMode = 2;
     boomerAng = true;
-    setTargetPos(5*24-6, 3*24-10, 5*24, 3*24);
+    setTargetPos(5*24-4, 3*24-10, 5*24, 3*24);
     maxMoveSpeed = 600;
     untilTargetPos(24, 2000);
     maxMoveSpeed = 450;
@@ -1268,7 +1268,7 @@ void positiveRedAWPAuton() {
     untilTargetH(15, 1000);
     maxMoveSpeed = 200;
     minMoveSpeed = 150;
-    untilTargetPos(11, 750);
+    untilTargetPos(12, 750);
     minMoveSpeed = 0;
     clamp.clampDown();
     untilDelay(250, true);
@@ -1294,7 +1294,7 @@ void positiveRedAWPAuton() {
     move(-9, odomMPID, odomTPID, 500, 0, 3);
     clamp.clampDown();
     untilDelay(125, true);
-    // lift.target = 18500;
+    lift.target = 18500;
 
     driveMode = 1;
     boomerAng = false;
@@ -1326,7 +1326,7 @@ void positiveRedAWPAuton() {
     // intake.setTarget(600, -600);
 
     boomerAng = true;
-    setTargetPos(5*24, 2*24, 0);
+    setTargetPos(5*24+4.5, 2*24+3, 0);
     maxMoveSpeed = 0;
     maxTurnSpeed = 450;
     untilTargetH(15, 1000);
@@ -1475,7 +1475,7 @@ void positiveBlueAWPAuton() {
 
     driveMode = 2;
     boomerAng = true;
-    setTargetPos(144-(5*24-6), 3*24-10, 144-(5*24), 3*24);
+    setTargetPos(144-(5*24-4), 3*24-10, 144-(5*24), 3*24);
     maxMoveSpeed = 600;
     untilTargetPos(24, 2000);
     maxMoveSpeed = 450;
@@ -1489,7 +1489,7 @@ void positiveBlueAWPAuton() {
     untilTargetH(15, 1000);
     maxMoveSpeed = 200;
     minMoveSpeed = 150;
-    untilTargetPos(11, 750);
+    untilTargetPos(12, 750);
     minMoveSpeed = 0;
     clamp.clampDown();
     untilDelay(250, true);
@@ -1502,7 +1502,7 @@ void positiveBlueAWPAuton() {
     // corner rings
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(144-(4*24+12), 2*24-6, -180);
+    setTargetPos(144-(4*24+12), 2*24-6, 180);
     maxMoveSpeed = 450;
     untilTargetPos(12, 1000);
     driveMode = 1;
@@ -1515,7 +1515,7 @@ void positiveBlueAWPAuton() {
     move(-9, odomMPID, odomTPID, 500, 0, 3);
     clamp.clampDown();
     untilDelay(125, true);
-    // lift.target = 18500;
+    lift.target = 18500;
 
     driveMode = 1;
     boomerAng = false;
@@ -1547,7 +1547,7 @@ void positiveBlueAWPAuton() {
     // intake.setTarget(600, -600);
 
     boomerAng = true;
-    setTargetPos(144-(5*24), 2*24, 0);
+    setTargetPos(144-(5*24+4.5), 2*24+3, 0);
     maxMoveSpeed = 0;
     maxTurnSpeed = 450;
     untilTargetH(15, 1000);
@@ -1602,7 +1602,7 @@ void positiveBlueAWPAuton() {
     
     boomerAng = false;
     driveMode = 2;
-    setTargetPos(144-(4*24-4), 2*24+4, 90);
+    setTargetPos(144-(4*24-4), 2*24+4, -90);
     maxMoveSpeed = 450;
     untilTargetPos(7.5, 1000);
     maxTurnSpeed = 450;
