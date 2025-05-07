@@ -290,7 +290,7 @@ void skillsAuton() {
     // set goal 1 in corner
     driveMode = 2;
     boomerAng = true;
-    setTargetPos(144, 0);
+    setTargetPos(144-5, 5);
     maxMoveSpeed = 0;
     untilTargetH(5, 1000);
     clamp.clampUp();
@@ -477,7 +477,7 @@ void skillsAuton() {
     // set goal 2 in corner
     driveMode = 2;
     boomerAng = true;
-    setTargetPos(0, 0);
+    setTargetPos(5, 5);
     maxMoveSpeed = 0;
     untilTargetH(5, 1000);
     clamp.clampUp();
