@@ -829,14 +829,14 @@ void negativeRedAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(1*24+8, 3*24-8.5, -90);
+    setTargetPos(1*24+8, 3*24-8, -90);
     maxMoveSpeed = 0;
     untilTargetH(30, 400);
     intake.setTarget(600);
     maxMoveSpeed = 300;
     untilTargetPos(7.5, 750);
     boomerAng = true;
-    setTargetPos(1*24-14, 3*24-8, -90);
+    setTargetPos(1*24-14, 3*24-7.5, -90);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000, true);
     untilDelay(125, false);
@@ -912,7 +912,7 @@ void negativeRedAuton() {
     intake.setTarget(600);
     maxMoveSpeed = 600;
     intake.intakeUp();
-    untilTargetPos(24, 2000);
+    untilTargetPos(30, 2000);
     lift.target = 10000;
     tipper.tipperUp();
     maxMoveSpeed = 200;
@@ -2911,14 +2911,14 @@ void negativeRedElimsAuton() {
 
     driveMode = 1;
     boomerAng = true;
-    setTargetPos(1*24+8, 3*24-8.5, -90);
+    setTargetPos(1*24+8, 3*24-8, -90);
     maxMoveSpeed = 0;
     untilTargetH(30, 400);
     intake.setTarget(600);
     maxMoveSpeed = 300;
     untilTargetPos(7.5, 750);
     boomerAng = true;
-    setTargetPos(1*24-14, 3*24-8, -90);
+    setTargetPos(1*24-14, 3*24-7.5, -90);
     maxMoveSpeed = 300;
     untilTargetPos(3, 2000, true);
     untilDelay(125, false);
@@ -2953,7 +2953,7 @@ void negativeRedElimsAuton() {
     // untilTargetPos(3, 1000);
 
     // corner rings
-    // lift.target = 18500;
+    lift.target = 18500;
     driveMode = 1;
     boomerAng = false;
     turn(heading(0, 0), odomTPID, 500, 0, 5);
@@ -2994,7 +2994,7 @@ void negativeRedElimsAuton() {
     intake.setTarget(600);
     maxMoveSpeed = 600;
     intake.intakeUp();
-    untilTargetPos(30, 2000);
+    untilTargetPos(36, 2000);
     lift.target = 10000;
     maxMoveSpeed = 200;
     untilTargetPos(3, 2000);
@@ -3189,7 +3189,7 @@ void negativeBlueElimsAuton() {
     // untilTargetPos(3, 1000);
 
     // corner rings
-    // lift.target = 18500;
+    lift.target = 18500;
     driveMode = 1;
     boomerAng = false;
     turn(heading(144, 0), odomTPID, 500, 0, 5);
