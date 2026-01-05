@@ -4,14 +4,15 @@
       "name": "PROS Project",
       "includePath": [
         "${workspaceFolder}/**",
-        "/Users/luke/Desktop/projects/95071x-High-Stakes-v1/include"
+        "/Users/luke/Desktop/projects/95071x-High-Stakes-v1/include",
+        "/Users/bryan/95071x-High-Stakes-v1/include"
       ],
       "defines": [
         "_DEBUG",
         "UNICODE",
         "_UNICODE"
       ],
-      "compilerPath": "/Users/luke/Library/Application Support/Code/User/globalStorage/sigbots.pros/install/pros-toolchain-macos/bin/arm-none-eabi-g++",
+      "compilerPath": "/Users/bryan/Library/Application Support/Code/User/globalStorage/sigbots.pros/install/pros-toolchain-macos/bin/arm-none-eabi-g++",
       "cStandard": "gnu11",
       "cppStandard": "gnu++20",
       "intelliSenseMode": "gcc-arm",
@@ -20,7 +21,7 @@
       ],
       "browse": {
         "path": [
-          "/Users/luke/Desktop/projects/95071x-High-Stakes-v1"
+          "/Users/bryan/95071x-High-Stakes-v1"
         ],
         "limitSymbolsToIncludedHeaders": true,
         "databaseFilename": ""
